@@ -27,9 +27,11 @@ export interface FanOpts {
   lost?: boolean; // burnt orange: Blip thinks the sensor lost you
   editing?: boolean;
   selected?: number; // band picked for editing
+  metric?: boolean; // distance labels in meters instead of feet
+  ariaLabel?: string; // translated "Sensor detection fan, 24 bands"
 }
 
-export function renderFan({ band, angleDeg, enabled, presence, active, lost, editing, selected }: FanOpts): TemplateResult {
+export function renderFan({ band, angleDeg, enabled, presence, active, lost, editing, selected, metric, ariaLabel }: FanOpts): TemplateResult {
   const half = angleDeg / 2;
   const step = RADIUS / band.count; // px per band
   const pt = (r: number, a: number) => {
@@ -57,16 +59,18 @@ export function renderFan({ band, angleDeg, enabled, presence, active, lost, edi
     return svg`<path d=${d} class=${presence ? "on present" : "on"} />`;
   });
 
-  // Distance labels at each whole meter (every 2 m past 8 m), shown in rounded feet.
+  // Distance labels at each whole meter (every 2 m past 8 m): in meters, or in rounded feet.
   const totalM = band.count * band.size_m;
   const every = totalM > 8 ? 2 : 1;
-  const labels = Array.from({ length: Math.floor(totalM / every) }, (_, k) => Math.round(mToFt((k + 1) * every))).map((ft) => {
-    const r = (ft / 3.28084 / band.size_m) * step;
+  const labels = Array.from({ length: Math.floor(totalM / every) }, (_, k) => (k + 1) * every).map((m) => {
+    const ft = Math.round(mToFt(m));
+    const at = metric ? m : ft / 3.28084;
+    const r = (at / band.size_m) * step;
     const [x, y] = pt(r, half + 4);
-    return svg`<text x=${x} y=${y + 4} class="lbl">${ft} ft</text>`;
+    return svg`<text x=${x} y=${y + 4} class="lbl">${metric ? `${m} m` : `${ft} ft`}</text>`;
   });
 
-  return svg`<svg viewBox="0 0 400 244" role="img" aria-label=${`Sensor detection fan, ${band.count} bands`} class=${editing ? "editing" : ""}>
+  return svg`<svg viewBox="0 0 400 244" role="img" aria-label=${ariaLabel ?? `Sensor detection fan, ${band.count} bands`} class=${editing ? "editing" : ""}>
     ${rings}${labels}
     <circle cx=${CX} cy=${CY} r="9" class="halo" />
     <circle cx=${CX} cy=${CY} r="5" class="dot" />

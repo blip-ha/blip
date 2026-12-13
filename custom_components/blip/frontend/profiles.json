@@ -75,6 +75,18 @@
         "track": {
           "domain": "button",
           "suffix": "_track_target_distance"
+        },
+        "detection_mode": {
+          "domain": "select",
+          "suffix": "_presence_detection_options"
+        },
+        "sensitivity": {
+          "domain": "select",
+          "suffix": "_motion_sensitivity"
+        },
+        "outages": {
+          "domain": "sensor",
+          "suffix": "_power_outage_count"
         }
       },
       "required": [

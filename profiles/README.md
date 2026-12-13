@@ -19,6 +19,7 @@ One JSON file per sensor model. Blip reads these files to find sensors in Home A
 | `band` | Band mode: `count` bands of `size_m` meters, and how the `range` entity stores which bands are on. |
 | `regions` | Regions mode: the sensor's grid, `columns` × `rows` cells, and `max_regions`, how many regions it can hold (each 1 to 32). |
 | `behavior` | `sleepy`: battery device that queues commands until it wakes. `track_rearm_min`: how often to re-press Track while aiming. `lost_after_s`: seconds without a reading before Blip says it lost you. |
+| `setup` | Optional. Settings Blip needs, as a list of checks. Each gives a `role`, the states that are fine (`ok`, any case), a `level` (`warn`: Blip won't work as expected; `hint`: it may miss people) and the `message` Blip shows when the entity's state is anything else. A check whose entity Home Assistant doesn't show stays quiet. |
 
 ## Roles used by band mode
 
@@ -30,6 +31,9 @@ One JSON file per sensor model. Blip reads these files to find sensors in Home A
 | `battery` | No | Battery line on the status card |
 | `distance` | No | Aim test: which band you're in |
 | `track` | No | Aim test: asks the sensor to stream distance |
+| `detection_mode` | No | Setup checks: which detectors are on (e.g. radar, PIR or both) |
+| `sensitivity` | No | Setup checks: how sensitive detection is |
+| `outages` | No | Reset warning: a count that starts over when the sensor is paired again |
 
 Without `distance` and `track`, the aim test is unavailable for that sensor.
 

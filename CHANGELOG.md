@@ -2,6 +2,25 @@
 
 All notable changes to Blip. Versions follow the integration's `manifest.json`.
 
+## 0.6.0 (2026-12-13)
+
+### Added
+- **Setup checks (FP300):** a warning when radar is off (Presence detection options set to PIR only), since bands and the aim test need it, and a tip when Motion sensitivity is Low. Checks stay quiet when Home Assistant doesn't show the setting.
+- **Reset warning (FP300):** Blip remembers the bands the sensor last confirmed after a Save. If they come back all on, or the power outage count starts over (it counts since pairing), Blip says the sensor looks reset. Saving all bands on never triggers it. Dismiss hides it.
+- **Your language and units:** the panel follows Home Assistant's language (English, Dutch, German, French and Spanish; others show English) and its unit system (meters on metric, feet otherwise).
+- **Why no sensor was found:** if Blip recognizes a sensor that's on ZHA, Matter or HomeKit, the empty page names it and says Blip needs Zigbee2MQTT; on Zigbee2MQTT it says the entities are missing.
+- **FP1 events:** if the FP1's event entity is missing, the Aim test explains how to turn on Zigbee2MQTT's experimental event entities.
+- **Diagnostics:** now include the Zigbee2MQTT version, the unit system and language, which integration each sensor uses, and sensors Blip recognizes but can't use.
+- **Troubleshooting** section in the README, and a Zigbee2MQTT version field on the bug report form.
+- **Send again:** after 30 seconds of waiting for a distance, a button re-sends the tracking request, with a hint to check Target distance on the device page.
+
+### Changed
+- **Aim test:** while waiting for a distance, Blip re-sends the tracking request as soon as the sensor shows it's awake (at most every 15 seconds), instead of waiting up to 10 minutes.
+- **Renamed entities:** Blip still finds a sensor's entities after you rename their ids, or when Home Assistant numbers a duplicate (`…_2`), by looking within the sensor's device.
+- **Clock differences:** readings are timed when they reach the phone, tablet or computer showing Blip, not by Home Assistant's clock, so a clock that's off no longer keeps Blip waiting or saying "lost you".
+- **Missing aim-test entities:** the note names the entity Blip can't find (Target distance or Track target distance) and says to turn it on from the device page.
+- **Profiles:** new optional roles `detection_mode`, `sensitivity` and `outages`, and a `setup` list of checks.
+
 ## 0.5.1 (2026-12-13)
 
 Docs and listing housekeeping ahead of the HACS default store review; the Blip page itself is unchanged.

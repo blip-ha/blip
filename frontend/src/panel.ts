@@ -1,19 +1,38 @@
 import { LitElement, html, nothing, type PropertyValues } from "lit";
-import { decodeMask, encodeMask, mToFt, renderFan } from "./fan";
+import { decodeMask, encodeMask, renderFan } from "./fan";
+import { EN, FEET, hasKey, pickLang, translator, unitsFor, type T, type Units } from "./i18n";
 import { mark, wordmark } from "./brand";
-import { discover, type Sensor } from "./discovery";
+import { discover, findUnsupported, type Sensor } from "./discovery";
 import { DEFAULT_LOST_S, DEFAULT_REARM_MIN, PROFILES } from "./profile";
 import { aimView, pillText } from "./aim";
-import { lastSeen, type HomeAssistant } from "./hass";
+import type { HomeAssistant } from "./hass";
 import { styles } from "./styles";
 import { parseConfiguredRegions, type RegionDefinition } from "./regions";
 import { renderRegionGrid } from "./regions-view";
 import { updateRegionOccupancy, type RegionOccupancy } from "./region-occupancy";
+import { bandsLookReset, entityLabel, missingAimEntities, outageCheck, setupNotices } from "./setup-checks";
 
 declare const __BLIP_VERSION__: string;
 
 const SENSOR_KEY = "blip.sensor";
+/** Per sensor: the band mask the sensor last confirmed after a Save in Blip. */
+const SAVED_KEY = (key: string) => `blip.saved_bands.${key}`;
+/** Per sensor: the last power outage count Blip saw, and a flag once it dropped. */
+const OUTAGES_KEY = (key: string) => `blip.outages.${key}`;
+const RESET_KEY = (key: string) => `blip.reset_seen.${key}`;
+/** Show "Send again" after this long without a reading. */
+const SEND_AGAIN_S = 30;
+/** While waiting, re-send Track when the sensor shows it's awake, at most this often. */
+const WAKE_RESEND_MS = 15 * 1000;
 const INTEGRATIONS = { zigbee2mqtt: "Zigbee2MQTT", zha: "ZHA", matter: "Matter" } as const;
+/** Integration domains from a device's identifiers, as people know them. */
+const DOMAIN_NAMES: Record<string, string> = {
+  zha: "ZHA",
+  matter: "Matter",
+  homekit_controller: "HomeKit",
+  deconz: "deCONZ",
+  mqtt: "Zigbee2MQTT",
+};
 const ISSUES = "https://github.com/blip-ha/blip/issues/new";
 
 /**
@@ -44,6 +63,18 @@ const store = {
     } catch {
       /* storage unavailable */
     }
+  },
+  remove: (k: string) => {
+    try {
+      localStorage.removeItem(k);
+    } catch {
+      /* storage unavailable */
+    }
+  },
+  num: (k: string): number | null => {
+    const v = store.get(k);
+    const n = v === null ? NaN : Number(v);
+    return Number.isFinite(n) ? n : null;
   },
 };
 
@@ -84,6 +115,17 @@ export class BlipPanel extends LitElement {
   private registries?: [unknown, unknown];
   private rearm?: number;
   private clock?: number;
+  private t: T = EN;
+  private units: Units = FEET;
+  private langKey = "";
+  /**
+   * When each of the sensor's entities last changed, by this device's clock. Home Assistant's own
+   * timestamps come from its clock, which can be seconds off from the phone, tablet or computer
+   * showing Blip; comparing the two kept Blip waiting or saying "lost you". 0 = not seen change yet.
+   */
+  private arrivals = new Map<string, { stamp: string; at: number }>();
+  private lastWake = 0; // newest sensor update seen while waiting for a distance
+  private lastPress = 0; // when Blip last pressed Track
 
   constructor() {
     super();
@@ -106,11 +148,15 @@ export class BlipPanel extends LitElement {
 
   protected willUpdate(changed: PropertyValues<this>) {
     if (changed.has("hass") && this.hass) {
+      this.refreshLocale();
       this.refreshSensors();
       this.refreshFp1Regions();
       this.refreshFp1Occupancy();
       this.checkSaveConfirmed();
-    }
+      this.checkOutages();
+      this.trackArrivals();
+      this.checkWake();
+    } else if ((changed as Map<PropertyKey, unknown>).has("now") && this.hass) this.checkWake();
   }
 
   /**
@@ -123,8 +169,67 @@ export class BlipPanel extends LitElement {
     const s = this.current();
     const raw = s?.entities.range ? this.hass!.states[s.entities.range]?.state : undefined;
     if (raw === undefined || raw === "" || Number(raw) !== this.pendingMask) return;
+    store.set(SAVED_KEY(s!.key), String(this.pendingMask));
     this.pendingMask = null;
     if (this.aimOn) this.rearmTrack();
+  }
+
+  /** Home Assistant's language and unit system decide the panel's text and distance units. */
+  private refreshLocale() {
+    const lang = pickLang(this.hass!.locale?.language ?? this.hass!.language);
+    if (lang !== this.langKey) {
+      this.langKey = lang;
+      this.t = translator(lang);
+    }
+    this.units = unitsFor(this.hass!.config?.unit_system?.length);
+  }
+
+  /** Remember the sensor's power outage count; flag a reset if it goes down (it counts since pairing). */
+  private checkOutages() {
+    const s = this.current();
+    const id = s?.entities.outages;
+    if (!s || !id) return;
+    const { store: next, dropped } = outageCheck(store.num(OUTAGES_KEY(s.key)), this.hass!.states[id]?.state);
+    if (next !== null) store.set(OUTAGES_KEY(s.key), String(next));
+    if (dropped) store.set(RESET_KEY(s.key), "1");
+  }
+
+  /**
+   * A sleepy sensor can miss a Track press sent while it was asleep. While the aim test waits for
+   * a distance, any new update from the sensor (presence, PIR, battery, ...) means it's awake
+   * right now, so press Track again instead of waiting for the next re-arm.
+   */
+  private checkWake() {
+    const s = this.current();
+    if (!this.aimOn || !s?.entities.track) return;
+    if (s.entities.distance && this.arrivedAt(s.entities.distance) >= this.aimStart) return; // already live
+    let newest = 0;
+    for (const [role, id] of Object.entries(s.entities)) {
+      if (role === "track" || !id) continue;
+      newest = Math.max(newest, this.arrivedAt(id));
+    }
+    if (newest <= Math.max(this.aimStart, this.lastWake)) return;
+    // Too soon after the last press: keep the update unhandled; the clock re-checks it.
+    if (Date.now() - this.lastPress < WAKE_RESEND_MS) return;
+    this.lastWake = newest;
+    this.pressTrack();
+  }
+
+  /** Note when each of the current sensor's entities changes, by this device's clock. */
+  private trackArrivals() {
+    const s = this.current();
+    if (!s) return;
+    for (const id of Object.values(s.entities)) {
+      const e = id ? this.hass!.states[id] : undefined;
+      if (!id || !e) continue;
+      const prev = this.arrivals.get(id);
+      if (!prev) this.arrivals.set(id, { stamp: e.last_updated, at: 0 });
+      else if (prev.stamp !== e.last_updated) this.arrivals.set(id, { stamp: e.last_updated, at: Date.now() });
+    }
+  }
+
+  private arrivedAt(id: string) {
+    return this.arrivals.get(id)?.at ?? 0;
   }
 
   /** Re-discover only when the registries or the set of entities change, not on every state update. */
@@ -217,6 +322,7 @@ export class BlipPanel extends LitElement {
   private pressTrack() {
     const s = this.current();
     if (!this.hass || !s?.entities.track) return;
+    this.lastPress = Date.now();
     this.call("button", "press", { entity_id: s.entities.track }).catch(() => {
       /* shown as "waiting"; the next re-arm retries */
     });
@@ -234,6 +340,7 @@ export class BlipPanel extends LitElement {
     this.aimOn = true;
     this.aimStart = Date.now();
     this.now = this.aimStart;
+    this.lastWake = 0;
     this.rearmTrack();
     this.clock = window.setInterval(() => (this.now = Date.now()), 250);
   }
@@ -276,7 +383,7 @@ export class BlipPanel extends LitElement {
     const s = this.current();
     if (!this.hass || !s || !this.draft) return;
     if (!this.draft.some(Boolean)) {
-      this.saveError = "Turn on at least one band.";
+      this.saveError = this.t("oneBand");
       return;
     }
     const mask = encodeMask(this.draft);
@@ -286,8 +393,22 @@ export class BlipPanel extends LitElement {
       this.draft = null;
       this.saveError = "";
     } catch {
-      this.saveError = "Couldn't save. Check your connection and try again.";
+      this.saveError = this.t("saveFailed");
     }
+  }
+
+  /** "Send again" while waiting: press Track now and restart the re-arm from here. */
+  private sendAgain() {
+    this.rearmTrack();
+  }
+
+  /** Hide the reset warning: forget the saved bands and the outage flag for this sensor. */
+  private dismissReset() {
+    const s = this.current();
+    if (!s) return;
+    store.remove(SAVED_KEY(s.key));
+    store.remove(RESET_KEY(s.key));
+    this.requestUpdate();
   }
 
   private pick(e: Event) {
@@ -309,7 +430,7 @@ export class BlipPanel extends LitElement {
   private renderHeader() {
     return html`<header>
       ${this.narrow
-        ? html`<button class="menu" aria-label="Open sidebar" @click=${this.toggleMenu}>
+        ? html`<button class="menu" aria-label=${this.t("openSidebar")} @click=${this.toggleMenu}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z" fill="currentColor" /></svg>
           </button>`
         : nothing}
@@ -317,24 +438,41 @@ export class BlipPanel extends LitElement {
     </header>`;
   }
 
+  /** Why Blip found nothing: sensors it recognizes but can't use, and where they're connected. */
+  private renderUnsupported() {
+    const list = findUnsupported(this.hass!, PROFILES, this.sensors);
+    if (!list.length) return nothing;
+    return html`<ul class="unsupported">
+      ${list.map((u) => {
+        const via = u.integration ? DOMAIN_NAMES[u.integration] ?? u.integration : undefined;
+        const text =
+          via && u.integration !== "mqtt"
+            ? this.t("foundOn", { name: u.name, model: u.profile.name, integration: via })
+            : this.t("foundNoEntities", { name: u.name, model: u.profile.name });
+        return html`<li>${text}</li>`;
+      })}
+    </ul>`;
+  }
+
   private renderFooter() {
     const s = this.current();
     const model = s ? this.hass?.devices?.[s.key]?.model : undefined;
     return html`<div class="footmark">${mark(44, "blip")}</div>
       <p class="ver">v${__BLIP_VERSION__}</p>
-      <p class="report"><a href=${reportUrl(__BLIP_VERSION__, this.hass?.config?.version, s, model)} target="_blank" rel="noopener noreferrer">Report a problem</a></p>`;
+      <p class="report"><a href=${reportUrl(__BLIP_VERSION__, this.hass?.config?.version, s, model)} target="_blank" rel="noopener noreferrer">${this.t("reportProblem")}</a></p>`;
   }
 
   render() {
     if (!this.hass)
-      return html`<main>${this.renderHeader()}<div class="card"><p class="muted">Connecting to Home Assistant…</p></div></main>`;
+      return html`<main>${this.renderHeader()}<div class="card"><p class="muted">${this.t("connecting")}</p></div></main>`;
     const s = this.current();
     if (!s)
       return html`<main>
         ${this.renderHeader()}
         <div class="card">
-          <h2>No supported sensor found</h2>
-          <p class="muted">Blip works with:</p>
+          <h2>${this.t("noSensor")}</h2>
+          ${this.renderUnsupported()}
+          <p class="muted">${this.t("worksWith")}</p>
           <ul class="supported">
             ${PROFILES.map((p) => html`<li>${p.name} <span class="muted">(${INTEGRATIONS[p.integration]})</span></li>`)}
           </ul>
@@ -355,7 +493,7 @@ export class BlipPanel extends LitElement {
     return html`<main>
       ${this.renderHeader()}
       <label class="sensor">
-        <span class="sensor-label">Sensor</span>
+        <span class="sensor-label">${this.t("sensor")}</span>
         ${this.sensors.length > 1
           ? html`<span class="select-wrap">
               <select class="picker" .value=${s.key} @change=${this.pick}>
@@ -371,37 +509,38 @@ export class BlipPanel extends LitElement {
       <section class="card aim">
         <div class="aim-row">
           <div>
-            <h2>Aim test</h2>
-            <p class="muted">See which regions respond as you walk the room.</p>
+            <h2>${this.t("aimTest")}</h2>
+            <p class="muted">${this.t("aimRegions")}</p>
           </div>
           <button
             class="switch ${this.regionTestOn ? "on" : ""}"
             role="switch"
             aria-checked=${this.regionTestOn ? "true" : "false"}
-            aria-label="Aim test"
+            aria-label=${this.t("aimTest")}
             ?disabled=${offline}
             @click=${this.toggleRegionTest}
           ><i></i></button>
         </div>
+        ${s.profile.entities.action && !s.entities.action ? html`<p class="muted aim-note">${this.t("noEvents")}</p>` : nothing}
         ${this.regionTestOn
           ? html`<div class="aim-state live">
-              <strong>Coverage test active</strong>
-              <span>Active regions: ${[...occupied].sort((a, b) => a - b).join(", ") || "None"}</span>
+              <strong>${this.t("coverageActive")}</strong>
+              <span>${this.t("activeRegions", { list: [...occupied].sort((a, b) => a - b).join(", ") || this.t("none") })}</span>
             </div>`
           : nothing}
       </section>
       <section class="card">
-        <h2>Detection grid</h2>
-        <p class="muted">Sensor position</p>
-        ${renderRegionGrid({ spec, regions: this.fp1Regions.get(s.key) ?? [], occupied, live: this.regionTestOn })}
-        <p class="muted">${spec.columns} × ${spec.rows} cells · Up to ${spec.max_regions} regions</p>
-        <p class="muted">Lit cells show live region occupancy while Aim test is active.</p>
+        <h2>${this.t("detectionGrid")}</h2>
+        <p class="muted">${this.t("sensorPosition")}</p>
+        ${renderRegionGrid({ spec, regions: this.fp1Regions.get(s.key) ?? [], occupied, live: this.regionTestOn, t: this.t })}
+        <p class="muted">${this.t("gridInfo", { cols: spec.columns, rows: spec.rows, max: spec.max_regions })}</p>
+        <p class="muted">${this.t("gridLit")}</p>
       </section>
       <section class="card status ${offline ? "" : presence ? "present" : ""}">
         <div class="icon" aria-hidden="true">${presence ? "●" : "○"}</div>
         <div>
-          <h2>${offline ? "Sensor offline" : presence ? "Presence detected" : "No presence detected"}</h2>
-          <p class="muted">mmWave ${offline ? "unavailable" : presence ? "on" : "off"}</p>
+          <h2>${offline ? this.t("offline") : presence ? this.t("presenceDetected") : this.t("noPresence")}</h2>
+          <p class="muted">${this.t("mmwave", { state: offline ? this.t("unavailable") : presence ? this.t("on") : this.t("off") })}</p>
         </div>
       </section>
       ${this.renderFooter()}
@@ -426,7 +565,19 @@ export class BlipPanel extends LitElement {
     const pir = st(e.pir)?.state === "on";
     const battery = st(e.battery)?.state;
     const offline = st(e.presence)?.state === "unavailable";
-    const maxFt = mToFt((enabled.lastIndexOf(true) + 1) * band.size_m);
+    const maxM = (enabled.lastIndexOf(true) + 1) * band.size_m;
+    const t = this.t;
+    const u = this.units;
+    const notices = setupNotices(profile, e, this.hass!.states).map((n) => {
+      const key = `setup.${profile.id}.${n.role}`;
+      return hasKey(key) ? { ...n, message: t(key) } : n;
+    });
+    const full = encodeMask(Array<boolean>(band.count).fill(true));
+    const savedMask = store.num(SAVED_KEY(s.key));
+    const bandsReset = bandsLookReset(savedMask, known ? mask : undefined, full, this.pendingMask !== null);
+    const outagesReset = store.get(RESET_KEY(s.key)) === "1";
+    const missing = missingAimEntities(profile, e);
+    const distLabel = profile.entities.distance ? entityLabel(profile.entities.distance) : "distance";
 
     const dist = st(e.distance);
     const meters = Number(dist?.state);
@@ -438,7 +589,7 @@ export class BlipPanel extends LitElement {
       now: this.now,
       presence,
       enabled,
-      distance: dist && !Number.isNaN(meters) ? { meters, seenAt: lastSeen(dist) } : undefined,
+      distance: dist && !Number.isNaN(meters) ? { meters, seenAt: this.arrivedAt(e.distance!) } : undefined,
     });
     const { live, active, lost, waitedS } = view;
     const pill = pillText({
@@ -449,7 +600,9 @@ export class BlipPanel extends LitElement {
       aimOn: this.aimOn,
       known,
       onCount,
-      maxFt,
+      maxM,
+      t,
+      units: u,
       view,
     });
 
@@ -457,7 +610,7 @@ export class BlipPanel extends LitElement {
       ${this.renderHeader()}
 
       <label class="sensor">
-        <span class="sensor-label">Sensor</span>
+        <span class="sensor-label">${this.t("sensor")}</span>
         ${this.sensors.length > 1
           ? html`<span class="select-wrap">
               <select class="picker" .value=${s.key} @change=${this.pick}>
@@ -471,35 +624,61 @@ export class BlipPanel extends LitElement {
       <section class="card status ${offline ? "" : presence ? "present" : ""}">
         <div class="icon" aria-hidden="true">${presence ? "●" : "○"}</div>
         <div>
-          <h2>${offline ? "Sensor offline" : presence ? "Someone's here" : "No one detected"}</h2>
-          <p class="muted">mmWave ${presence ? "on" : "off"} · PIR ${pir ? "on" : "off"}</p>
-          ${battery !== undefined ? html`<p class="muted batt">Battery ${battery}%</p>` : nothing}
+          <h2>${offline ? t("offline") : presence ? t("someoneHere") : t("noOne")}</h2>
+          <p class="muted">${t("mmwavePir", { mm: presence ? t("on") : t("off"), pir: pir ? t("on") : t("off") })}</p>
+          ${battery !== undefined ? html`<p class="muted batt">${t("battery", { pct: battery })}</p>` : nothing}
         </div>
       </section>
+
+      ${bandsReset || outagesReset
+        ? html`<section class="card notice warn reset" role="alert">
+            <h2>${t("looksReset")}</h2>
+            ${bandsReset
+              ? html`<p>${t("resetBands", { count: band.count, saved: decodeMask(savedMask!, band.count).filter(Boolean).length })}</p>`
+              : nothing}
+            ${outagesReset ? html`<p>${t("resetOutages")}</p>` : nothing}
+            <button class="ghost dismiss" @click=${this.dismissReset}>${t("dismiss")}</button>
+          </section>`
+        : nothing}
+
+      ${notices.length
+        ? html`<section class="card notice setup">
+            <h2>${t("sensorSetup")}</h2>
+            ${notices.map((n) => html`<p class="${n.level}"><strong>${n.level === "warn" ? t("needsChange") : t("tip")}</strong> ${n.message}</p>`)}
+          </section>`
+        : nothing}
 
       <section class="card aim">
         <div class="aim-row">
           <div>
-            <h2>Aim test</h2>
-            <p class="muted">See which band responds as you walk the room.</p>
+            <h2>${this.t("aimTest")}</h2>
+            <p class="muted">${t("aimBands")}</p>
           </div>
           <button
             class="switch ${this.aimOn ? "on" : ""}"
             role="switch"
             aria-checked=${this.aimOn ? "true" : "false"}
-            aria-label="Aim test"
+            aria-label=${this.t("aimTest")}
             ?disabled=${!e.track || !e.distance}
             @click=${this.toggleAim}
           ><i></i></button>
         </div>
         ${!e.track || !e.distance
-          ? html`<p class="muted aim-note">This sensor doesn't expose distance tracking.</p>`
+          ? html`<p class="muted aim-note">${missing.length
+              ? t(missing.length > 1 ? "missingMany" : "missingOne", { names: missing.join(` ${t("and")} `) })
+              : t("noTracking")}</p>`
           : this.aimOn
             ? live
-              ? html`<div class="aim-state live"><strong>Coverage test active</strong><span>The band you're in lights up as you move.</span></div>`
-              : profile.behavior.sleepy
-                ? html`<div class="aim-state wait"><strong>Tap your sensor's button once</strong><span>Quick tap, don't hold (holding can reset it). Waiting for sensor… ${waitedS}s</span></div>`
-                : html`<div class="aim-state wait"><strong>Waiting for sensor…</strong><span>${waitedS}s</span></div>`
+              ? html`<div class="aim-state live"><strong>${t("coverageActive")}</strong><span>${t("bandLights")}</span></div>`
+              : html`<div class="aim-state wait">
+                  ${profile.behavior.sleepy
+                    ? html`<strong>${t("tapButton")}</strong><span>${t("tapHint", { s: waitedS })}</span>`
+                    : html`<strong>${t("waiting")}</strong><span>${t("seconds", { s: waitedS })}</span>`}
+                  ${waitedS >= SEND_AGAIN_S
+                    ? html`<span class="still">${t("stillNothing", { entity: distLabel })}</span>
+                        <button class="ghost send-again" @click=${this.sendAgain}>${t("sendAgain")}</button>`
+                    : nothing}
+                </div>`
             : nothing}
       </section>
 
@@ -509,47 +688,47 @@ export class BlipPanel extends LitElement {
           ? nothing
           : html`<button class="ghost editbtn" @click=${() => this.startEdit(this.pendingMask !== null ? decodeMask(this.pendingMask, band.count) : enabled)}>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="7" r="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="17" r="2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-              Edit bands
+              ${t("editBands")}
             </button>`}
       </div>
       ${this.pendingMask !== null && !editing
-        ? html`<p class="muted pending">Saved. Tap your sensor's button once to apply it now, or it applies on the sensor's next check-in.</p>`
+        ? html`<p class="muted pending">${t("savedPending")}</p>`
         : nothing}
 
-      <div class="fan">${renderFan({ band, angleDeg: profile.field_of_view.angle_deg, enabled: shown, presence: false, active: editing ? undefined : active, lost: !editing && !!lost, editing, selected: this.sel })}</div>
+      <div class="fan">${renderFan({ band, angleDeg: profile.field_of_view.angle_deg, enabled: shown, presence: false, active: editing ? undefined : active, lost: !editing && !!lost, editing, selected: this.sel, metric: u.metric, ariaLabel: t("fanAria", { count: band.count }) })}</div>
 
       <div class="legend">
-        <span><i class="sw here"></i> you're here</span><span><i class="sw lost"></i> lost you</span>
-        <span><i class="sw on"></i> band on</span>
-        <span><i class="sw off"></i> band off</span>
+        <span><i class="sw here"></i> ${t("legendHere")}</span><span><i class="sw lost"></i> ${t("legendLost")}</span>
+        <span><i class="sw on"></i> ${t("legendOn")}</span>
+        <span><i class="sw off"></i> ${t("legendOff")}</span>
       </div>
-      <p class="note">Outline is the rated ${profile.field_of_view.angle_deg}°. Edges may be shorter.</p>
+      <p class="note">${t("outline", { deg: profile.field_of_view.angle_deg })}</p>
 
       ${editing
         ? html`<section class="card edit">
-            <h2>Edit bands</h2>
-            <p class="muted">Tap a band to switch it on or off. Band 1 is closest to the sensor.</p>
+            <h2>${t("editBands")}</h2>
+            <p class="muted">${t("editHelp")}</p>
             <div class="chips">
               ${this.draft!.map(
                 (on, i) => html`<button
                   class="chip ${on ? "on" : "off"} ${i === this.sel ? "sel" : ""}"
                   aria-pressed=${on ? "true" : "false"}
-                  aria-label=${`Band ${i + 1}, ${mToFt(i * band.size_m).toFixed(1)} to ${mToFt((i + 1) * band.size_m).toFixed(1)} feet, ${on ? "on" : "off"}`}
+                  aria-label=${t("bandAria", { n: i + 1, from: u.fmt(i * band.size_m), to: u.fmt((i + 1) * band.size_m), unitLong: t(u.metric ? "meters" : "feet"), state: on ? t("on") : t("off") })}
                   @click=${() => {
                     this.sel = i;
                     this.toggleBand(i);
                   }}
                 >
                   <strong>${i + 1}</strong>
-                  <span>${mToFt(i * band.size_m).toFixed(1)}–${mToFt((i + 1) * band.size_m).toFixed(1)}</span>
+                  <span>${u.fmt(i * band.size_m)}–${u.fmt((i + 1) * band.size_m)}</span>
                 </button>`,
               )}
             </div>
-            <p class="chip-unit">Distances in feet</p>
+            <p class="chip-unit">${t("distancesIn", { unitLong: t(u.metric ? "meters" : "feet") })}</p>
             <div class="edit-actions">
-              <button class="ghost" @click=${() => (this.draft = Array<boolean>(band.count).fill(true))}>All on</button>
-              <button class="ghost" @click=${this.onCancel}>Cancel</button>
-              <button class="primary" ?disabled=${!changed} @click=${this.saveBands}>Save</button>
+              <button class="ghost" @click=${() => (this.draft = Array<boolean>(band.count).fill(true))}>${t("allOn")}</button>
+              <button class="ghost" @click=${this.onCancel}>${t("cancel")}</button>
+              <button class="primary" ?disabled=${!changed} @click=${this.saveBands}>${t("save")}</button>
             </div>
             ${this.saveError ? html`<p class="err">${this.saveError}</p>` : nothing}
           </section>`

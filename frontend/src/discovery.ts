@@ -25,13 +25,42 @@ export function entityMatches(id: string, state: HassEntity | undefined, m: Enti
   return m.max === undefined || Number(state?.attributes.max) === m.max;
 }
 
+const words = (s: string) => s.toLowerCase().replace(/[_\s]+/g, " ").trim();
+
+/**
+ * Second chance for an entity of a known device whose id doesn't end in the suffix: a duplicate
+ * Home Assistant numbered ("…_target_distance_2"), or an id someone renamed while the entity's
+ * name still ends in the suffix's words ("Office Target distance").
+ */
+export function entityMatchesLoosely(id: string, state: HassEntity | undefined, m: EntityMatch, name?: string | null) {
+  if (!id.startsWith(m.domain + ".")) return false;
+  if (m.max !== undefined && Number(state?.attributes.max) !== m.max) return false;
+  if (id.replace(/_\d+$/, "").endsWith(m.suffix)) return true;
+  const want = words(m.suffix);
+  const label = words(String(name ?? state?.attributes.friendly_name ?? ""));
+  return !!label && (label === want || label.endsWith(" " + want));
+}
+
 /** Pick each role's entity from a device's entities; undefined if a required role is missing. */
-function resolve(profile: Profile, ids: string[], states: Hass["states"], prefix?: string) {
+function resolve(profile: Profile, ids: string[], states: Hass["states"], prefix?: string, names?: Hass["entities"]) {
   const out: Partial<Record<Role, string>> = {};
+  const taken = new Set<string>();
   for (const [role, m] of Object.entries(profile.entities) as [Role, EntityMatch][]) {
     const hits = ids.filter((id) => entityMatches(id, states[id], m));
     // Prefer `<domain>.<prefix><suffix>` when grouping by prefix (den vs den_2).
     out[role] = (prefix && hits.find((id) => id === `${m.domain}.${prefix}${m.suffix}`)) || hits[0];
+    if (out[role]) taken.add(out[role]!);
+  }
+  // Within one device, renamed or numbered entities still belong to it.
+  if (names) {
+    for (const [role, m] of Object.entries(profile.entities) as [Role, EntityMatch][]) {
+      if (out[role]) continue;
+      const hit = ids.find((id) => !taken.has(id) && entityMatchesLoosely(id, states[id], m, names[id]?.name));
+      if (hit) {
+        out[role] = hit;
+        taken.add(hit);
+      }
+    }
   }
   const required = MODES[profile.mode]?.required ?? [];
   return required.every((r) => out[r]) ? out : undefined;
@@ -43,7 +72,7 @@ function resolve(profile: Profile, ids: string[], states: Hass["states"], prefix
  * 2. Otherwise, devices (or entity-id prefixes, without a registry) whose entities match a
  *    profile's required roles, including the range entity's `max`.
  */
-export function discover(hass: Hass, allProfiles: Profile[]): Sensor[] {
+export function discover(hass: Hass, allProfiles: Profile[], { loose = true }: { loose?: boolean } = {}): Sensor[] {
   // Only profiles whose mode this version can draw; never crash on one that isn't.
   const profiles = allProfiles.filter((p) => !!MODES[p.mode]);
   const { states } = hass;
@@ -68,7 +97,7 @@ export function discover(hass: Hass, allProfiles: Profile[]): Sensor[] {
   for (const [devId, dev] of Object.entries(devices)) {
     const profile = profiles.find((p) => p.match.devices.some((m) => deviceMatches(dev, m)));
     if (!profile) continue;
-    const roles = resolve(profile, byDevice.get(devId) ?? [], states);
+    const roles = resolve(profile, byDevice.get(devId) ?? [], states, undefined, loose ? entities : undefined);
     if (!roles) continue;
     found.push({ key: devId, name: deviceName(devId) || profile.name, profile, entities: roles, matchedBy: "model" });
     claimed.add(devId);
@@ -100,7 +129,7 @@ export function discover(hass: Hass, allProfiles: Profile[]): Sensor[] {
           return obj.startsWith(prefix + "_") && !longer.some((p) => obj.startsWith(p + "_"));
         });
       }
-      const roles = resolve(profile, ids, states, devId ? undefined : prefix);
+      const roles = resolve(profile, ids, states, devId ? undefined : prefix, devId && loose ? entities : undefined);
       if (!roles) return;
       const key = devId ?? prefix;
       if (found.some((s) => s.key === key)) return;
@@ -117,4 +146,36 @@ export function discover(hass: Hass, allProfiles: Profile[]): Sensor[] {
   }
 
   return found.sort((a, b) => a.name.localeCompare(b.name) || a.key.localeCompare(b.key));
+}
+
+/** A device that looks like a supported sensor but that Blip couldn't use. */
+export interface Unsupported {
+  key: string;
+  name: string;
+  profile: Profile;
+  /** Integration domain from the device's identifiers, e.g. "zha", "matter", "mqtt". */
+  integration?: string;
+}
+
+/**
+ * Devices that look like a sensor Blip knows (the profile's model, or its model name such as
+ * "FP300" in the device's model or name) but weren't found, usually because they're on ZHA,
+ * Matter or a hub rather than Zigbee2MQTT. Used to say why Blip found nothing.
+ */
+export function findUnsupported(hass: Pick<HomeAssistant, "devices">, allProfiles: Profile[], found: Sensor[]): Unsupported[] {
+  const devices = hass.devices ?? {};
+  const seen = new Set(found.map((s) => s.key));
+  const out: Unsupported[] = [];
+  for (const [id, dev] of Object.entries(devices)) {
+    if (seen.has(id)) continue;
+    const profile = allProfiles.find((p) => {
+      if (p.match.devices.some((m) => deviceMatches(dev, m))) return true;
+      const tokens = p.name.split(/\s+/).filter((w) => /\d/.test(w));
+      const text = [dev.model, dev.model_id, dev.name, dev.name_by_user].filter(Boolean).join(" ");
+      return tokens.some((tk) => new RegExp(`(^|[^a-z0-9])${tk}([^a-z0-9]|$)`, "i").test(text));
+    });
+    if (!profile) continue;
+    out.push({ key: id, name: dev.name_by_user || dev.name || profile.name, profile, integration: dev.identifiers?.[0]?.[0] });
+  }
+  return out.sort((a, b) => a.name.localeCompare(b.name));
 }

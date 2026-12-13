@@ -79,3 +79,45 @@ async def test_diagnostics(hass: HomeAssistant, hass_client) -> None:
     text = json.dumps(diag)
     for secret in PRIVATE:
         assert secret not in text, secret
+
+
+async def test_diagnostics_versions_units_and_unsupported(hass: HomeAssistant, hass_client) -> None:
+    """Zigbee2MQTT's version, the unit system, and an FP300 on ZHA that Blip can't use yet."""
+    assert await async_setup_component(hass, "http", {})
+    await _fp300(hass)
+    devices = dr.async_get(hass)
+    mqtt = hass.config_entries.async_entries("mqtt")[0]
+    devices.async_get_or_create(
+        config_entry_id=mqtt.entry_id,
+        identifiers={("mqtt", "zigbee2mqtt_bridge_0x00")},
+        manufacturer="Zigbee2MQTT",
+        model="Bridge",
+        name="Zigbee2MQTT Bridge",
+        sw_version="2.6.1",
+    )
+    zha = MockConfigEntry(domain="zha", title="ZHA")
+    zha.add_to_hass(hass)
+    devices.async_get_or_create(
+        config_entry_id=zha.entry_id,
+        identifiers={("zha", "00:11:22:33:44:55:66:77")},
+        manufacturer="Aqara",
+        model="lumi.sensor_occupy.agl8",
+        name="Jordan Office FP300",
+    )
+    result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": config_entries.SOURCE_USER})
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {})
+    await hass.async_block_till_done()
+
+    diag = await _download(hass, hass_client, result["result"])
+
+    assert diag["zigbee2mqtt_version"] == "2.6.1"
+    assert diag["unit_system"] in ("metric", "us_customary")
+    assert len(diag["sensors"]) == 1
+    [other] = diag["unsupported_sensors"]
+    assert other["profile"] == "aqara_fp300"
+    assert other["integrations"] == ["zha"] and other["identifier_domains"] == ["zha"]
+    assert other["model"] == "lumi.sensor_occupy.agl8"
+
+    text = json.dumps(diag)
+    for secret in PRIVATE:
+        assert secret not in text, secret
