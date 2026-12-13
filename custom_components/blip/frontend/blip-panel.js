@@ -473,9 +473,9 @@ var he = class {
 	_$AI(e) {
 		B(this, e);
 	}
-}, be = C.litHtmlPolyfillSupport;
-be?.(z, V), (C.litHtmlVersions ??= []).push("3.3.3");
-var xe = (e, t, n) => {
+};
+(0, C.litHtmlPolyfillSupport)?.(z, V), (C.litHtmlVersions ??= []).push("3.3.3");
+var be = (e, t, n) => {
 	let r = n?.renderBefore ?? t, i = r._$litPart$;
 	if (i === void 0) {
 		let e = n?.renderBefore ?? null;
@@ -492,7 +492,7 @@ var xe = (e, t, n) => {
 	}
 	update(e) {
 		let t = this.render();
-		this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(e), this._$Do = xe(t, this.renderRoot, this.renderOptions);
+		this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(e), this._$Do = be(t, this.renderRoot, this.renderOptions);
 	}
 	connectedCallback() {
 		super.connectedCallback(), this._$Do?.setConnected(!0);
@@ -504,13 +504,11 @@ var xe = (e, t, n) => {
 		return I;
 	}
 };
-W._$litElement$ = !0, W.finalized = !0, U.litElementHydrateSupport?.({ LitElement: W });
-var Se = U.litElementPolyfillSupport;
-Se?.({ LitElement: W }), (U.litElementVersions ??= []).push("4.2.2");
+W._$litElement$ = !0, W.finalized = !0, U.litElementHydrateSupport?.({ LitElement: W }), (0, U.litElementPolyfillSupport)?.({ LitElement: W }), (U.litElementVersions ??= []).push("4.2.2");
 // src/fan.ts
-var G = 200, K = 222, Ce = 192, q = (e) => e * 3.28084, J = (e, t) => Array.from({ length: t }, (t, n) => (e >>> n & 1) == 1), Y = (e) => e.reduce((e, t, n) => t ? e | 1 << n : e, 0) >>> 0;
-function we({ band: e, angleDeg: t, enabled: n, presence: r, active: i, lost: a, editing: o, selected: s }) {
-	let c = t / 2, l = Ce / e.count, u = (e, t) => {
+var G = 200, K = 222, xe = 192, q = (e) => e * 3.28084, J = (e, t) => Array.from({ length: t }, (t, n) => (e >>> n & 1) == 1), Y = (e) => e.reduce((e, t, n) => t ? e | 1 << n : e, 0) >>> 0;
+function Se({ band: e, angleDeg: t, enabled: n, presence: r, active: i, lost: a, editing: o, selected: s }) {
+	let c = t / 2, l = xe / e.count, u = (e, t) => {
 		let n = t * Math.PI / 180;
 		return [G + e * Math.sin(n), K - e * Math.cos(n)];
 	}, d = (e, t) => {
@@ -534,12 +532,12 @@ function we({ band: e, angleDeg: t, enabled: n, presence: r, active: i, lost: a,
 var X = (e, t, n, r, i) => {
 	let a = (e) => e * Math.PI / 180, o = e + n * Math.cos(a(r)), s = t + n * Math.sin(a(r)), c = e + n * Math.cos(a(i)), l = t + n * Math.sin(a(i)), u = +(((i - r) % 360 + 360) % 360 > 180);
 	return `M${o.toFixed(2)} ${s.toFixed(2)}A${n} ${n} 0 ${u} 1 ${c.toFixed(2)} ${l.toFixed(2)}`;
-}, Z = 38, Q = 64, Te = `M4 6L4 ${Q} ${X(Z, Q, 34, 180, 450)}`, Ee = [
+}, Z = 38, Q = 64, Ce = `M4 6L4 ${Q} ${X(Z, Q, 34, 180, 450)}`, we = [
 	[12, 1],
 	[17, .75],
 	[22, .55],
 	[27, .4]
-], De = (e, t = "blip") => P`<svg
+], Te = (e, t = "blip") => P`<svg
   width=${Math.round(e * 80 / 106)}
   height=${e}
   viewBox="-2 0 80 106"
@@ -548,11 +546,11 @@ var X = (e, t, n, r, i) => {
   aria-hidden=${t ? L : "true"}
 >
   <g fill="none" stroke-linecap="round">
-    <path d=${Te} stroke="#c2410c" stroke-width="8" />
-    ${Ee.map(([e, t]) => F`<path d=${X(Z, Q, e, 270, 360)} stroke="#c084fc" stroke-opacity=${t} stroke-width="3.2" />`)}
+    <path d=${Ce} stroke="#c2410c" stroke-width="8" />
+    ${we.map(([e, t]) => F`<path d=${X(Z, Q, e, 270, 360)} stroke="#c084fc" stroke-opacity=${t} stroke-width="3.2" />`)}
   </g>
   <circle cx=${Z} cy=${Q} r="6.5" fill="#f3e8ff" />
-</svg>`, Oe = F`<svg viewBox="0 0 28 28" class="radar" aria-hidden="true">
+</svg>`, Ee = F`<svg viewBox="0 0 28 28" class="radar" aria-hidden="true">
   <g fill="none" stroke-linecap="round">
     ${[
 	[8, 1],
@@ -561,28 +559,28 @@ var X = (e, t, n, r, i) => {
 ].map(([e, t]) => F`<path d=${X(6, 22, e, -85, -5)} stroke="#c084fc" stroke-opacity=${t} stroke-width="2.4" />`)}
   </g>
   <circle cx="6" cy="22" r="4.6" fill="#a78bfa" />
-</svg>`, ke = () => P`<span class="wordmark" role="img" aria-label="blip"
-  ><span class="b">b</span><span>l</span><span class="i">ı<span class="dot">${Oe}</span></span
+</svg>`, De = () => P`<span class="wordmark" role="img" aria-label="blip"
+  ><span class="b">b</span><span>l</span><span class="i">ı<span class="dot">${Ee}</span></span
   ><span>p</span></span
->`, Ae = "\n  .wordmark { display: inline-flex; align-items: baseline; font-family: Inter, system-ui, sans-serif; font-weight: 700; line-height: 1; letter-spacing: -0.035em; color: #f4f0ff; }\n  .wordmark .b { color: #c2410c; }\n  .wordmark .i { position: relative; display: inline-block; margin-right: 0.03em; }\n  .wordmark .dot { position: absolute; left: 50%; margin-left: -0.075em; top: -0.075em; }\n  .wordmark .radar { height: 0.35em; width: auto; display: block; overflow: visible; }\n", $ = {
+>`, Oe = "\n  .wordmark { display: inline-flex; align-items: baseline; font-family: Inter, system-ui, sans-serif; font-weight: 700; line-height: 1; letter-spacing: -0.035em; color: #f4f0ff; }\n  .wordmark .b { color: #c2410c; }\n  .wordmark .i { position: relative; display: inline-block; margin-right: 0.03em; }\n  .wordmark .dot { position: absolute; left: 50%; margin-left: -0.075em; top: -0.075em; }\n  .wordmark .radar { height: 0.35em; width: auto; display: block; overflow: visible; }\n", $ = {
 	band: { required: ["range", "presence"] },
 	regions: { required: ["presence"] }
-}, je = (e, t) => !!e && !!t && e.trim().toLowerCase() === t.trim().toLowerCase();
-function Me(e, t) {
-	return Object.keys(t).every((n) => je(e[n], t[n]));
+}, ke = (e, t) => !!e && !!t && e.trim().toLowerCase() === t.trim().toLowerCase();
+function Ae(e, t) {
+	return Object.keys(t).every((n) => ke(e[n], t[n]));
 }
-function Ne(e, t, n) {
+function je(e, t, n) {
 	return !e.startsWith(n.domain + ".") || !e.endsWith(n.suffix) ? !1 : n.max === void 0 || Number(t?.attributes.max) === n.max;
 }
-function Pe(e, t, n, r) {
+function Me(e, t, n, r) {
 	let i = {};
 	for (let [a, o] of Object.entries(e.entities)) {
-		let e = t.filter((e) => Ne(e, n[e], o));
+		let e = t.filter((e) => je(e, n[e], o));
 		i[a] = r && e.find((e) => e === `${o.domain}.${r}${o.suffix}`) || e[0];
 	}
 	return ($[e.mode]?.required ?? []).every((e) => i[e]) ? i : void 0;
 }
-function Fe(e, t) {
+function Ne(e, t) {
 	let n = t.filter((e) => !!$[e.mode]), { states: r } = e, i = e.entities ?? {}, a = e.devices ?? {}, o = /* @__PURE__ */ new Map();
 	for (let e of Object.values(i)) {
 		if (!e.device_id) continue;
@@ -592,9 +590,9 @@ function Fe(e, t) {
 	for (let [e, t] of o) o.set(e, t.filter((e) => r[e]));
 	let s = [], c = /* @__PURE__ */ new Set(), l = (e) => a[e]?.name_by_user || a[e]?.name || "";
 	for (let [e, t] of Object.entries(a)) {
-		let i = n.find((e) => e.match.devices.some((e) => Me(t, e)));
+		let i = n.find((e) => e.match.devices.some((e) => Ae(t, e)));
 		if (!i) continue;
-		let a = Pe(i, o.get(e) ?? [], r);
+		let a = Me(i, o.get(e) ?? [], r);
 		a && (s.push({
 			key: e,
 			name: l(e) || i.name,
@@ -605,7 +603,7 @@ function Fe(e, t) {
 	}
 	for (let e of n) {
 		if (!e.entities.range) continue;
-		let t = $[e.mode].required[0], n = e.entities[t], a = Object.keys(r).filter((e) => Ne(e, r[e], n)).sort(), u = a.map((e) => e.slice(n.domain.length + 1, -n.suffix.length));
+		let t = $[e.mode].required[0], n = e.entities[t], a = Object.keys(r).filter((e) => je(e, r[e], n)).sort(), u = a.map((e) => e.slice(n.domain.length + 1, -n.suffix.length));
 		a.forEach((t, n) => {
 			let a = i[t]?.device_id ?? null;
 			if (a && c.has(a)) return;
@@ -618,7 +616,7 @@ function Fe(e, t) {
 					return n.startsWith(d + "_") && !e.some((e) => n.startsWith(e + "_"));
 				});
 			}
-			let p = Pe(e, f, r, a ? void 0 : d);
+			let p = Me(e, f, r, a ? void 0 : d);
 			if (!p) return;
 			let m = a ?? d;
 			if (s.some((e) => e.key === m)) return;
@@ -635,7 +633,7 @@ function Fe(e, t) {
 	return s.sort((e, t) => e.name.localeCompare(t.name) || e.key.localeCompare(t.key));
 }
 // src/profile.ts
-var Ie = /* #__PURE__ */ Object.assign({
+var Pe = /* #__PURE__ */ Object.assign({
 	"../../profiles/aqara_fp1.json": {
 		$schema: "./schema.json",
 		id: "aqara_fp1",
@@ -687,7 +685,7 @@ var Ie = /* #__PURE__ */ Object.assign({
 			range: {
 				domain: "number",
 				suffix: "_detection_range",
-				max: 16777215
+				max: 0xffffff
 			},
 			presence: {
 				domain: "binary_sensor",
@@ -726,7 +724,7 @@ var Ie = /* #__PURE__ */ Object.assign({
 		}
 	}
 });
-function Le(e) {
+function Fe(e) {
 	try {
 		let t = e;
 		if (!t || typeof t.id != "string" || typeof t.name != "string") return !1;
@@ -749,12 +747,12 @@ function Le(e) {
 		return !1;
 	}
 }
-var Re = Object.values(Ie).filter((e) => {
-	let t = Le(e);
+var Ie = Object.values(Pe).filter((e) => {
+	let t = Fe(e);
 	return t || console.warn("Blip: skipping an invalid sensor profile", e?.id), t;
 }).sort((e, t) => e.name.localeCompare(t.name) || e.id.localeCompare(t.id));
 // src/aim.ts
-function ze({ band: e, lostMs: t, aimOn: n, aimStart: r, now: i, presence: a, enabled: o, distance: s }) {
+function Le({ band: e, lostMs: t, aimOn: n, aimStart: r, now: i, presence: a, enabled: o, distance: s }) {
 	let c = Math.max(0, Math.round((i - r) / 1e3)), l = n && !!s && s.seenAt >= r;
 	if (!l) return {
 		live: !1,
@@ -768,8 +766,8 @@ function ze({ band: e, lostMs: t, aimOn: n, aimStart: r, now: i, presence: a, en
 		waitedS: c
 	};
 }
-var Be = (e) => q(e).toFixed(1);
-function Ve({ band: e, editing: t, draftOn: n, pending: r, aimOn: i, known: a, onCount: o, maxFt: s, view: c }) {
+var Re = (e) => q(e).toFixed(1);
+function ze({ band: e, editing: t, draftOn: n, pending: r, aimOn: i, known: a, onCount: o, maxFt: s, view: c }) {
 	if (t) return `Editing · ${n} of ${e.count} bands on`;
 	if (r) return "Saved · waiting for sensor to confirm";
 	if (!i) return a ? `${o}/${e.count} bands · ${s.toFixed(1)} ft` : "Reading bands…";
@@ -779,10 +777,10 @@ function Ve({ band: e, editing: t, draftOn: n, pending: r, aimOn: i, known: a, o
 	if (c.lost === "quiet") return "Lost you · keep moving to confirm";
 	if (c.active === void 0) return "No one in range";
 	let l = c.active;
-	return `Band ${l + 1} · ${Be(l * e.size_m)}–${Be((l + 1) * e.size_m)} ft`;
+	return `Band ${l + 1} · ${Re(l * e.size_m)}–${Re((l + 1) * e.size_m)} ft`;
 }
 // src/hass.ts
-var He = (e) => Math.max(new Date(e.last_updated).getTime(), e.last_reported ? new Date(e.last_reported).getTime() : 0), Ue = [a(Ae), o`
+var Be = (e) => Math.max(new Date(e.last_updated).getTime(), e.last_reported ? new Date(e.last_reported).getTime() : 0), Ve = [a(Oe), o`
     :host {
       --bg: #160b29;
       --card: #22143d;
@@ -904,7 +902,7 @@ var He = (e) => Math.max(new Date(e.last_updated).getTime(), e.last_reported ? n
 
   `];
 // src/regions.ts
-function We(e, t) {
+function He(e, t) {
 	if (!Number.isInteger(e.region_id) || e.region_id < 1 || e.region_id > t.max_regions || !Array.isArray(e.zones)) return !1;
 	let n = /* @__PURE__ */ new Set();
 	for (let r of e.zones) {
@@ -915,10 +913,10 @@ function We(e, t) {
 	}
 	return !0;
 }
-function Ge(e, t, n) {
+function Ue(e, t, n) {
 	return n.filter((n) => n.zones.some((n) => n.x === e && n.y === t)).map((e) => e.region_id).sort((e, t) => e - t);
 }
-function Ke(e, t) {
+function We(e, t) {
 	if (!e.trim()) return [];
 	let n = [], r = /* @__PURE__ */ new Set();
 	for (let i of e.split(/;|\n|\|/)) {
@@ -939,15 +937,15 @@ function Ke(e, t) {
 			region_id: a,
 			zones: o
 		};
-		if (r.has(a) || !We(s, t)) return [];
+		if (r.has(a) || !He(s, t)) return [];
 		r.add(a), n.push(s);
 	}
 	return n;
 }
 // src/regions-view.ts
-function qe({ spec: e, regions: t, occupied: n, live: r }) {
+function Ge({ spec: e, regions: t, occupied: n, live: r }) {
 	let i = Array.from({ length: e.columns * e.rows }, (i, a) => {
-		let o = a % e.columns + 1, s = Math.floor(a / e.columns) + 1, c = Ge(o, s, t), l = r && c.some((e) => n.has(e));
+		let o = a % e.columns + 1, s = Math.floor(a / e.columns) + 1, c = Ue(o, s, t), l = r && c.some((e) => n.has(e));
 		return P`<div
       class=${[
 			"cell",
@@ -971,7 +969,7 @@ function qe({ spec: e, regions: t, occupied: n, live: r }) {
   >${i}</div>`;
 }
 // src/region-occupancy.ts
-function Je(e, t, n) {
+function Ke(e, t, n) {
 	let r = e ?? {
 		lastEvent: "",
 		occupied: /* @__PURE__ */ new Set()
@@ -993,23 +991,23 @@ function Je(e, t, n) {
 	};
 }
 // src/panel.ts
-var Ye = "blip.sensor", Xe = {
+var qe = "blip.sensor", Je = {
 	zigbee2mqtt: "Zigbee2MQTT",
 	zha: "ZHA",
 	matter: "Matter"
-}, Ze = "https://github.com/blip-ha/blip/issues/new";
-function Qe(e, t, n, r) {
+}, Ye = "https://github.com/blip-ha/blip/issues/new";
+function Xe(e, t, n, r) {
 	let i = new URLSearchParams({
 		template: "bug_report.yml",
 		blip: `v${e}`
 	});
 	if (t && i.set("ha", t), n) {
 		let e = n.profile.name, t = r && !e.toLowerCase().includes(r.toLowerCase()) ? `${e} (${r})` : e;
-		i.set("sensor", `${t} via ${Xe[n.profile.integration]}`);
+		i.set("sensor", `${t} via ${Je[n.profile.integration]}`);
 	}
-	return `${Ze}?${i}`;
+	return `${Ye}?${i}`;
 }
-var $e = {
+var Ze = {
 	get: (e) => {
 		try {
 			return localStorage.getItem(e);
@@ -1022,7 +1020,7 @@ var $e = {
 			localStorage.setItem(e, t);
 		} catch {}
 	}
-}, et = class extends W {
+}, Qe = class extends W {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -1039,7 +1037,7 @@ var $e = {
 		};
 	}
 	static {
-		this.styles = Ue;
+		this.styles = Ve;
 	}
 	constructor() {
 		super(), this.sensors = [], this.fp1Regions = /* @__PURE__ */ new Map(), this.fp1Occupancy = /* @__PURE__ */ new Map(), this.sensorsKey = "", this.narrow = !1, this.selected = "", this.aimOn = !1, this.regionTestOn = !1, this.draft = null, this.sel = 0, this.pendingMask = null, this.saveError = "", this.aimStart = 0, this.now = Date.now();
@@ -1057,8 +1055,8 @@ var $e = {
 	}
 	refreshSensors() {
 		let e = this.hass, t = Object.keys(e.states).length + "";
-		if ((this.registries?.[0] !== e.entities || this.registries?.[1] !== e.devices || t !== this.sensorsKey) && (this.registries = [e.entities, e.devices], this.sensorsKey = t, this.sensors = Fe(e, Re), !this.sensors.some((e) => e.key === this.selected))) {
-			let e = $e.get(Ye);
+		if ((this.registries?.[0] !== e.entities || this.registries?.[1] !== e.devices || t !== this.sensorsKey) && (this.registries = [e.entities, e.devices], this.sensorsKey = t, this.sensors = Ne(e, Ie), !this.sensors.some((e) => e.key === this.selected))) {
+			let e = Ze.get(qe);
 			this.selected = this.sensors.find((t) => t.key === e)?.key ?? this.sensors[0]?.key ?? "";
 		}
 	}
@@ -1067,7 +1065,7 @@ var $e = {
 			let t = e.profile.regions, n = e.entities.configured_regions;
 			if (e.profile.mode !== "regions" || !t || !n) continue;
 			let r = this.hass.states[n]?.state;
-			r !== void 0 && this.fp1Regions.set(e.key, Ke(r, t));
+			r !== void 0 && this.fp1Regions.set(e.key, We(r, t));
 		}
 	}
 	refreshFp1Occupancy() {
@@ -1078,7 +1076,7 @@ var $e = {
 				this.fp1Occupancy.delete(e.key);
 				continue;
 			}
-			let a = Je(this.fp1Occupancy.get(e.key), i, e.profile.regions.max_regions);
+			let a = Ke(this.fp1Occupancy.get(e.key), i, e.profile.regions.max_regions);
 			this.fp1Occupancy.set(e.key, a);
 		}
 	}
@@ -1148,7 +1146,7 @@ var $e = {
 		}
 	}
 	pick(e) {
-		this.stopAim(), this.regionTestOn = !1, this.cancelEdit(), this.pendingMask = null, this.selected = e.target.value, $e.set(Ye, this.selected);
+		this.stopAim(), this.regionTestOn = !1, this.cancelEdit(), this.pendingMask = null, this.selected = e.target.value, Ze.set(qe, this.selected);
 	}
 	toggleMenu() {
 		this.dispatchEvent(new Event("hass-toggle-menu", {
@@ -1161,14 +1159,14 @@ var $e = {
       ${this.narrow ? P`<button class="menu" aria-label="Open sidebar" @click=${this.toggleMenu}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z" fill="currentColor" /></svg>
           </button>` : L}
-      <h1 class="title">${ke()}</h1>
+      <h1 class="title">${De()}</h1>
     </header>`;
 	}
 	renderFooter() {
 		let e = this.current(), t = e ? this.hass?.devices?.[e.key]?.model : void 0;
-		return P`<div class="footmark">${De(44, "blip")}</div>
+		return P`<div class="footmark">${Te(44, "blip")}</div>
       <p class="ver">v${"0.5.0"}</p>
-      <p class="report"><a href=${Qe("0.5.0", this.hass?.config?.version, e, t)} target="_blank" rel="noopener noreferrer">Report a problem</a></p>`;
+      <p class="report"><a href=${Xe("0.5.0", this.hass?.config?.version, e, t)} target="_blank" rel="noopener noreferrer">Report a problem</a></p>`;
 	}
 	render() {
 		if (!this.hass) return P`<main>${this.renderHeader()}<div class="card"><p class="muted">Connecting to Home Assistant…</p></div></main>`;
@@ -1179,7 +1177,7 @@ var $e = {
           <h2>No supported sensor found</h2>
           <p class="muted">Blip works with:</p>
           <ul class="supported">
-            ${Re.map((e) => P`<li>${e.name} <span class="muted">(${Xe[e.integration]})</span></li>`)}
+            ${Ie.map((e) => P`<li>${e.name} <span class="muted">(${Je[e.integration]})</span></li>`)}
           </ul>
         </div>
         ${this.renderFooter()}
@@ -1224,7 +1222,7 @@ var $e = {
       <section class="card">
         <h2>Detection grid</h2>
         <p class="muted">Sensor position</p>
-        ${qe({
+        ${Ge({
 			spec: t,
 			regions: this.fp1Regions.get(e.key) ?? [],
 			occupied: a,
@@ -1244,7 +1242,7 @@ var $e = {
     </main>`;
 	}
 	renderSensor(e) {
-		let { profile: t } = e, n = t.band, r = e.entities, i = (e) => e ? this.hass.states[e] : void 0, a = i(r.range)?.state, o = Number(a), s = a !== void 0 && a !== "" && !Number.isNaN(o), c = s ? J(o, n.count) : Array(n.count).fill(!0), l = this.draft !== null, u = l ? this.draft : this.pendingMask === null ? c : J(this.pendingMask, n.count), d = l ? this.draft.filter(Boolean).length : 0, f = l && Y(this.draft) !== Y(c), p = c.filter(Boolean).length, m = i(r.presence)?.state === "on", h = i(r.pir)?.state === "on", g = i(r.battery)?.state, _ = i(r.presence)?.state === "unavailable", ee = q((c.lastIndexOf(!0) + 1) * n.size_m), v = i(r.distance), y = Number(v?.state), b = ze({
+		let { profile: t } = e, n = t.band, r = e.entities, i = (e) => e ? this.hass.states[e] : void 0, a = i(r.range)?.state, o = Number(a), s = a !== void 0 && a !== "" && !Number.isNaN(o), c = s ? J(o, n.count) : Array(n.count).fill(!0), l = this.draft !== null, u = l ? this.draft : this.pendingMask === null ? c : J(this.pendingMask, n.count), d = l ? this.draft.filter(Boolean).length : 0, f = l && Y(this.draft) !== Y(c), p = c.filter(Boolean).length, m = i(r.presence)?.state === "on", h = i(r.pir)?.state === "on", g = i(r.battery)?.state, _ = i(r.presence)?.state === "unavailable", ee = q((c.lastIndexOf(!0) + 1) * n.size_m), v = i(r.distance), y = Number(v?.state), b = Le({
 			band: n,
 			lostMs: (t.behavior.lost_after_s ?? 3) * 1e3,
 			aimOn: this.aimOn,
@@ -1254,9 +1252,9 @@ var $e = {
 			enabled: c,
 			distance: v && !Number.isNaN(y) ? {
 				meters: y,
-				seenAt: He(v)
+				seenAt: Be(v)
 			} : void 0
-		}), { live: x, active: S, lost: C, waitedS: w } = b, T = Ve({
+		}), { live: x, active: S, lost: C, waitedS: w } = b, T = ze({
 			band: n,
 			editing: l,
 			draftOn: d,
@@ -1316,7 +1314,7 @@ var $e = {
       </div>
       ${this.pendingMask !== null && !l ? P`<p class="muted pending">Saved. Tap your sensor's button once to apply it now, or it applies on the sensor's next check-in.</p>` : L}
 
-      <div class="fan">${we({
+      <div class="fan">${Se({
 			band: n,
 			angleDeg: t.field_of_view.angle_deg,
 			enabled: u,
@@ -1363,5 +1361,5 @@ var $e = {
     </main>`;
 	}
 };
-customElements.get("blip-panel") || customElements.define("blip-panel", et);
-export { et as BlipPanel, Qe as reportUrl };
+customElements.get("blip-panel") || customElements.define("blip-panel", Qe);
+export { Qe as BlipPanel, Xe as reportUrl };
