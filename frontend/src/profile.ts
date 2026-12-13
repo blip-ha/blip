@@ -28,6 +28,15 @@ export interface RegionsSpec {
   max_regions: number;
 }
 
+/** A setting Blip needs: if the role's entity shows any other known state, Blip shows `message`. */
+export interface SetupCheck {
+  role: Role;
+  /** States that are fine for Blip (case-insensitive). */
+  ok: string[];
+  level: "warn" | "hint";
+  message: string;
+}
+
 export interface Profile {
   id: string;
   name: string;
@@ -40,6 +49,7 @@ export interface Profile {
   band?: BandSpec;
   regions?: RegionsSpec;
   behavior: { sleepy: boolean; track_rearm_min?: number; lost_after_s?: number };
+  setup?: SetupCheck[];
 }
 
 export const DEFAULT_REARM_MIN = 10;
@@ -60,6 +70,7 @@ export function usable(p: unknown): p is Profile {
     if (!x.match.devices.every((m) => m && (m.model || m.model_id))) return false;
     if (!mode.required.every((r) => x.entities[r]?.domain && x.entities[r]?.suffix)) return false;
     if (!(x.field_of_view?.angle_deg > 0 && x.field_of_view.angle_deg <= 180)) return false;
+    if (x.setup !== undefined && !Array.isArray(x.setup)) return false;
     if (x.mode === "band") {
       const b = x.band;
       if (!b || !Number.isInteger(b.count) || b.count < 1 || b.count > 32 || !(b.size_m > 0)) return false;

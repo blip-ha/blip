@@ -1,5 +1,6 @@
 // Fake Home Assistant for local development: two FP300s, one of them "sleepy".
 // Query params: ?narrow=1  ?none=1 (no sensors)  ?mask=<n>  ?shots=1 (hide dev buttons)
+//   ?radar=pir  ?sens=low  (FP300 setup checks)
 //   ?profile=<id>  simulate a sensor built from profiles/<id>.json instead of the FP300s, to see
 //                  how a new profile draws (fan, bands, aim test) before trying it in Home Assistant.
 import "../src/panel";
@@ -27,6 +28,10 @@ function addFp300(p: string, dev: string, mask: number) {
     ent(`sensor.${p}_target_distance`, "0", { unit_of_measurement: "m" }),
     ent(`sensor.${p}_battery`, "87", { unit_of_measurement: "%" }),
     ent(`button.${p}_track_target_distance`, "unknown"),
+    // ?radar=pir and ?sens=low show the setup checks.
+    ent(`select.${p}_presence_detection_options`, q.get("radar") ?? "both", { options: ["both", "mmwave", "pir"] }),
+    ent(`select.${p}_motion_sensitivity`, q.get("sens") ?? "high", { options: ["low", "medium", "high"] }),
+    ent(`sensor.${p}_power_outage_count`, "2"),
   ]) {
     states[x.entity_id] = x;
     entities[x.entity_id] = { entity_id: x.entity_id, device_id: dev };

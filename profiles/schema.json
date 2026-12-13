@@ -116,7 +116,10 @@
           "motion",
           "interval",
           "action",
-          "configured_regions"
+          "configured_regions",
+          "detection_mode",
+          "sensitivity",
+          "outages"
         ]
       }
     },
@@ -189,6 +192,48 @@
           "description": "Seconds without a reading before Blip says it lost you.",
           "type": "number",
           "exclusiveMinimum": 0
+        }
+      }
+    },
+    "setup": {
+      "description": "Settings Blip needs. If the role's entity shows a known state that isn't in ok, Blip shows the message. A check whose entity Home Assistant doesn't show stays quiet.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "role",
+          "ok",
+          "level",
+          "message"
+        ],
+        "properties": {
+          "role": {
+            "description": "An entity role defined in entities.",
+            "type": "string"
+          },
+          "ok": {
+            "description": "States that are fine for Blip (case-insensitive).",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "level": {
+            "description": "warn: Blip won't work as expected. hint: it works, but could miss people.",
+            "enum": [
+              "warn",
+              "hint"
+            ]
+          },
+          "message": {
+            "description": "Shown in Blip. Say what's wrong and what to change.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
         }
       }
     },

@@ -28,6 +28,11 @@ describe("sensor profiles", () => {
     expect(MODES[p.mode as keyof typeof MODES], `mode "${p.mode}" isn't built yet`).toBeDefined();
   });
 
+  it.each(files)("%s: every setup check uses a role defined in entities", (f: string) => {
+    const p = profiles[f] as { entities: Record<string, unknown>; setup?: { role: string }[] };
+    for (const c of p.setup ?? []) expect(p.entities[c.role], `setup role "${c.role}"`).toBeDefined();
+  });
+
   it("ids are unique", () => {
     const ids = files.map((f) => profiles[f].id);
     expect(new Set(ids).size).toBe(ids.length);

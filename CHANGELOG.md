@@ -2,6 +2,18 @@
 
 All notable changes to Blip. Versions follow the integration's `manifest.json`.
 
+## Unreleased
+
+### Added
+- **Setup checks (FP300):** a warning when radar is off (Presence detection options set to PIR only), since bands and the aim test need it, and a tip when Motion sensitivity is Low. Checks stay quiet when Home Assistant doesn't show the setting.
+- **Reset warning (FP300):** Blip remembers the bands the sensor last confirmed after a Save. If they come back all on, or the power outage count starts over (it counts since pairing), Blip says the sensor looks reset. Saving all bands on never triggers it. Dismiss hides it.
+- **Send again:** after 30 seconds of waiting for a distance, a button re-sends the tracking request, with a hint to check Target distance on the device page.
+
+### Changed
+- **Aim test:** while waiting for a distance, Blip re-sends the tracking request as soon as the sensor shows it's awake (at most every 15 seconds), instead of waiting up to 10 minutes.
+- **Missing aim-test entities:** the note names the entity Blip can't find (Target distance or Track target distance) and says to turn it on from the device page.
+- **Profiles:** new optional roles `detection_mode`, `sensitivity` and `outages`, and a `setup` list of checks.
+
 ## 0.5.1 (2026-12-13)
 
 Docs and listing housekeeping ahead of the HACS default store review; the Blip page itself is unchanged.

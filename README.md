@@ -86,6 +86,7 @@ Go to **Settings → Devices & services → Blip → ⋮ → Delete**. The sideb
 - **Aim test.** Turn it on, then walk. On the FP300, the band you're standing in lights up, and it turns orange if the sensor loses you. On the FP1, each region's cells light up while you're in that region.
 - **Edit bands (FP300).** Switch individual bands on or off and save them to the sensor. Distances are shown in feet.
 - **Status (FP300).** Presence (mmWave), PIR, and battery level.
+- **Setup checks (FP300).** Blip warns when a sensor setting keeps it from working, such as radar switched off (Presence detection options set to PIR only), and gives a tip when Motion sensitivity is Low. It also warns when the sensor looks reset: the bands you saved in Blip are all back on, or its power outage count started over after being paired again.
 
 ## Using the aim test
 
@@ -94,7 +95,7 @@ Go to **Settings → Devices & services → Blip → ⋮ → Delete**. The sideb
 3. **Tap the sensor's button once** to wake it. Don't hold it: holding for about 5 seconds resets the sensor. The FP300 sleeps to save battery, so commands wait until it wakes.
 4. Walk the room. The band you're in glows. If it turns **orange** ("lost you"), the sensor can't see you there: either that band is off, presence dropped, or the readings stopped.
 
-While the test is on, Blip re-sends the tracking request every 10 minutes, right after the sensor confirms a band change you saved, and when you cancel a band edit. The FP300 reports distance only, not direction, and follows the nearest person.
+While the test is on, Blip re-sends the tracking request every 10 minutes, right after the sensor confirms a band change you saved, when you cancel a band edit, and as soon as the sensor shows it's awake while Blip is still waiting. After 30 seconds with no reading, **Send again** sends it right away. If the sensor's **Target distance** never changes on its device page while you walk in front of it, the sensor isn't seeing you, so check where it's mounted and its settings. The FP300 reports distance only, not direction, and follows the nearest person.
 
 On the **FP1**, there's nothing to wake: turn on **Aim test** and walk. Each region's cells light up when the sensor reports you entering it and go dark when you leave. Regions are set up in Zigbee2MQTT; Blip shows them but doesn't change them.
 

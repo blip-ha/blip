@@ -9,10 +9,20 @@ import { styles } from "./styles";
 import { parseConfiguredRegions, type RegionDefinition } from "./regions";
 import { renderRegionGrid } from "./regions-view";
 import { updateRegionOccupancy, type RegionOccupancy } from "./region-occupancy";
+import { bandsLookReset, entityLabel, missingAimEntities, outageCheck, setupNotices } from "./setup-checks";
 
 declare const __BLIP_VERSION__: string;
 
 const SENSOR_KEY = "blip.sensor";
+/** Per sensor: the band mask the sensor last confirmed after a Save in Blip. */
+const SAVED_KEY = (key: string) => `blip.saved_bands.${key}`;
+/** Per sensor: the last power outage count Blip saw, and a flag once it dropped. */
+const OUTAGES_KEY = (key: string) => `blip.outages.${key}`;
+const RESET_KEY = (key: string) => `blip.reset_seen.${key}`;
+/** Show "Send again" after this long without a reading. */
+const SEND_AGAIN_S = 30;
+/** While waiting, re-send Track when the sensor shows it's awake, at most this often. */
+const WAKE_RESEND_MS = 15 * 1000;
 const INTEGRATIONS = { zigbee2mqtt: "Zigbee2MQTT", zha: "ZHA", matter: "Matter" } as const;
 const ISSUES = "https://github.com/blip-ha/blip/issues/new";
 
@@ -44,6 +54,18 @@ const store = {
     } catch {
       /* storage unavailable */
     }
+  },
+  remove: (k: string) => {
+    try {
+      localStorage.removeItem(k);
+    } catch {
+      /* storage unavailable */
+    }
+  },
+  num: (k: string): number | null => {
+    const v = store.get(k);
+    const n = v === null ? NaN : Number(v);
+    return Number.isFinite(n) ? n : null;
   },
 };
 
@@ -84,6 +106,8 @@ export class BlipPanel extends LitElement {
   private registries?: [unknown, unknown];
   private rearm?: number;
   private clock?: number;
+  private lastWake = 0; // newest sensor update seen while waiting for a distance
+  private lastPress = 0; // when Blip last pressed Track
 
   constructor() {
     super();
@@ -110,7 +134,9 @@ export class BlipPanel extends LitElement {
       this.refreshFp1Regions();
       this.refreshFp1Occupancy();
       this.checkSaveConfirmed();
-    }
+      this.checkOutages();
+      this.checkWake();
+    } else if ((changed as Map<PropertyKey, unknown>).has("now") && this.hass) this.checkWake();
   }
 
   /**
@@ -123,8 +149,42 @@ export class BlipPanel extends LitElement {
     const s = this.current();
     const raw = s?.entities.range ? this.hass!.states[s.entities.range]?.state : undefined;
     if (raw === undefined || raw === "" || Number(raw) !== this.pendingMask) return;
+    store.set(SAVED_KEY(s!.key), String(this.pendingMask));
     this.pendingMask = null;
     if (this.aimOn) this.rearmTrack();
+  }
+
+  /** Remember the sensor's power outage count; flag a reset if it goes down (it counts since pairing). */
+  private checkOutages() {
+    const s = this.current();
+    const id = s?.entities.outages;
+    if (!s || !id) return;
+    const { store: next, dropped } = outageCheck(store.num(OUTAGES_KEY(s.key)), this.hass!.states[id]?.state);
+    if (next !== null) store.set(OUTAGES_KEY(s.key), String(next));
+    if (dropped) store.set(RESET_KEY(s.key), "1");
+  }
+
+  /**
+   * A sleepy sensor can miss a Track press sent while it was asleep. While the aim test waits for
+   * a distance, any new update from the sensor (presence, PIR, battery, ...) means it's awake
+   * right now, so press Track again instead of waiting for the next re-arm.
+   */
+  private checkWake() {
+    const s = this.current();
+    if (!this.aimOn || !s?.entities.track) return;
+    const states = this.hass!.states;
+    const dist = s.entities.distance ? states[s.entities.distance] : undefined;
+    if (dist && lastSeen(dist) >= this.aimStart) return; // already live
+    let newest = 0;
+    for (const [role, id] of Object.entries(s.entities)) {
+      if (role === "track" || !id || !states[id]) continue;
+      newest = Math.max(newest, lastSeen(states[id]));
+    }
+    if (newest <= Math.max(this.aimStart, this.lastWake)) return;
+    // Too soon after the last press: keep the update unhandled; the clock re-checks it.
+    if (Date.now() - this.lastPress < WAKE_RESEND_MS) return;
+    this.lastWake = newest;
+    this.pressTrack();
   }
 
   /** Re-discover only when the registries or the set of entities change, not on every state update. */
@@ -217,6 +277,7 @@ export class BlipPanel extends LitElement {
   private pressTrack() {
     const s = this.current();
     if (!this.hass || !s?.entities.track) return;
+    this.lastPress = Date.now();
     this.call("button", "press", { entity_id: s.entities.track }).catch(() => {
       /* shown as "waiting"; the next re-arm retries */
     });
@@ -234,6 +295,7 @@ export class BlipPanel extends LitElement {
     this.aimOn = true;
     this.aimStart = Date.now();
     this.now = this.aimStart;
+    this.lastWake = 0;
     this.rearmTrack();
     this.clock = window.setInterval(() => (this.now = Date.now()), 250);
   }
@@ -288,6 +350,20 @@ export class BlipPanel extends LitElement {
     } catch {
       this.saveError = "Couldn't save. Check your connection and try again.";
     }
+  }
+
+  /** "Send again" while waiting: press Track now and restart the re-arm from here. */
+  private sendAgain() {
+    this.rearmTrack();
+  }
+
+  /** Hide the reset warning: forget the saved bands and the outage flag for this sensor. */
+  private dismissReset() {
+    const s = this.current();
+    if (!s) return;
+    store.remove(SAVED_KEY(s.key));
+    store.remove(RESET_KEY(s.key));
+    this.requestUpdate();
   }
 
   private pick(e: Event) {
@@ -427,6 +503,13 @@ export class BlipPanel extends LitElement {
     const battery = st(e.battery)?.state;
     const offline = st(e.presence)?.state === "unavailable";
     const maxFt = mToFt((enabled.lastIndexOf(true) + 1) * band.size_m);
+    const notices = setupNotices(profile, e, this.hass!.states);
+    const full = encodeMask(Array<boolean>(band.count).fill(true));
+    const savedMask = store.num(SAVED_KEY(s.key));
+    const bandsReset = bandsLookReset(savedMask, known ? mask : undefined, full, this.pendingMask !== null);
+    const outagesReset = store.get(RESET_KEY(s.key)) === "1";
+    const missing = missingAimEntities(profile, e);
+    const distLabel = profile.entities.distance ? entityLabel(profile.entities.distance) : "distance";
 
     const dist = st(e.distance);
     const meters = Number(dist?.state);
@@ -477,6 +560,26 @@ export class BlipPanel extends LitElement {
         </div>
       </section>
 
+      ${bandsReset || outagesReset
+        ? html`<section class="card notice warn reset" role="alert">
+            <h2>Your sensor looks reset</h2>
+            ${bandsReset
+              ? html`<p>All ${band.count} bands are back on, but you last saved ${decodeMask(savedMask!, band.count).filter(Boolean).length} of ${band.count} in Blip. Use Edit bands to set them again.</p>`
+              : nothing}
+            ${outagesReset
+              ? html`<p>Its power outage count started over, which happens when it's paired again. Check its settings below.</p>`
+              : nothing}
+            <button class="ghost dismiss" @click=${this.dismissReset}>Dismiss</button>
+          </section>`
+        : nothing}
+
+      ${notices.length
+        ? html`<section class="card notice setup">
+            <h2>Sensor setup</h2>
+            ${notices.map((n) => html`<p class="${n.level}"><strong>${n.level === "warn" ? "Needs a change" : "Tip"}</strong> ${n.message}</p>`)}
+          </section>`
+        : nothing}
+
       <section class="card aim">
         <div class="aim-row">
           <div>
@@ -493,13 +596,21 @@ export class BlipPanel extends LitElement {
           ><i></i></button>
         </div>
         ${!e.track || !e.distance
-          ? html`<p class="muted aim-note">This sensor doesn't expose distance tracking.</p>`
+          ? html`<p class="muted aim-note">${missing.length
+              ? `Blip can't find the ${missing.join(" and ")} ${missing.length > 1 ? "entities" : "entity"}. If ${missing.length > 1 ? "they're" : "it's"} disabled, turn ${missing.length > 1 ? "them" : "it"} on from the sensor's device page in Home Assistant.`
+              : "This sensor doesn't expose distance tracking."}</p>`
           : this.aimOn
             ? live
               ? html`<div class="aim-state live"><strong>Coverage test active</strong><span>The band you're in lights up as you move.</span></div>`
-              : profile.behavior.sleepy
-                ? html`<div class="aim-state wait"><strong>Tap your sensor's button once</strong><span>Quick tap, don't hold (holding can reset it). Waiting for sensor… ${waitedS}s</span></div>`
-                : html`<div class="aim-state wait"><strong>Waiting for sensor…</strong><span>${waitedS}s</span></div>`
+              : html`<div class="aim-state wait">
+                  ${profile.behavior.sleepy
+                    ? html`<strong>Tap your sensor's button once</strong><span>Quick tap, don't hold (holding can reset it). Waiting for sensor… ${waitedS}s</span>`
+                    : html`<strong>Waiting for sensor…</strong><span>${waitedS}s</span>`}
+                  ${waitedS >= SEND_AGAIN_S
+                    ? html`<span class="still">Still nothing? Walk in front of the sensor, then send again. If ${distLabel} never changes on the sensor's device page, the sensor isn't seeing you.</span>
+                        <button class="ghost send-again" @click=${this.sendAgain}>Send again</button>`
+                    : nothing}
+                </div>`
             : nothing}
       </section>
 
