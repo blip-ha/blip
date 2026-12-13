@@ -2,7 +2,7 @@
 
 All notable changes to Blip. Versions follow the integration's `manifest.json`.
 
-## Unreleased
+## 0.6.0 (2026-12-13)
 
 ### Added
 - **Setup checks (FP300):** a warning when radar is off (Presence detection options set to PIR only), since bands and the aim test need it, and a tip when Motion sensitivity is Low. Checks stay quiet when Home Assistant doesn't show the setting.

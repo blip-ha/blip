@@ -253,86 +253,86 @@ var S = class extends HTMLElement {
 };
 S.elementStyles = [], S.shadowRootOptions = { mode: "open" }, S[v("elementProperties")] = /* @__PURE__ */ new Map(), S[v("finalized")] = /* @__PURE__ */ new Map(), ee?.({ ReactiveElement: S }), (h.reactiveElementVersions ??= []).push("2.1.2");
 // node_modules/lit-html/lit-html.js
-var C = globalThis, w = (e) => e, T = C.trustedTypes, te = T ? T.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, ne = "$lit$", E = `lit$${Math.random().toFixed(9).slice(2)}$`, re = "?" + E, ie = `<${re}>`, D = document, O = () => D.createComment(""), k = (e) => e === null || typeof e != "object" && typeof e != "function", A = Array.isArray, ae = (e) => A(e) || typeof e?.[Symbol.iterator] == "function", j = "[ 	\n\f\r]", M = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, oe = /-->/g, se = />/g, N = RegExp(`>|${j}(?:([^\\s"'>=/]+)(${j}*=${j}*(?:[^ \t\n\f\r"'\`<>=]|("|')|))|$)`, "g"), ce = /'/g, le = /"/g, ue = /^(?:script|style|textarea|title)$/i, de = (e) => (t, ...n) => ({
+var C = globalThis, w = (e) => e, T = C.trustedTypes, te = T ? T.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, E = "$lit$", D = `lit$${Math.random().toFixed(9).slice(2)}$`, O = "?" + D, ne = `<${O}>`, k = document, A = () => k.createComment(""), j = (e) => e === null || typeof e != "object" && typeof e != "function", M = Array.isArray, re = (e) => M(e) || typeof e?.[Symbol.iterator] == "function", N = "[ 	\n\f\r]", P = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, ie = /-->/g, ae = />/g, F = RegExp(`>|${N}(?:([^\\s"'>=/]+)(${N}*=${N}*(?:[^ \t\n\f\r"'\`<>=]|("|')|))|$)`, "g"), oe = /'/g, se = /"/g, ce = /^(?:script|style|textarea|title)$/i, le = (e) => (t, ...n) => ({
 	_$litType$: e,
 	strings: t,
 	values: n
-}), P = de(1), F = de(2), I = Symbol.for("lit-noChange"), L = Symbol.for("lit-nothing"), fe = /* @__PURE__ */ new WeakMap(), R = D.createTreeWalker(D, 129);
-function pe(e, t) {
-	if (!A(e) || !e.hasOwnProperty("raw")) throw Error("invalid template strings array");
+}), I = le(1), L = le(2), R = Symbol.for("lit-noChange"), z = Symbol.for("lit-nothing"), ue = /* @__PURE__ */ new WeakMap(), B = k.createTreeWalker(k, 129);
+function de(e, t) {
+	if (!M(e) || !e.hasOwnProperty("raw")) throw Error("invalid template strings array");
 	return te === void 0 ? t : te.createHTML(t);
 }
-var me = (e, t) => {
-	let n = e.length - 1, r = [], i, a = t === 2 ? "<svg>" : t === 3 ? "<math>" : "", o = M;
+var fe = (e, t) => {
+	let n = e.length - 1, r = [], i, a = t === 2 ? "<svg>" : t === 3 ? "<math>" : "", o = P;
 	for (let t = 0; t < n; t++) {
 		let n = e[t], s, c, l = -1, u = 0;
-		for (; u < n.length && (o.lastIndex = u, c = o.exec(n), c !== null);) u = o.lastIndex, o === M ? c[1] === "!--" ? o = oe : c[1] === void 0 ? c[2] === void 0 ? c[3] !== void 0 && (o = N) : (ue.test(c[2]) && (i = RegExp("</" + c[2], "g")), o = N) : o = se : o === N ? c[0] === ">" ? (o = i ?? M, l = -1) : c[1] === void 0 ? l = -2 : (l = o.lastIndex - c[2].length, s = c[1], o = c[3] === void 0 ? N : c[3] === "\"" ? le : ce) : o === le || o === ce ? o = N : o === oe || o === se ? o = M : (o = N, i = void 0);
-		let d = o === N && e[t + 1].startsWith("/>") ? " " : "";
-		a += o === M ? n + ie : l >= 0 ? (r.push(s), n.slice(0, l) + ne + n.slice(l) + E + d) : n + E + (l === -2 ? t : d);
+		for (; u < n.length && (o.lastIndex = u, c = o.exec(n), c !== null);) u = o.lastIndex, o === P ? c[1] === "!--" ? o = ie : c[1] === void 0 ? c[2] === void 0 ? c[3] !== void 0 && (o = F) : (ce.test(c[2]) && (i = RegExp("</" + c[2], "g")), o = F) : o = ae : o === F ? c[0] === ">" ? (o = i ?? P, l = -1) : c[1] === void 0 ? l = -2 : (l = o.lastIndex - c[2].length, s = c[1], o = c[3] === void 0 ? F : c[3] === "\"" ? se : oe) : o === se || o === oe ? o = F : o === ie || o === ae ? o = P : (o = F, i = void 0);
+		let d = o === F && e[t + 1].startsWith("/>") ? " " : "";
+		a += o === P ? n + ne : l >= 0 ? (r.push(s), n.slice(0, l) + E + n.slice(l) + D + d) : n + D + (l === -2 ? t : d);
 	}
-	return [pe(e, a + (e[n] || "<?>") + (t === 2 ? "</svg>" : t === 3 ? "</math>" : "")), r];
-}, z = class e {
+	return [de(e, a + (e[n] || "<?>") + (t === 2 ? "</svg>" : t === 3 ? "</math>" : "")), r];
+}, V = class e {
 	constructor({ strings: t, _$litType$: n }, r) {
 		let i;
 		this.parts = [];
-		let a = 0, o = 0, s = t.length - 1, c = this.parts, [l, u] = me(t, n);
-		if (this.el = e.createElement(l, r), R.currentNode = this.el.content, n === 2 || n === 3) {
+		let a = 0, o = 0, s = t.length - 1, c = this.parts, [l, u] = fe(t, n);
+		if (this.el = e.createElement(l, r), B.currentNode = this.el.content, n === 2 || n === 3) {
 			let e = this.el.content.firstChild;
 			e.replaceWith(...e.childNodes);
 		}
-		for (; (i = R.nextNode()) !== null && c.length < s;) {
+		for (; (i = B.nextNode()) !== null && c.length < s;) {
 			if (i.nodeType === 1) {
-				if (i.hasAttributes()) for (let e of i.getAttributeNames()) if (e.endsWith(ne)) {
-					let t = u[o++], n = i.getAttribute(e).split(E), r = /([.?@])?(.*)/.exec(t);
+				if (i.hasAttributes()) for (let e of i.getAttributeNames()) if (e.endsWith(E)) {
+					let t = u[o++], n = i.getAttribute(e).split(D), r = /([.?@])?(.*)/.exec(t);
 					c.push({
 						type: 1,
 						index: a,
 						name: r[2],
 						strings: n,
-						ctor: r[1] === "." ? ge : r[1] === "?" ? _e : r[1] === "@" ? ve : H
+						ctor: r[1] === "." ? me : r[1] === "?" ? he : r[1] === "@" ? ge : W
 					}), i.removeAttribute(e);
-				} else e.startsWith(E) && (c.push({
+				} else e.startsWith(D) && (c.push({
 					type: 6,
 					index: a
 				}), i.removeAttribute(e));
-				if (ue.test(i.tagName)) {
-					let e = i.textContent.split(E), t = e.length - 1;
+				if (ce.test(i.tagName)) {
+					let e = i.textContent.split(D), t = e.length - 1;
 					if (t > 0) {
 						i.textContent = T ? T.emptyScript : "";
-						for (let n = 0; n < t; n++) i.append(e[n], O()), R.nextNode(), c.push({
+						for (let n = 0; n < t; n++) i.append(e[n], A()), B.nextNode(), c.push({
 							type: 2,
 							index: ++a
 						});
-						i.append(e[t], O());
+						i.append(e[t], A());
 					}
 				}
 			} else if (i.nodeType === 8) {
-				if (i.data === re) c.push({
+				if (i.data === O) c.push({
 					type: 2,
 					index: a
 				});
 				else {
 					let e = -1;
-					for (; (e = i.data.indexOf(E, e + 1)) !== -1;) c.push({
+					for (; (e = i.data.indexOf(D, e + 1)) !== -1;) c.push({
 						type: 7,
 						index: a
-					}), e += E.length - 1;
+					}), e += D.length - 1;
 				}
 			}
 			a++;
 		}
 	}
 	static createElement(e, t) {
-		let n = D.createElement("template");
+		let n = k.createElement("template");
 		return n.innerHTML = e, n;
 	}
 };
-function B(e, t, n = e, r) {
-	if (t === I) return t;
-	let i = r === void 0 ? n._$Cl : n._$Co?.[r], a = k(t) ? void 0 : t._$litDirective$;
-	return i?.constructor !== a && (i?._$AO?.(!1), a === void 0 ? i = void 0 : (i = new a(e), i._$AT(e, n, r)), r === void 0 ? n._$Cl = i : (n._$Co ??= [])[r] = i), i !== void 0 && (t = B(e, i._$AS(e, t.values), i, r)), t;
+function H(e, t, n = e, r) {
+	if (t === R) return t;
+	let i = r === void 0 ? n._$Cl : n._$Co?.[r], a = j(t) ? void 0 : t._$litDirective$;
+	return i?.constructor !== a && (i?._$AO?.(!1), a === void 0 ? i = void 0 : (i = new a(e), i._$AT(e, n, r)), r === void 0 ? n._$Cl = i : (n._$Co ??= [])[r] = i), i !== void 0 && (t = H(e, i._$AS(e, t.values), i, r)), t;
 }
-var he = class {
+var pe = class {
 	constructor(e, t) {
 		this._$AV = [], this._$AN = void 0, this._$AD = e, this._$AM = t;
 	}
@@ -343,28 +343,28 @@ var he = class {
 		return this._$AM._$AU;
 	}
 	u(e) {
-		let { el: { content: t }, parts: n } = this._$AD, r = (e?.creationScope ?? D).importNode(t, !0);
-		R.currentNode = r;
-		let i = R.nextNode(), a = 0, o = 0, s = n[0];
+		let { el: { content: t }, parts: n } = this._$AD, r = (e?.creationScope ?? k).importNode(t, !0);
+		B.currentNode = r;
+		let i = B.nextNode(), a = 0, o = 0, s = n[0];
 		for (; s !== void 0;) {
 			if (a === s.index) {
 				let t;
-				s.type === 2 ? t = new V(i, i.nextSibling, this, e) : s.type === 1 ? t = new s.ctor(i, s.name, s.strings, this, e) : s.type === 6 && (t = new ye(i, this, e)), this._$AV.push(t), s = n[++o];
+				s.type === 2 ? t = new U(i, i.nextSibling, this, e) : s.type === 1 ? t = new s.ctor(i, s.name, s.strings, this, e) : s.type === 6 && (t = new _e(i, this, e)), this._$AV.push(t), s = n[++o];
 			}
-			a !== s?.index && (i = R.nextNode(), a++);
+			a !== s?.index && (i = B.nextNode(), a++);
 		}
-		return R.currentNode = D, r;
+		return B.currentNode = k, r;
 	}
 	p(e) {
 		let t = 0;
 		for (let n of this._$AV) n !== void 0 && (n.strings === void 0 ? n._$AI(e[t]) : (n._$AI(e, n, t), t += n.strings.length - 2)), t++;
 	}
-}, V = class e {
+}, U = class e {
 	get _$AU() {
 		return this._$AM?._$AU ?? this._$Cv;
 	}
 	constructor(e, t, n, r) {
-		this.type = 2, this._$AH = L, this._$AN = void 0, this._$AA = e, this._$AB = t, this._$AM = n, this.options = r, this._$Cv = r?.isConnected ?? !0;
+		this.type = 2, this._$AH = z, this._$AN = void 0, this._$AA = e, this._$AB = t, this._$AM = n, this.options = r, this._$Cv = r?.isConnected ?? !0;
 	}
 	get parentNode() {
 		let e = this._$AA.parentNode, t = this._$AM;
@@ -377,7 +377,7 @@ var he = class {
 		return this._$AB;
 	}
 	_$AI(e, t = this) {
-		e = B(this, e, t), k(e) ? e === L || e == null || e === "" ? (this._$AH !== L && this._$AR(), this._$AH = L) : e !== this._$AH && e !== I && this._(e) : e._$litType$ === void 0 ? e.nodeType === void 0 ? ae(e) ? this.k(e) : this._(e) : this.T(e) : this.$(e);
+		e = H(this, e, t), j(e) ? e === z || e == null || e === "" ? (this._$AH !== z && this._$AR(), this._$AH = z) : e !== this._$AH && e !== R && this._(e) : e._$litType$ === void 0 ? e.nodeType === void 0 ? re(e) ? this.k(e) : this._(e) : this.T(e) : this.$(e);
 	}
 	O(e) {
 		return this._$AA.parentNode.insertBefore(e, this._$AB);
@@ -386,24 +386,24 @@ var he = class {
 		this._$AH !== e && (this._$AR(), this._$AH = this.O(e));
 	}
 	_(e) {
-		this._$AH !== L && k(this._$AH) ? this._$AA.nextSibling.data = e : this.T(D.createTextNode(e)), this._$AH = e;
+		this._$AH !== z && j(this._$AH) ? this._$AA.nextSibling.data = e : this.T(k.createTextNode(e)), this._$AH = e;
 	}
 	$(e) {
-		let { values: t, _$litType$: n } = e, r = typeof n == "number" ? this._$AC(e) : (n.el === void 0 && (n.el = z.createElement(pe(n.h, n.h[0]), this.options)), n);
+		let { values: t, _$litType$: n } = e, r = typeof n == "number" ? this._$AC(e) : (n.el === void 0 && (n.el = V.createElement(de(n.h, n.h[0]), this.options)), n);
 		if (this._$AH?._$AD === r) this._$AH.p(t);
 		else {
-			let e = new he(r, this), n = e.u(this.options);
+			let e = new pe(r, this), n = e.u(this.options);
 			e.p(t), this.T(n), this._$AH = e;
 		}
 	}
 	_$AC(e) {
-		let t = fe.get(e.strings);
-		return t === void 0 && fe.set(e.strings, t = new z(e)), t;
+		let t = ue.get(e.strings);
+		return t === void 0 && ue.set(e.strings, t = new V(e)), t;
 	}
 	k(t) {
-		A(this._$AH) || (this._$AH = [], this._$AR());
+		M(this._$AH) || (this._$AH = [], this._$AR());
 		let n = this._$AH, r, i = 0;
-		for (let a of t) i === n.length ? n.push(r = new e(this.O(O()), this.O(O()), this, this.options)) : r = n[i], r._$AI(a), i++;
+		for (let a of t) i === n.length ? n.push(r = new e(this.O(A()), this.O(A()), this, this.options)) : r = n[i], r._$AI(a), i++;
 		i < n.length && (this._$AR(r && r._$AB.nextSibling, i), n.length = i);
 	}
 	_$AR(e = this._$AA.nextSibling, t) {
@@ -415,7 +415,7 @@ var he = class {
 	setConnected(e) {
 		this._$AM === void 0 && (this._$Cv = e, this._$AP?.(e));
 	}
-}, H = class {
+}, W = class {
 	get tagName() {
 		return this.element.tagName;
 	}
@@ -423,47 +423,47 @@ var he = class {
 		return this._$AM._$AU;
 	}
 	constructor(e, t, n, r, i) {
-		this.type = 1, this._$AH = L, this._$AN = void 0, this.element = e, this.name = t, this._$AM = r, this.options = i, n.length > 2 || n[0] !== "" || n[1] !== "" ? (this._$AH = Array(n.length - 1).fill(/* @__PURE__ */ new String()), this.strings = n) : this._$AH = L;
+		this.type = 1, this._$AH = z, this._$AN = void 0, this.element = e, this.name = t, this._$AM = r, this.options = i, n.length > 2 || n[0] !== "" || n[1] !== "" ? (this._$AH = Array(n.length - 1).fill(/* @__PURE__ */ new String()), this.strings = n) : this._$AH = z;
 	}
 	_$AI(e, t = this, n, r) {
 		let i = this.strings, a = !1;
-		if (i === void 0) e = B(this, e, t, 0), a = !k(e) || e !== this._$AH && e !== I, a && (this._$AH = e);
+		if (i === void 0) e = H(this, e, t, 0), a = !j(e) || e !== this._$AH && e !== R, a && (this._$AH = e);
 		else {
 			let r = e, o, s;
-			for (e = i[0], o = 0; o < i.length - 1; o++) s = B(this, r[n + o], t, o), s === I && (s = this._$AH[o]), a ||= !k(s) || s !== this._$AH[o], s === L ? e = L : e !== L && (e += (s ?? "") + i[o + 1]), this._$AH[o] = s;
+			for (e = i[0], o = 0; o < i.length - 1; o++) s = H(this, r[n + o], t, o), s === R && (s = this._$AH[o]), a ||= !j(s) || s !== this._$AH[o], s === z ? e = z : e !== z && (e += (s ?? "") + i[o + 1]), this._$AH[o] = s;
 		}
 		a && !r && this.j(e);
 	}
 	j(e) {
-		e === L ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, e ?? "");
+		e === z ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, e ?? "");
 	}
-}, ge = class extends H {
+}, me = class extends W {
 	constructor() {
 		super(...arguments), this.type = 3;
 	}
 	j(e) {
-		this.element[this.name] = e === L ? void 0 : e;
+		this.element[this.name] = e === z ? void 0 : e;
 	}
-}, _e = class extends H {
+}, he = class extends W {
 	constructor() {
 		super(...arguments), this.type = 4;
 	}
 	j(e) {
-		this.element.toggleAttribute(this.name, !!e && e !== L);
+		this.element.toggleAttribute(this.name, !!e && e !== z);
 	}
-}, ve = class extends H {
+}, ge = class extends W {
 	constructor(e, t, n, r, i) {
 		super(e, t, n, r, i), this.type = 5;
 	}
 	_$AI(e, t = this) {
-		if ((e = B(this, e, t, 0) ?? L) === I) return;
-		let n = this._$AH, r = e === L && n !== L || e.capture !== n.capture || e.once !== n.once || e.passive !== n.passive, i = e !== L && (n === L || r);
+		if ((e = H(this, e, t, 0) ?? z) === R) return;
+		let n = this._$AH, r = e === z && n !== z || e.capture !== n.capture || e.once !== n.once || e.passive !== n.passive, i = e !== z && (n === z || r);
 		r && this.element.removeEventListener(this.name, this, n), i && this.element.addEventListener(this.name, this, e), this._$AH = e;
 	}
 	handleEvent(e) {
 		typeof this._$AH == "function" ? this._$AH.call(this.options?.host ?? this.element, e) : this._$AH.handleEvent(e);
 	}
-}, ye = class {
+}, _e = class {
 	constructor(e, t, n) {
 		this.element = e, this.type = 6, this._$AN = void 0, this._$AM = t, this.options = n;
 	}
@@ -471,18 +471,18 @@ var he = class {
 		return this._$AM._$AU;
 	}
 	_$AI(e) {
-		B(this, e);
+		H(this, e);
 	}
 };
-(0, C.litHtmlPolyfillSupport)?.(z, V), (C.litHtmlVersions ??= []).push("3.3.3");
-var be = (e, t, n) => {
+(0, C.litHtmlPolyfillSupport)?.(V, U), (C.litHtmlVersions ??= []).push("3.3.3");
+var ve = (e, t, n) => {
 	let r = n?.renderBefore ?? t, i = r._$litPart$;
 	if (i === void 0) {
 		let e = n?.renderBefore ?? null;
-		r._$litPart$ = i = new V(t.insertBefore(O(), e), e, void 0, n ?? {});
+		r._$litPart$ = i = new U(t.insertBefore(A(), e), e, void 0, n ?? {});
 	}
 	return i._$AI(e), i;
-}, U = globalThis, W = class extends S {
+}, G = globalThis, K = class extends S {
 	constructor() {
 		super(...arguments), this.renderOptions = { host: this }, this._$Do = void 0;
 	}
@@ -492,7 +492,7 @@ var be = (e, t, n) => {
 	}
 	update(e) {
 		let t = this.render();
-		this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(e), this._$Do = be(t, this.renderRoot, this.renderOptions);
+		this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(e), this._$Do = ve(t, this.renderRoot, this.renderOptions);
 	}
 	connectedCallback() {
 		super.connectedCallback(), this._$Do?.setConnected(!0);
@@ -501,139 +501,609 @@ var be = (e, t, n) => {
 		super.disconnectedCallback(), this._$Do?.setConnected(!1);
 	}
 	render() {
-		return I;
+		return R;
 	}
 };
-W._$litElement$ = !0, W.finalized = !0, U.litElementHydrateSupport?.({ LitElement: W }), (0, U.litElementPolyfillSupport)?.({ LitElement: W }), (U.litElementVersions ??= []).push("4.2.2");
+K._$litElement$ = !0, K.finalized = !0, G.litElementHydrateSupport?.({ LitElement: K }), (0, G.litElementPolyfillSupport)?.({ LitElement: K }), (G.litElementVersions ??= []).push("4.2.2");
 // src/fan.ts
-var G = 200, K = 222, xe = 192, q = (e) => e * 3.28084, J = (e, t) => Array.from({ length: t }, (t, n) => (e >>> n & 1) == 1), Y = (e) => e.reduce((e, t, n) => t ? e | 1 << n : e, 0) >>> 0;
-function Se({ band: e, angleDeg: t, enabled: n, presence: r, active: i, lost: a, editing: o, selected: s }) {
-	let c = t / 2, l = xe / e.count, u = (e, t) => {
+var q = 200, J = 222, ye = 192, be = (e) => e * 3.28084, Y = (e, t) => Array.from({ length: t }, (t, n) => (e >>> n & 1) == 1), X = (e) => e.reduce((e, t, n) => t ? e | 1 << n : e, 0) >>> 0;
+function xe({ band: e, angleDeg: t, enabled: n, presence: r, active: i, lost: a, editing: o, selected: s, metric: c, ariaLabel: l }) {
+	let u = t / 2, d = ye / e.count, f = (e, t) => {
 		let n = t * Math.PI / 180;
-		return [G + e * Math.sin(n), K - e * Math.cos(n)];
-	}, d = (e, t) => {
-		let [n, r] = u(t, -c), [i, a] = u(t, c), [o, s] = u(e, c), [l, d] = u(e, -c);
-		return `M${n} ${r}A${t} ${t} 0 0 1 ${i} ${a}L${o} ${s}A${e} ${e} 0 0 0 ${l} ${d}Z`;
-	}, f = n.map((e, t) => {
-		let n = d(t * l + .7, (t + 1) * l - .7);
-		return o && t === s ? F`<path d=${n} class="sel-glow" /><path d=${n} class=${e ? "sel" : "sel sel-off"} />` : t === i && a ? F`<path d=${n} class="lost-glow" /><path d=${n} class=${e ? "lost" : "lost off-lost"} />` : e ? t === i ? F`<path d=${n} class="glow3" /><path d=${n} class="glow2" /><path d=${n} class="active" />` : F`<path d=${n} class=${r ? "on present" : "on"} />` : F`<path d=${n} class="off" />`;
-	}), p = e.count * e.size_m, m = p > 8 ? 2 : 1, h = Array.from({ length: Math.floor(p / m) }, (e, t) => Math.round(q((t + 1) * m))).map((t) => {
-		let n = t / 3.28084 / e.size_m * l, [r, i] = u(n, c + 4);
-		return F`<text x=${r} y=${i + 4} class="lbl">${t} ft</text>`;
+		return [q + e * Math.sin(n), J - e * Math.cos(n)];
+	}, p = (e, t) => {
+		let [n, r] = f(t, -u), [i, a] = f(t, u), [o, s] = f(e, u), [c, l] = f(e, -u);
+		return `M${n} ${r}A${t} ${t} 0 0 1 ${i} ${a}L${o} ${s}A${e} ${e} 0 0 0 ${c} ${l}Z`;
+	}, m = n.map((e, t) => {
+		let n = p(t * d + .7, (t + 1) * d - .7);
+		return o && t === s ? L`<path d=${n} class="sel-glow" /><path d=${n} class=${e ? "sel" : "sel sel-off"} />` : t === i && a ? L`<path d=${n} class="lost-glow" /><path d=${n} class=${e ? "lost" : "lost off-lost"} />` : e ? t === i ? L`<path d=${n} class="glow3" /><path d=${n} class="glow2" /><path d=${n} class="active" />` : L`<path d=${n} class=${r ? "on present" : "on"} />` : L`<path d=${n} class="off" />`;
+	}), h = e.count * e.size_m, g = h > 8 ? 2 : 1, _ = Array.from({ length: Math.floor(h / g) }, (e, t) => (t + 1) * g).map((t) => {
+		let n = Math.round(be(t)), r = (c ? t : n / 3.28084) / e.size_m * d, [i, a] = f(r, u + 4);
+		return L`<text x=${i} y=${a + 4} class="lbl">${c ? `${t} m` : `${n} ft`}</text>`;
 	});
-	return F`<svg viewBox="0 0 400 244" role="img" aria-label=${`Sensor detection fan, ${e.count} bands`} class=${o ? "editing" : ""}>
-    ${f}${h}
-    <circle cx=${G} cy=${K} r="9" class="halo" />
-    <circle cx=${G} cy=${K} r="5" class="dot" />
-    <text x=${G} y="240" text-anchor="middle" class="lbl">sensor</text>
+	return L`<svg viewBox="0 0 400 244" role="img" aria-label=${l ?? `Sensor detection fan, ${e.count} bands`} class=${o ? "editing" : ""}>
+    ${m}${_}
+    <circle cx=${q} cy=${J} r="9" class="halo" />
+    <circle cx=${q} cy=${J} r="5" class="dot" />
+    <text x=${q} y="240" text-anchor="middle" class="lbl">sensor</text>
   </svg>`;
 }
-// src/brand.ts
-var X = (e, t, n, r, i) => {
+// src/i18n.ts
+var Se = [
+	"en",
+	"nl",
+	"de",
+	"fr",
+	"es"
+], Ce = {
+	connecting: "Connecting to Home Assistant…",
+	openSidebar: "Open sidebar",
+	reportProblem: "Report a problem",
+	noSensor: "No supported sensor found",
+	worksWith: "Blip works with:",
+	foundOn: "Blip found {name} ({model}) on {integration}. Blip needs Zigbee2MQTT for now.",
+	foundNoEntities: "Blip found {name} ({model}), but not the entities it needs. Check that the sensor is paired in Zigbee2MQTT and its entities are turned on.",
+	sensor: "Sensor",
+	aimTest: "Aim test",
+	aimBands: "See which band responds as you walk the room.",
+	aimRegions: "See which regions respond as you walk the room.",
+	coverageActive: "Coverage test active",
+	bandLights: "The band you're in lights up as you move.",
+	activeRegions: "Active regions: {list}",
+	none: "None",
+	detectionGrid: "Detection grid",
+	sensorPosition: "Sensor position",
+	gridInfo: "{cols} × {rows} cells · Up to {max} regions",
+	gridLit: "Lit cells show live region occupancy while Aim test is active.",
+	noEvents: "Blip can't see this sensor's region events, so the Aim test can't light regions. In Zigbee2MQTT, open Settings → Home Assistant integration, turn on Home Assistant experimental event entities, then restart Zigbee2MQTT.",
+	offline: "Sensor offline",
+	presenceDetected: "Presence detected",
+	noPresence: "No presence detected",
+	someoneHere: "Someone's here",
+	noOne: "No one detected",
+	mmwave: "mmWave {state}",
+	mmwavePir: "mmWave {mm} · PIR {pir}",
+	on: "on",
+	off: "off",
+	unavailable: "unavailable",
+	battery: "Battery {pct}%",
+	looksReset: "Your sensor looks reset",
+	resetBands: "All {count} bands are back on, but you last saved {saved} of {count} in Blip. Use Edit bands to set them again.",
+	resetOutages: "Its power outage count started over, which happens when it's paired again. Check its settings below.",
+	dismiss: "Dismiss",
+	sensorSetup: "Sensor setup",
+	needsChange: "Needs a change",
+	tip: "Tip",
+	missingOne: "Blip can't find the {names} entity. If it's disabled, turn it on from the sensor's device page in Home Assistant.",
+	missingMany: "Blip can't find the {names} entities. If they're disabled, turn them on from the sensor's device page in Home Assistant.",
+	and: "and",
+	noTracking: "This sensor doesn't expose distance tracking.",
+	tapButton: "Tap your sensor's button once",
+	tapHint: "Quick tap, don't hold (holding can reset it). Waiting for sensor… {s}s",
+	waiting: "Waiting for sensor…",
+	seconds: "{s}s",
+	stillNothing: "Still nothing? Walk in front of the sensor, then send again. If {entity} never changes on the sensor's device page, the sensor isn't seeing you.",
+	sendAgain: "Send again",
+	editBands: "Edit bands",
+	savedPending: "Saved. Tap your sensor's button once to apply it now, or it applies on the sensor's next check-in.",
+	legendHere: "you're here",
+	legendLost: "lost you",
+	legendOn: "band on",
+	legendOff: "band off",
+	outline: "Outline is the rated {deg}°. Edges may be shorter.",
+	editHelp: "Tap a band to switch it on or off. Band 1 is closest to the sensor.",
+	bandAria: "Band {n}, {from} to {to} {unitLong}, {state}",
+	distancesIn: "Distances in {unitLong}",
+	allOn: "All on",
+	cancel: "Cancel",
+	save: "Save",
+	oneBand: "Turn on at least one band.",
+	saveFailed: "Couldn't save. Check your connection and try again.",
+	fanAria: "Sensor detection fan, {count} bands",
+	gridAria: "Sensor detection grid, {cols} by {rows} cells",
+	region: "Region {ids}",
+	pillEditing: "Editing · {on} of {count} bands on",
+	pillPending: "Saved · waiting for sensor to confirm",
+	pillBands: "{on}/{count} bands · {max} {unit}",
+	pillReading: "Reading bands…",
+	pillWaiting: "Waiting for sensor…",
+	pillOut: "Out of range · nobody detected",
+	pillOff: "Band {n} is off · not detecting here",
+	pillQuiet: "Lost you · keep moving to confirm",
+	pillNoOne: "No one in range",
+	pillBand: "Band {n} · {from}–{to} {unit}",
+	feet: "feet",
+	meters: "meters",
+	"setup.aqara_fp300.detection_mode": "Radar is off. Set Presence detection options to Both or mmWave so the bands and the aim test work.",
+	"setup.aqara_fp300.sensitivity": "Motion sensitivity is Low, so the sensor may miss someone sitting still."
+}, we = {
+	en: Ce,
+	nl: {
+		connecting: "Verbinden met Home Assistant…",
+		openSidebar: "Zijbalk openen",
+		reportProblem: "Een probleem melden",
+		noSensor: "Geen ondersteunde sensor gevonden",
+		worksWith: "Blip werkt met:",
+		foundOn: "Blip heeft {name} ({model}) gevonden via {integration}. Blip heeft voorlopig Zigbee2MQTT nodig.",
+		foundNoEntities: "Blip heeft {name} ({model}) gevonden, maar niet de entiteiten die het nodig heeft. Controleer of de sensor gekoppeld is in Zigbee2MQTT en of de entiteiten aan staan.",
+		sensor: "Sensor",
+		aimTest: "Richttest",
+		aimBands: "Zie welke zone reageert terwijl je door de kamer loopt.",
+		aimRegions: "Zie welke regio's reageren terwijl je door de kamer loopt.",
+		coverageActive: "Dekkingstest actief",
+		bandLights: "De zone waarin je staat licht op terwijl je beweegt.",
+		activeRegions: "Actieve regio's: {list}",
+		none: "Geen",
+		detectionGrid: "Detectieraster",
+		sensorPosition: "Positie van de sensor",
+		gridInfo: "{cols} × {rows} vakken · Tot {max} regio's",
+		gridLit: "Verlichte vakken tonen live bezetting zolang de richttest aan staat.",
+		noEvents: "Blip ziet de regio-gebeurtenissen van deze sensor niet, dus de richttest kan geen regio's laten oplichten. Open in Zigbee2MQTT Settings → Home Assistant integration, zet Home Assistant experimental event entities aan en herstart Zigbee2MQTT.",
+		offline: "Sensor offline",
+		presenceDetected: "Aanwezigheid gedetecteerd",
+		noPresence: "Geen aanwezigheid gedetecteerd",
+		someoneHere: "Er is iemand",
+		noOne: "Niemand gedetecteerd",
+		mmwave: "mmWave {state}",
+		mmwavePir: "mmWave {mm} · PIR {pir}",
+		on: "aan",
+		off: "uit",
+		unavailable: "niet beschikbaar",
+		battery: "Batterij {pct}%",
+		looksReset: "Je sensor lijkt gereset",
+		resetBands: "Alle {count} zones staan weer aan, maar je had er {saved} van {count} opgeslagen in Blip. Stel ze opnieuw in met Zones bewerken.",
+		resetOutages: "De teller van stroomonderbrekingen is opnieuw begonnen, wat gebeurt als de sensor opnieuw gekoppeld wordt. Controleer de instellingen hieronder.",
+		dismiss: "Sluiten",
+		sensorSetup: "Sensorinstellingen",
+		needsChange: "Moet aangepast",
+		tip: "Tip",
+		missingOne: "Blip vindt de entiteit {names} niet. Staat ze uit, zet ze dan aan via de apparaatpagina van de sensor in Home Assistant.",
+		missingMany: "Blip vindt de entiteiten {names} niet. Staan ze uit, zet ze dan aan via de apparaatpagina van de sensor in Home Assistant.",
+		and: "en",
+		noTracking: "Deze sensor biedt geen afstandsmeting.",
+		tapButton: "Druk één keer op de knop van je sensor",
+		tapHint: "Kort drukken, niet vasthouden (vasthouden kan hem resetten). Wachten op de sensor… {s}s",
+		waiting: "Wachten op de sensor…",
+		stillNothing: "Nog steeds niets? Loop voor de sensor langs en stuur opnieuw. Verandert {entity} nooit op de apparaatpagina van de sensor, dan ziet de sensor je niet.",
+		sendAgain: "Opnieuw sturen",
+		editBands: "Zones bewerken",
+		savedPending: "Opgeslagen. Druk één keer op de knop van je sensor om het nu toe te passen, anders gebeurt het bij de volgende check-in van de sensor.",
+		legendHere: "jij bent hier",
+		legendLost: "kwijt",
+		legendOn: "zone aan",
+		legendOff: "zone uit",
+		outline: "De omtrek is de opgegeven {deg}°. De randen kunnen korter zijn.",
+		editHelp: "Tik op een zone om ze aan of uit te zetten. Zone 1 is het dichtst bij de sensor.",
+		bandAria: "Zone {n}, {from} tot {to} {unitLong}, {state}",
+		distancesIn: "Afstanden in {unitLong}",
+		allOn: "Alles aan",
+		cancel: "Annuleren",
+		save: "Opslaan",
+		oneBand: "Zet minstens één zone aan.",
+		saveFailed: "Opslaan mislukt. Controleer je verbinding en probeer opnieuw.",
+		fanAria: "Detectiewaaier van de sensor, {count} zones",
+		gridAria: "Detectieraster van de sensor, {cols} bij {rows} vakken",
+		region: "Regio {ids}",
+		pillEditing: "Bewerken · {on} van {count} zones aan",
+		pillPending: "Opgeslagen · wachten op bevestiging van de sensor",
+		pillBands: "{on}/{count} zones · {max} {unit}",
+		pillReading: "Zones lezen…",
+		pillWaiting: "Wachten op de sensor…",
+		pillOut: "Buiten bereik · niemand gedetecteerd",
+		pillOff: "Zone {n} staat uit · hier geen detectie",
+		pillQuiet: "Kwijt · blijf bewegen om te bevestigen",
+		pillNoOne: "Niemand binnen bereik",
+		pillBand: "Zone {n} · {from}–{to} {unit}",
+		feet: "voet",
+		meters: "meter",
+		"setup.aqara_fp300.detection_mode": "De radar staat uit. Zet Presence detection options op Both of mmWave zodat de zones en de richttest werken.",
+		"setup.aqara_fp300.sensitivity": "Motion sensitivity staat op Low, dus de sensor kan iemand missen die stilzit."
+	},
+	de: {
+		connecting: "Verbindung zu Home Assistant…",
+		openSidebar: "Seitenleiste öffnen",
+		reportProblem: "Problem melden",
+		noSensor: "Kein unterstützter Sensor gefunden",
+		worksWith: "Blip funktioniert mit:",
+		foundOn: "Blip hat {name} ({model}) über {integration} gefunden. Blip braucht vorerst Zigbee2MQTT.",
+		foundNoEntities: "Blip hat {name} ({model}) gefunden, aber nicht die nötigen Entitäten. Prüfe, ob der Sensor in Zigbee2MQTT gekoppelt ist und seine Entitäten aktiviert sind.",
+		sensor: "Sensor",
+		aimTest: "Ausrichtungstest",
+		aimBands: "Sieh, welcher Bereich reagiert, während du durch den Raum gehst.",
+		aimRegions: "Sieh, welche Regionen reagieren, während du durch den Raum gehst.",
+		coverageActive: "Abdeckungstest aktiv",
+		bandLights: "Der Bereich, in dem du stehst, leuchtet auf, wenn du dich bewegst.",
+		activeRegions: "Aktive Regionen: {list}",
+		none: "Keine",
+		detectionGrid: "Erfassungsraster",
+		sensorPosition: "Position des Sensors",
+		gridInfo: "{cols} × {rows} Felder · Bis zu {max} Regionen",
+		gridLit: "Leuchtende Felder zeigen die Belegung live, solange der Ausrichtungstest läuft.",
+		noEvents: "Blip sieht die Regionsereignisse dieses Sensors nicht, daher kann der Ausrichtungstest keine Regionen anzeigen. Öffne in Zigbee2MQTT Settings → Home Assistant integration, aktiviere Home Assistant experimental event entities und starte Zigbee2MQTT neu.",
+		offline: "Sensor offline",
+		presenceDetected: "Anwesenheit erkannt",
+		noPresence: "Keine Anwesenheit erkannt",
+		someoneHere: "Jemand ist da",
+		noOne: "Niemand erkannt",
+		mmwave: "mmWave {state}",
+		mmwavePir: "mmWave {mm} · PIR {pir}",
+		on: "an",
+		off: "aus",
+		unavailable: "nicht verfügbar",
+		battery: "Akku {pct}%",
+		looksReset: "Dein Sensor scheint zurückgesetzt",
+		resetBands: "Alle {count} Bereiche sind wieder an, aber du hattest in Blip {saved} von {count} gespeichert. Stelle sie mit Bereiche bearbeiten neu ein.",
+		resetOutages: "Sein Stromausfall-Zähler hat neu begonnen. Das passiert, wenn er neu gekoppelt wird. Prüfe unten seine Einstellungen.",
+		dismiss: "Ausblenden",
+		sensorSetup: "Sensoreinstellungen",
+		needsChange: "Muss geändert werden",
+		tip: "Tipp",
+		missingOne: "Blip findet die Entität {names} nicht. Ist sie deaktiviert, aktiviere sie auf der Geräteseite des Sensors in Home Assistant.",
+		missingMany: "Blip findet die Entitäten {names} nicht. Sind sie deaktiviert, aktiviere sie auf der Geräteseite des Sensors in Home Assistant.",
+		and: "und",
+		noTracking: "Dieser Sensor bietet keine Entfernungsmessung.",
+		tapButton: "Drücke einmal die Taste am Sensor",
+		tapHint: "Kurz drücken, nicht halten (Halten kann ihn zurücksetzen). Warte auf den Sensor… {s}s",
+		waiting: "Warte auf den Sensor…",
+		stillNothing: "Immer noch nichts? Geh vor dem Sensor entlang und sende erneut. Ändert sich {entity} auf der Geräteseite des Sensors nie, sieht der Sensor dich nicht.",
+		sendAgain: "Erneut senden",
+		editBands: "Bereiche bearbeiten",
+		savedPending: "Gespeichert. Drücke einmal die Taste am Sensor, um es jetzt zu übernehmen, sonst übernimmt er es bei seiner nächsten Meldung.",
+		legendHere: "du bist hier",
+		legendLost: "verloren",
+		legendOn: "Bereich an",
+		legendOff: "Bereich aus",
+		outline: "Der Umriss zeigt die angegebenen {deg}°. Die Ränder können kürzer sein.",
+		editHelp: "Tippe auf einen Bereich, um ihn ein- oder auszuschalten. Bereich 1 ist dem Sensor am nächsten.",
+		bandAria: "Bereich {n}, {from} bis {to} {unitLong}, {state}",
+		distancesIn: "Entfernungen in {unitLong}",
+		allOn: "Alle an",
+		cancel: "Abbrechen",
+		save: "Speichern",
+		oneBand: "Schalte mindestens einen Bereich ein.",
+		saveFailed: "Speichern fehlgeschlagen. Prüfe deine Verbindung und versuche es erneut.",
+		fanAria: "Erfassungsfächer des Sensors, {count} Bereiche",
+		gridAria: "Erfassungsraster des Sensors, {cols} mal {rows} Felder",
+		region: "Region {ids}",
+		pillEditing: "Bearbeiten · {on} von {count} Bereichen an",
+		pillPending: "Gespeichert · warte auf Bestätigung des Sensors",
+		pillBands: "{on}/{count} Bereiche · {max} {unit}",
+		pillReading: "Bereiche werden gelesen…",
+		pillWaiting: "Warte auf den Sensor…",
+		pillOut: "Außer Reichweite · niemand erkannt",
+		pillOff: "Bereich {n} ist aus · hier keine Erfassung",
+		pillQuiet: "Verloren · bleib in Bewegung zur Bestätigung",
+		pillNoOne: "Niemand in Reichweite",
+		pillBand: "Bereich {n} · {from}–{to} {unit}",
+		feet: "Fuß",
+		meters: "Metern",
+		"setup.aqara_fp300.detection_mode": "Das Radar ist aus. Stelle Presence detection options auf Both oder mmWave, damit die Bereiche und der Ausrichtungstest funktionieren.",
+		"setup.aqara_fp300.sensitivity": "Motion sensitivity steht auf Low, daher kann der Sensor jemanden übersehen, der still sitzt."
+	},
+	fr: {
+		connecting: "Connexion à Home Assistant…",
+		openSidebar: "Ouvrir la barre latérale",
+		reportProblem: "Signaler un problème",
+		noSensor: "Aucun capteur compatible trouvé",
+		worksWith: "Blip fonctionne avec :",
+		foundOn: "Blip a trouvé {name} ({model}) via {integration}. Blip a besoin de Zigbee2MQTT pour l'instant.",
+		foundNoEntities: "Blip a trouvé {name} ({model}), mais pas les entités dont il a besoin. Vérifiez que le capteur est appairé dans Zigbee2MQTT et que ses entités sont activées.",
+		sensor: "Capteur",
+		aimTest: "Test de visée",
+		aimBands: "Voyez quelle bande réagit pendant que vous marchez dans la pièce.",
+		aimRegions: "Voyez quelles régions réagissent pendant que vous marchez dans la pièce.",
+		coverageActive: "Test de couverture actif",
+		bandLights: "La bande où vous êtes s'allume quand vous bougez.",
+		activeRegions: "Régions actives : {list}",
+		none: "Aucune",
+		detectionGrid: "Grille de détection",
+		sensorPosition: "Position du capteur",
+		gridInfo: "{cols} × {rows} cases · Jusqu'à {max} régions",
+		gridLit: "Les cases allumées montrent l'occupation en direct pendant le test de visée.",
+		noEvents: "Blip ne voit pas les événements de région de ce capteur, donc le test de visée ne peut pas allumer les régions. Dans Zigbee2MQTT, ouvrez Settings → Home Assistant integration, activez Home Assistant experimental event entities, puis redémarrez Zigbee2MQTT.",
+		offline: "Capteur hors ligne",
+		presenceDetected: "Présence détectée",
+		noPresence: "Aucune présence détectée",
+		someoneHere: "Quelqu'un est là",
+		noOne: "Personne détecté",
+		mmwave: "mmWave {state}",
+		mmwavePir: "mmWave {mm} · PIR {pir}",
+		on: "activé",
+		off: "désactivé",
+		unavailable: "indisponible",
+		battery: "Batterie {pct} %",
+		looksReset: "Votre capteur semble réinitialisé",
+		resetBands: "Les {count} bandes sont toutes réactivées, mais vous en aviez enregistré {saved} sur {count} dans Blip. Utilisez Modifier les bandes pour les régler à nouveau.",
+		resetOutages: "Son compteur de coupures de courant est reparti de zéro, ce qui arrive quand il est appairé à nouveau. Vérifiez ses réglages ci-dessous.",
+		dismiss: "Masquer",
+		sensorSetup: "Réglages du capteur",
+		needsChange: "À modifier",
+		tip: "Astuce",
+		missingOne: "Blip ne trouve pas l'entité {names}. Si elle est désactivée, activez-la depuis la page de l'appareil dans Home Assistant.",
+		missingMany: "Blip ne trouve pas les entités {names}. Si elles sont désactivées, activez-les depuis la page de l'appareil dans Home Assistant.",
+		and: "et",
+		noTracking: "Ce capteur ne fournit pas de mesure de distance.",
+		tapButton: "Appuyez une fois sur le bouton du capteur",
+		tapHint: "Appui court, sans maintenir (maintenir peut le réinitialiser). En attente du capteur… {s} s",
+		waiting: "En attente du capteur…",
+		seconds: "{s} s",
+		stillNothing: "Toujours rien ? Passez devant le capteur, puis renvoyez. Si {entity} ne change jamais sur la page de l'appareil, le capteur ne vous voit pas.",
+		sendAgain: "Renvoyer",
+		editBands: "Modifier les bandes",
+		savedPending: "Enregistré. Appuyez une fois sur le bouton du capteur pour l'appliquer maintenant, sinon il s'appliquera au prochain réveil du capteur.",
+		legendHere: "vous êtes ici",
+		legendLost: "perdu",
+		legendOn: "bande activée",
+		legendOff: "bande désactivée",
+		outline: "Le contour correspond aux {deg}° annoncés. Les bords peuvent être plus courts.",
+		editHelp: "Touchez une bande pour l'activer ou la désactiver. La bande 1 est la plus proche du capteur.",
+		bandAria: "Bande {n}, de {from} à {to} {unitLong}, {state}",
+		distancesIn: "Distances en {unitLong}",
+		allOn: "Tout activer",
+		cancel: "Annuler",
+		save: "Enregistrer",
+		oneBand: "Activez au moins une bande.",
+		saveFailed: "Échec de l'enregistrement. Vérifiez votre connexion et réessayez.",
+		fanAria: "Éventail de détection du capteur, {count} bandes",
+		gridAria: "Grille de détection du capteur, {cols} sur {rows} cases",
+		region: "Région {ids}",
+		pillEditing: "Modification · {on} sur {count} bandes activées",
+		pillPending: "Enregistré · en attente de confirmation du capteur",
+		pillBands: "{on}/{count} bandes · {max} {unit}",
+		pillReading: "Lecture des bandes…",
+		pillWaiting: "En attente du capteur…",
+		pillOut: "Hors de portée · personne détecté",
+		pillOff: "La bande {n} est désactivée · pas de détection ici",
+		pillQuiet: "Perdu · continuez à bouger pour confirmer",
+		pillNoOne: "Personne à portée",
+		pillBand: "Bande {n} · {from}–{to} {unit}",
+		feet: "pieds",
+		meters: "mètres",
+		"setup.aqara_fp300.detection_mode": "Le radar est désactivé. Réglez Presence detection options sur Both ou mmWave pour que les bandes et le test de visée fonctionnent.",
+		"setup.aqara_fp300.sensitivity": "Motion sensitivity est sur Low, le capteur peut donc manquer quelqu'un assis sans bouger."
+	},
+	es: {
+		connecting: "Conectando con Home Assistant…",
+		openSidebar: "Abrir la barra lateral",
+		reportProblem: "Informar de un problema",
+		noSensor: "No se encontró ningún sensor compatible",
+		worksWith: "Blip funciona con:",
+		foundOn: "Blip encontró {name} ({model}) en {integration}. Por ahora Blip necesita Zigbee2MQTT.",
+		foundNoEntities: "Blip encontró {name} ({model}), pero no las entidades que necesita. Comprueba que el sensor esté emparejado en Zigbee2MQTT y que sus entidades estén activadas.",
+		sensor: "Sensor",
+		aimTest: "Prueba de orientación",
+		aimBands: "Mira qué franja responde mientras caminas por la habitación.",
+		aimRegions: "Mira qué regiones responden mientras caminas por la habitación.",
+		coverageActive: "Prueba de cobertura activa",
+		bandLights: "La franja en la que estás se ilumina al moverte.",
+		activeRegions: "Regiones activas: {list}",
+		none: "Ninguna",
+		detectionGrid: "Cuadrícula de detección",
+		sensorPosition: "Posición del sensor",
+		gridInfo: "{cols} × {rows} celdas · Hasta {max} regiones",
+		gridLit: "Las celdas iluminadas muestran la ocupación en vivo mientras la prueba de orientación está activa.",
+		noEvents: "Blip no ve los eventos de región de este sensor, así que la prueba de orientación no puede iluminar regiones. En Zigbee2MQTT, abre Settings → Home Assistant integration, activa Home Assistant experimental event entities y reinicia Zigbee2MQTT.",
+		offline: "Sensor sin conexión",
+		presenceDetected: "Presencia detectada",
+		noPresence: "No se detecta presencia",
+		someoneHere: "Hay alguien",
+		noOne: "No se detecta a nadie",
+		mmwave: "mmWave {state}",
+		mmwavePir: "mmWave {mm} · PIR {pir}",
+		on: "activado",
+		off: "desactivado",
+		unavailable: "no disponible",
+		battery: "Batería {pct}%",
+		looksReset: "Tu sensor parece restablecido",
+		resetBands: "Las {count} franjas vuelven a estar activadas, pero guardaste {saved} de {count} en Blip. Usa Editar franjas para ajustarlas de nuevo.",
+		resetOutages: "Su contador de cortes de corriente empezó de nuevo, lo que pasa cuando se vuelve a emparejar. Revisa sus ajustes abajo.",
+		dismiss: "Ocultar",
+		sensorSetup: "Ajustes del sensor",
+		needsChange: "Hay que cambiarlo",
+		tip: "Consejo",
+		missingOne: "Blip no encuentra la entidad {names}. Si está desactivada, actívala desde la página del dispositivo en Home Assistant.",
+		missingMany: "Blip no encuentra las entidades {names}. Si están desactivadas, actívalas desde la página del dispositivo en Home Assistant.",
+		and: "y",
+		noTracking: "Este sensor no ofrece medición de distancia.",
+		tapButton: "Pulsa una vez el botón del sensor",
+		tapHint: "Pulsación corta, sin mantener (mantenerlo puede restablecerlo). Esperando al sensor… {s} s",
+		waiting: "Esperando al sensor…",
+		seconds: "{s} s",
+		stillNothing: "¿Sigue sin pasar nada? Camina delante del sensor y vuelve a enviar. Si {entity} nunca cambia en la página del dispositivo, el sensor no te ve.",
+		sendAgain: "Enviar de nuevo",
+		editBands: "Editar franjas",
+		savedPending: "Guardado. Pulsa una vez el botón del sensor para aplicarlo ya, o se aplicará cuando el sensor se vuelva a conectar.",
+		legendHere: "estás aquí",
+		legendLost: "perdido",
+		legendOn: "franja activada",
+		legendOff: "franja desactivada",
+		outline: "El contorno es el ángulo nominal de {deg}°. Los bordes pueden ser más cortos.",
+		editHelp: "Toca una franja para activarla o desactivarla. La franja 1 es la más cercana al sensor.",
+		bandAria: "Franja {n}, de {from} a {to} {unitLong}, {state}",
+		distancesIn: "Distancias en {unitLong}",
+		allOn: "Activar todo",
+		cancel: "Cancelar",
+		save: "Guardar",
+		oneBand: "Activa al menos una franja.",
+		saveFailed: "No se pudo guardar. Comprueba tu conexión e inténtalo de nuevo.",
+		fanAria: "Abanico de detección del sensor, {count} franjas",
+		gridAria: "Cuadrícula de detección del sensor, {cols} por {rows} celdas",
+		region: "Región {ids}",
+		pillEditing: "Editando · {on} de {count} franjas activadas",
+		pillPending: "Guardado · esperando confirmación del sensor",
+		pillBands: "{on}/{count} franjas · {max} {unit}",
+		pillReading: "Leyendo franjas…",
+		pillWaiting: "Esperando al sensor…",
+		pillOut: "Fuera de alcance · no se detecta a nadie",
+		pillOff: "La franja {n} está desactivada · aquí no detecta",
+		pillQuiet: "Perdido · sigue moviéndote para confirmar",
+		pillNoOne: "Nadie al alcance",
+		pillBand: "Franja {n} · {from}–{to} {unit}",
+		feet: "pies",
+		meters: "metros",
+		"setup.aqara_fp300.detection_mode": "El radar está apagado. Pon Presence detection options en Both o mmWave para que funcionen las franjas y la prueba de orientación.",
+		"setup.aqara_fp300.sensitivity": "Motion sensitivity está en Low, así que el sensor puede no detectar a alguien sentado quieto."
+	}
+};
+function Te(e) {
+	let t = (e ?? "en").toLowerCase().split(/[-_]/)[0];
+	return Se.includes(t) ? t : "en";
+}
+function Ee(e) {
+	let t = we[e];
+	return (e, n) => {
+		let r = t[e] ?? Ce[e] ?? e;
+		return n ? r.replace(/\{(\w+)\}/g, (e, t) => t in n ? String(n[t]) : e) : r;
+	};
+}
+var De = (e) => e in Ce, Oe = Ee("en"), ke = {
+	metric: !1,
+	unit: "ft",
+	fmt: (e) => (e * 3.28084).toFixed(1)
+}, Ae = {
+	metric: !0,
+	unit: "m",
+	fmt: (e) => e.toFixed(2)
+}, je = (e) => e === "km" ? Ae : ke, Me = (e, t, n, r, i) => {
 	let a = (e) => e * Math.PI / 180, o = e + n * Math.cos(a(r)), s = t + n * Math.sin(a(r)), c = e + n * Math.cos(a(i)), l = t + n * Math.sin(a(i)), u = +(((i - r) % 360 + 360) % 360 > 180);
 	return `M${o.toFixed(2)} ${s.toFixed(2)}A${n} ${n} 0 ${u} 1 ${c.toFixed(2)} ${l.toFixed(2)}`;
-}, Z = 38, Q = 64, Ce = `M4 6L4 ${Q} ${X(Z, Q, 34, 180, 450)}`, we = [
+}, Ne = 38, Z = 64, Pe = `M4 6L4 ${Z} ${Me(Ne, Z, 34, 180, 450)}`, Fe = [
 	[12, 1],
 	[17, .75],
 	[22, .55],
 	[27, .4]
-], Te = (e, t = "blip") => P`<svg
+], Ie = (e, t = "blip") => I`<svg
   width=${Math.round(e * 80 / 106)}
   height=${e}
   viewBox="-2 0 80 106"
   role=${t ? "img" : "presentation"}
-  aria-label=${t || L}
-  aria-hidden=${t ? L : "true"}
+  aria-label=${t || z}
+  aria-hidden=${t ? z : "true"}
 >
   <g fill="none" stroke-linecap="round">
-    <path d=${Ce} stroke="#c2410c" stroke-width="8" />
-    ${we.map(([e, t]) => F`<path d=${X(Z, Q, e, 270, 360)} stroke="#c084fc" stroke-opacity=${t} stroke-width="3.2" />`)}
+    <path d=${Pe} stroke="#c2410c" stroke-width="8" />
+    ${Fe.map(([e, t]) => L`<path d=${Me(Ne, Z, e, 270, 360)} stroke="#c084fc" stroke-opacity=${t} stroke-width="3.2" />`)}
   </g>
-  <circle cx=${Z} cy=${Q} r="6.5" fill="#f3e8ff" />
-</svg>`, Ee = F`<svg viewBox="0 0 28 28" class="radar" aria-hidden="true">
+  <circle cx=${Ne} cy=${Z} r="6.5" fill="#f3e8ff" />
+</svg>`, Le = L`<svg viewBox="0 0 28 28" class="radar" aria-hidden="true">
   <g fill="none" stroke-linecap="round">
     ${[
 	[8, 1],
 	[12.5, .7],
 	[17, .45]
-].map(([e, t]) => F`<path d=${X(6, 22, e, -85, -5)} stroke="#c084fc" stroke-opacity=${t} stroke-width="2.4" />`)}
+].map(([e, t]) => L`<path d=${Me(6, 22, e, -85, -5)} stroke="#c084fc" stroke-opacity=${t} stroke-width="2.4" />`)}
   </g>
   <circle cx="6" cy="22" r="4.6" fill="#a78bfa" />
-</svg>`, De = () => P`<span class="wordmark" role="img" aria-label="blip"
-  ><span class="b">b</span><span>l</span><span class="i">ı<span class="dot">${Ee}</span></span
+</svg>`, Re = () => I`<span class="wordmark" role="img" aria-label="blip"
+  ><span class="b">b</span><span>l</span><span class="i">ı<span class="dot">${Le}</span></span
   ><span>p</span></span
->`, Oe = "\n  .wordmark { display: inline-flex; align-items: baseline; font-family: Inter, system-ui, sans-serif; font-weight: 700; line-height: 1; letter-spacing: -0.035em; color: #f4f0ff; }\n  .wordmark .b { color: #c2410c; }\n  .wordmark .i { position: relative; display: inline-block; margin-right: 0.03em; }\n  .wordmark .dot { position: absolute; left: 50%; margin-left: -0.075em; top: -0.075em; }\n  .wordmark .radar { height: 0.35em; width: auto; display: block; overflow: visible; }\n", $ = {
+>`, ze = "\n  .wordmark { display: inline-flex; align-items: baseline; font-family: Inter, system-ui, sans-serif; font-weight: 700; line-height: 1; letter-spacing: -0.035em; color: #f4f0ff; }\n  .wordmark .b { color: #c2410c; }\n  .wordmark .i { position: relative; display: inline-block; margin-right: 0.03em; }\n  .wordmark .dot { position: absolute; left: 50%; margin-left: -0.075em; top: -0.075em; }\n  .wordmark .radar { height: 0.35em; width: auto; display: block; overflow: visible; }\n", Q = {
 	band: { required: ["range", "presence"] },
 	regions: { required: ["presence"] }
-}, ke = (e, t) => !!e && !!t && e.trim().toLowerCase() === t.trim().toLowerCase();
-function Ae(e, t) {
-	return Object.keys(t).every((n) => ke(e[n], t[n]));
+}, Be = (e, t) => !!e && !!t && e.trim().toLowerCase() === t.trim().toLowerCase();
+function Ve(e, t) {
+	return Object.keys(t).every((n) => Be(e[n], t[n]));
 }
-function je(e, t, n) {
+function He(e, t, n) {
 	return !e.startsWith(n.domain + ".") || !e.endsWith(n.suffix) ? !1 : n.max === void 0 || Number(t?.attributes.max) === n.max;
 }
-function Me(e, t, n, r) {
-	let i = {};
-	for (let [a, o] of Object.entries(e.entities)) {
-		let e = t.filter((e) => je(e, n[e], o));
-		i[a] = r && e.find((e) => e === `${o.domain}.${r}${o.suffix}`) || e[0];
-	}
-	return ($[e.mode]?.required ?? []).every((e) => i[e]) ? i : void 0;
+var Ue = (e) => e.toLowerCase().replace(/[_\s]+/g, " ").trim();
+function We(e, t, n, r) {
+	if (!e.startsWith(n.domain + ".") || n.max !== void 0 && Number(t?.attributes.max) !== n.max) return !1;
+	if (e.replace(/_\d+$/, "").endsWith(n.suffix)) return !0;
+	let i = Ue(n.suffix), a = Ue(String(r ?? t?.attributes.friendly_name ?? ""));
+	return !!a && (a === i || a.endsWith(" " + i));
 }
-function Ne(e, t) {
-	let n = t.filter((e) => !!$[e.mode]), { states: r } = e, i = e.entities ?? {}, a = e.devices ?? {}, o = /* @__PURE__ */ new Map();
-	for (let e of Object.values(i)) {
+function Ge(e, t, n, r, i) {
+	let a = {}, o = /* @__PURE__ */ new Set();
+	for (let [i, s] of Object.entries(e.entities)) {
+		let e = t.filter((e) => He(e, n[e], s));
+		a[i] = r && e.find((e) => e === `${s.domain}.${r}${s.suffix}`) || e[0], a[i] && o.add(a[i]);
+	}
+	if (i) for (let [r, s] of Object.entries(e.entities)) {
+		if (a[r]) continue;
+		let e = t.find((e) => !o.has(e) && We(e, n[e], s, i[e]?.name));
+		e && (a[r] = e, o.add(e));
+	}
+	return (Q[e.mode]?.required ?? []).every((e) => a[e]) ? a : void 0;
+}
+function Ke(e, t, { loose: n = !0 } = {}) {
+	let r = t.filter((e) => !!Q[e.mode]), { states: i } = e, a = e.entities ?? {}, o = e.devices ?? {}, s = /* @__PURE__ */ new Map();
+	for (let e of Object.values(a)) {
 		if (!e.device_id) continue;
-		let t = o.get(e.device_id) ?? [];
-		t.push(e.entity_id), o.set(e.device_id, t);
+		let t = s.get(e.device_id) ?? [];
+		t.push(e.entity_id), s.set(e.device_id, t);
 	}
-	for (let [e, t] of o) o.set(e, t.filter((e) => r[e]));
-	let s = [], c = /* @__PURE__ */ new Set(), l = (e) => a[e]?.name_by_user || a[e]?.name || "";
-	for (let [e, t] of Object.entries(a)) {
-		let i = n.find((e) => e.match.devices.some((e) => Ae(t, e)));
-		if (!i) continue;
-		let a = Me(i, o.get(e) ?? [], r);
-		a && (s.push({
+	for (let [e, t] of s) s.set(e, t.filter((e) => i[e]));
+	let c = [], l = /* @__PURE__ */ new Set(), u = (e) => o[e]?.name_by_user || o[e]?.name || "";
+	for (let [e, t] of Object.entries(o)) {
+		let o = r.find((e) => e.match.devices.some((e) => Ve(t, e)));
+		if (!o) continue;
+		let d = Ge(o, s.get(e) ?? [], i, void 0, n ? a : void 0);
+		d && (c.push({
 			key: e,
-			name: l(e) || i.name,
-			profile: i,
-			entities: a,
+			name: u(e) || o.name,
+			profile: o,
+			entities: d,
 			matchedBy: "model"
-		}), c.add(e));
+		}), l.add(e));
 	}
-	for (let e of n) {
+	for (let e of r) {
 		if (!e.entities.range) continue;
-		let t = $[e.mode].required[0], n = e.entities[t], a = Object.keys(r).filter((e) => je(e, r[e], n)).sort(), u = a.map((e) => e.slice(n.domain.length + 1, -n.suffix.length));
-		a.forEach((t, n) => {
-			let a = i[t]?.device_id ?? null;
-			if (a && c.has(a)) return;
-			let d = u[n], f;
-			if (a) f = o.get(a) ?? [];
+		let t = Q[e.mode].required[0], r = e.entities[t], o = Object.keys(i).filter((e) => He(e, i[e], r)).sort(), d = o.map((e) => e.slice(r.domain.length + 1, -r.suffix.length));
+		o.forEach((t, r) => {
+			let o = a[t]?.device_id ?? null;
+			if (o && l.has(o)) return;
+			let f = d[r], p;
+			if (o) p = s.get(o) ?? [];
 			else {
-				let e = u.filter((e) => e !== d && e.startsWith(d + "_"));
-				f = Object.keys(r).filter((t) => {
+				let e = d.filter((e) => e !== f && e.startsWith(f + "_"));
+				p = Object.keys(i).filter((t) => {
 					let n = t.split(".")[1] ?? "";
-					return n.startsWith(d + "_") && !e.some((e) => n.startsWith(e + "_"));
+					return n.startsWith(f + "_") && !e.some((e) => n.startsWith(e + "_"));
 				});
 			}
-			let p = Me(e, f, r, a ? void 0 : d);
-			if (!p) return;
-			let m = a ?? d;
-			if (s.some((e) => e.key === m)) return;
-			let h = String(r[t].attributes.friendly_name ?? "").replace(/\s*Detection range$/i, "");
-			s.push({
-				key: m,
-				name: a && l(a) || h || d,
+			let m = Ge(e, p, i, o ? void 0 : f, o && n ? a : void 0);
+			if (!m) return;
+			let h = o ?? f;
+			if (c.some((e) => e.key === h)) return;
+			let g = String(i[t].attributes.friendly_name ?? "").replace(/\s*Detection range$/i, "");
+			c.push({
+				key: h,
+				name: o && u(o) || g || f,
 				profile: e,
-				entities: p,
+				entities: m,
 				matchedBy: "entities"
-			}), a && c.add(a);
+			}), o && l.add(o);
 		});
 	}
-	return s.sort((e, t) => e.name.localeCompare(t.name) || e.key.localeCompare(t.key));
+	return c.sort((e, t) => e.name.localeCompare(t.name) || e.key.localeCompare(t.key));
+}
+function qe(e, t, n) {
+	let r = e.devices ?? {}, i = new Set(n.map((e) => e.key)), a = [];
+	for (let [e, n] of Object.entries(r)) {
+		if (i.has(e)) continue;
+		let r = t.find((e) => {
+			if (e.match.devices.some((e) => Ve(n, e))) return !0;
+			let t = e.name.split(/\s+/).filter((e) => /\d/.test(e)), r = [
+				n.model,
+				n.model_id,
+				n.name,
+				n.name_by_user
+			].filter(Boolean).join(" ");
+			return t.some((e) => RegExp(`(^|[^a-z0-9])${e}([^a-z0-9]|$)`, "i").test(r));
+		});
+		r && a.push({
+			key: e,
+			name: n.name_by_user || n.name || r.name,
+			profile: r,
+			integration: n.identifiers?.[0]?.[0]
+		});
+	}
+	return a.sort((e, t) => e.name.localeCompare(t.name));
 }
 // src/profile.ts
-var Pe = /* #__PURE__ */ Object.assign({
+var Je = /* #__PURE__ */ Object.assign({
 	"../../profiles/aqara_fp1.json": {
 		$schema: "./schema.json",
 		id: "aqara_fp1",
@@ -706,6 +1176,18 @@ var Pe = /* #__PURE__ */ Object.assign({
 			track: {
 				domain: "button",
 				suffix: "_track_target_distance"
+			},
+			detection_mode: {
+				domain: "select",
+				suffix: "_presence_detection_options"
+			},
+			sensitivity: {
+				domain: "select",
+				suffix: "_motion_sensitivity"
+			},
+			outages: {
+				domain: "sensor",
+				suffix: "_power_outage_count"
 			}
 		},
 		field_of_view: {
@@ -721,15 +1203,26 @@ var Pe = /* #__PURE__ */ Object.assign({
 			sleepy: !0,
 			track_rearm_min: 10,
 			lost_after_s: 3
-		}
+		},
+		setup: [{
+			role: "detection_mode",
+			ok: ["both", "mmwave"],
+			level: "warn",
+			message: "Radar is off. Set Presence detection options to Both or mmWave so the bands and the aim test work."
+		}, {
+			role: "sensitivity",
+			ok: ["medium", "high"],
+			level: "hint",
+			message: "Motion sensitivity is Low, so the sensor may miss someone sitting still."
+		}]
 	}
 });
-function Fe(e) {
+function Ye(e) {
 	try {
 		let t = e;
 		if (!t || typeof t.id != "string" || typeof t.name != "string") return !1;
-		let n = $[t.mode];
-		if (!n || !t.entities || !t.match?.devices?.length || !t.match.devices.every((e) => e && (e.model || e.model_id)) || !n.required.every((e) => t.entities[e]?.domain && t.entities[e]?.suffix) || !(t.field_of_view?.angle_deg > 0 && t.field_of_view.angle_deg <= 180)) return !1;
+		let n = Q[t.mode];
+		if (!n || !t.entities || !t.match?.devices?.length || !t.match.devices.every((e) => e && (e.model || e.model_id)) || !n.required.every((e) => t.entities[e]?.domain && t.entities[e]?.suffix) || !(t.field_of_view?.angle_deg > 0 && t.field_of_view.angle_deg <= 180) || t.setup !== void 0 && !Array.isArray(t.setup)) return !1;
 		if (t.mode === "band") {
 			let e = t.band;
 			if (!e || !Number.isInteger(e.count) || e.count < 1 || e.count > 32 || !(e.size_m > 0) || e.encoding !== "bitmask_nearest_first") return !1;
@@ -747,12 +1240,12 @@ function Fe(e) {
 		return !1;
 	}
 }
-var Ie = Object.values(Pe).filter((e) => {
-	let t = Fe(e);
+var Xe = Object.values(Je).filter((e) => {
+	let t = Ye(e);
 	return t || console.warn("Blip: skipping an invalid sensor profile", e?.id), t;
 }).sort((e, t) => e.name.localeCompare(t.name) || e.id.localeCompare(t.id));
 // src/aim.ts
-function Le({ band: e, lostMs: t, aimOn: n, aimStart: r, now: i, presence: a, enabled: o, distance: s }) {
+function Ze({ band: e, lostMs: t, aimOn: n, aimStart: r, now: i, presence: a, enabled: o, distance: s }) {
 	let c = Math.max(0, Math.round((i - r) / 1e3)), l = n && !!s && s.seenAt >= r;
 	if (!l) return {
 		live: !1,
@@ -766,21 +1259,33 @@ function Le({ band: e, lostMs: t, aimOn: n, aimStart: r, now: i, presence: a, en
 		waitedS: c
 	};
 }
-var Re = (e) => q(e).toFixed(1);
-function ze({ band: e, editing: t, draftOn: n, pending: r, aimOn: i, known: a, onCount: o, maxFt: s, view: c }) {
-	if (t) return `Editing · ${n} of ${e.count} bands on`;
-	if (r) return "Saved · waiting for sensor to confirm";
-	if (!i) return a ? `${o}/${e.count} bands · ${s.toFixed(1)} ft` : "Reading bands…";
-	if (!c.live) return "Waiting for sensor…";
-	if (c.lost === "out") return "Out of range · nobody detected";
-	if (c.lost === "off") return `Band ${c.active + 1} is off · not detecting here`;
-	if (c.lost === "quiet") return "Lost you · keep moving to confirm";
-	if (c.active === void 0) return "No one in range";
-	let l = c.active;
-	return `Band ${l + 1} · ${Re(l * e.size_m)}–${Re((l + 1) * e.size_m)} ft`;
+function Qe({ band: e, editing: t, draftOn: n, pending: r, aimOn: i, known: a, onCount: o, maxM: s, view: c, t: l = Oe, units: u = ke }) {
+	if (t) return l("pillEditing", {
+		on: n,
+		count: e.count
+	});
+	if (r) return l("pillPending");
+	if (!i) return a ? l("pillBands", {
+		on: o,
+		count: e.count,
+		max: u.fmt(s),
+		unit: u.unit
+	}) : l("pillReading");
+	if (!c.live) return l("pillWaiting");
+	if (c.lost === "out") return l("pillOut");
+	if (c.lost === "off") return l("pillOff", { n: c.active + 1 });
+	if (c.lost === "quiet") return l("pillQuiet");
+	if (c.active === void 0) return l("pillNoOne");
+	let d = c.active;
+	return l("pillBand", {
+		n: d + 1,
+		from: u.fmt(d * e.size_m),
+		to: u.fmt((d + 1) * e.size_m),
+		unit: u.unit
+	});
 }
-// src/hass.ts
-var Be = (e) => Math.max(new Date(e.last_updated).getTime(), e.last_reported ? new Date(e.last_reported).getTime() : 0), Ve = [a(Oe), o`
+// src/styles.ts
+var $e = [a(ze), o`
     :host {
       --bg: #160b29;
       --card: #22143d;
@@ -892,6 +1397,16 @@ var Be = (e) => Math.max(new Date(e.last_updated).getTime(), e.last_reported ? n
     .aim-state.wait { background: #3c3489; color: var(--soft); }
     .aim-state.live { background: #4c1d95; color: #ede9fe; }
     .aim-note { margin-top: 8px; }
+    .aim-state .still { margin-top: 6px; }
+    .aim-state .send-again { align-self: flex-start; margin-top: 8px; }
+    .notice h2 { margin-bottom: 6px; }
+    .notice p { margin: 6px 0; font-size: 14px; line-height: 1.45; }
+    .notice p strong { display: block; font-size: 13px; }
+    .notice.warn { border-color: #ea580c; }
+    .notice p.warn strong { color: #fdba74; }
+    .notice p.hint strong { color: var(--muted); }
+    .notice .dismiss { margin-top: 6px; }
+    .unsupported { margin: 8px 0 12px; padding-left: 20px; font-size: 14px; line-height: 1.5; }
     .region-grid { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: 6px; margin: 12px 0 8px; }
     .region-grid .cell { min-height: 44px; padding: 6px 2px; border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; text-align: center; font-size: 12px; color: var(--muted); background: var(--bg); border: 1px dashed var(--line); transition: background 0.2s, border-color 0.2s; }
     .region-grid .cell small { font-size: 10px; opacity: 0.9; }
@@ -902,7 +1417,7 @@ var Be = (e) => Math.max(new Date(e.last_updated).getTime(), e.last_reported ? n
 
   `];
 // src/regions.ts
-function He(e, t) {
+function et(e, t) {
 	if (!Number.isInteger(e.region_id) || e.region_id < 1 || e.region_id > t.max_regions || !Array.isArray(e.zones)) return !1;
 	let n = /* @__PURE__ */ new Set();
 	for (let r of e.zones) {
@@ -913,10 +1428,10 @@ function He(e, t) {
 	}
 	return !0;
 }
-function Ue(e, t, n) {
+function tt(e, t, n) {
 	return n.filter((n) => n.zones.some((n) => n.x === e && n.y === t)).map((e) => e.region_id).sort((e, t) => e - t);
 }
-function We(e, t) {
+function nt(e, t) {
 	if (!e.trim()) return [];
 	let n = [], r = /* @__PURE__ */ new Set();
 	for (let i of e.split(/;|\n|\|/)) {
@@ -937,39 +1452,42 @@ function We(e, t) {
 			region_id: a,
 			zones: o
 		};
-		if (r.has(a) || !He(s, t)) return [];
+		if (r.has(a) || !et(s, t)) return [];
 		r.add(a), n.push(s);
 	}
 	return n;
 }
 // src/regions-view.ts
-function Ge({ spec: e, regions: t, occupied: n, live: r }) {
-	let i = Array.from({ length: e.columns * e.rows }, (i, a) => {
-		let o = a % e.columns + 1, s = Math.floor(a / e.columns) + 1, c = Ue(o, s, t), l = r && c.some((e) => n.has(e));
-		return P`<div
+function rt({ spec: e, regions: t, occupied: n, live: r, t: i = Oe }) {
+	let a = Array.from({ length: e.columns * e.rows }, (a, o) => {
+		let s = o % e.columns + 1, c = Math.floor(o / e.columns) + 1, l = tt(s, c, t), u = r && l.some((e) => n.has(e));
+		return I`<div
       class=${[
 			"cell",
-			c.length ? "in-region" : "",
-			l ? "occupied" : ""
+			l.length ? "in-region" : "",
+			u ? "occupied" : ""
 		].filter(Boolean).join(" ")}
-      title="X${o}, Y${s}"
-      data-region-cell="X${o}Y${s}"
-      data-regions=${c.join(",")}
-      data-occupied=${String(l)}
+      title="X${s}, Y${c}"
+      data-region-cell="X${s}Y${c}"
+      data-regions=${l.join(",")}
+      data-occupied=${String(u)}
     >
-      <span>X${o} Y${s}</span>
-      ${c.length ? P`<small>Region ${c.join(", ")}</small>` : L}
+      <span>X${s} Y${c}</span>
+      ${l.length ? I`<small>${i("region", { ids: l.join(", ") })}</small>` : z}
     </div>`;
 	});
-	return P`<div
+	return I`<div
     class="region-grid"
     style="--cols: ${e.columns}"
     role="group"
-    aria-label="Sensor detection grid, ${e.columns} by ${e.rows} cells"
-  >${i}</div>`;
+    aria-label=${i("gridAria", {
+		cols: e.columns,
+		rows: e.rows
+	})}
+  >${a}</div>`;
 }
 // src/region-occupancy.ts
-function Ke(e, t, n) {
+function it(e, t, n) {
 	let r = e ?? {
 		lastEvent: "",
 		occupied: /* @__PURE__ */ new Set()
@@ -990,24 +1508,69 @@ function Ke(e, t, n) {
 		occupied: s
 	};
 }
+// src/setup-checks.ts
+var at = /* @__PURE__ */ new Set([
+	"",
+	"unknown",
+	"unavailable"
+]);
+function ot(e, t, n) {
+	let r = [];
+	for (let i of e.setup ?? []) {
+		if (!i || !Array.isArray(i.ok) || typeof i.message != "string") continue;
+		let e = t[i.role], a = e ? n[e]?.state : void 0;
+		a === void 0 || at.has(a.trim().toLowerCase()) || i.ok.some((e) => String(e).toLowerCase() === a.trim().toLowerCase()) || r.push({
+			role: i.role,
+			level: i.level === "hint" ? "hint" : "warn",
+			message: i.message
+		});
+	}
+	return r.sort((e, t) => e.level === t.level ? 0 : e.level === "warn" ? -1 : 1);
+}
+function st(e) {
+	let t = e.suffix.replace(/^_/, "").replace(/_/g, " ");
+	return t.charAt(0).toUpperCase() + t.slice(1);
+}
+function ct(e, t) {
+	return ["track", "distance"].filter((n) => e.entities[n] && !t[n]).map((t) => st(e.entities[t]));
+}
+function lt(e, t, n, r) {
+	return r || e === null || t === void 0 ? !1 : e !== n && t === n;
+}
+function ut(e, t) {
+	let n = t === void 0 || at.has(t.trim().toLowerCase()) ? NaN : Number(t);
+	return Number.isFinite(n) ? {
+		store: n,
+		dropped: e !== null && n < e
+	} : {
+		store: e,
+		dropped: !1
+	};
+}
 // src/panel.ts
-var qe = "blip.sensor", Je = {
+var dt = "blip.sensor", ft = (e) => `blip.saved_bands.${e}`, pt = (e) => `blip.outages.${e}`, mt = (e) => `blip.reset_seen.${e}`, ht = 30, gt = 15e3, _t = {
 	zigbee2mqtt: "Zigbee2MQTT",
 	zha: "ZHA",
 	matter: "Matter"
-}, Ye = "https://github.com/blip-ha/blip/issues/new";
-function Xe(e, t, n, r) {
+}, vt = {
+	zha: "ZHA",
+	matter: "Matter",
+	homekit_controller: "HomeKit",
+	deconz: "deCONZ",
+	mqtt: "Zigbee2MQTT"
+}, yt = "https://github.com/blip-ha/blip/issues/new";
+function bt(e, t, n, r) {
 	let i = new URLSearchParams({
 		template: "bug_report.yml",
 		blip: `v${e}`
 	});
 	if (t && i.set("ha", t), n) {
 		let e = n.profile.name, t = r && !e.toLowerCase().includes(r.toLowerCase()) ? `${e} (${r})` : e;
-		i.set("sensor", `${t} via ${Je[n.profile.integration]}`);
+		i.set("sensor", `${t} via ${_t[n.profile.integration]}`);
 	}
-	return `${Ye}?${i}`;
+	return `${yt}?${i}`;
 }
-var Ze = {
+var $ = {
 	get: (e) => {
 		try {
 			return localStorage.getItem(e);
@@ -1019,8 +1582,17 @@ var Ze = {
 		try {
 			localStorage.setItem(e, t);
 		} catch {}
+	},
+	remove: (e) => {
+		try {
+			localStorage.removeItem(e);
+		} catch {}
+	},
+	num: (e) => {
+		let t = $.get(e), n = t === null ? NaN : Number(t);
+		return Number.isFinite(n) ? n : null;
 	}
-}, Qe = class extends W {
+}, xt = class extends K {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -1037,26 +1609,61 @@ var Ze = {
 		};
 	}
 	static {
-		this.styles = Ve;
+		this.styles = $e;
 	}
 	constructor() {
-		super(), this.sensors = [], this.fp1Regions = /* @__PURE__ */ new Map(), this.fp1Occupancy = /* @__PURE__ */ new Map(), this.sensorsKey = "", this.narrow = !1, this.selected = "", this.aimOn = !1, this.regionTestOn = !1, this.draft = null, this.sel = 0, this.pendingMask = null, this.saveError = "", this.aimStart = 0, this.now = Date.now();
+		super(), this.sensors = [], this.fp1Regions = /* @__PURE__ */ new Map(), this.fp1Occupancy = /* @__PURE__ */ new Map(), this.sensorsKey = "", this.t = Oe, this.units = ke, this.langKey = "", this.arrivals = /* @__PURE__ */ new Map(), this.lastWake = 0, this.lastPress = 0, this.narrow = !1, this.selected = "", this.aimOn = !1, this.regionTestOn = !1, this.draft = null, this.sel = 0, this.pendingMask = null, this.saveError = "", this.aimStart = 0, this.now = Date.now();
 	}
 	disconnectedCallback() {
 		super.disconnectedCallback(), this.stopAim();
 	}
 	willUpdate(e) {
-		e.has("hass") && this.hass && (this.refreshSensors(), this.refreshFp1Regions(), this.refreshFp1Occupancy(), this.checkSaveConfirmed());
+		e.has("hass") && this.hass ? (this.refreshLocale(), this.refreshSensors(), this.refreshFp1Regions(), this.refreshFp1Occupancy(), this.checkSaveConfirmed(), this.checkOutages(), this.trackArrivals(), this.checkWake()) : e.has("now") && this.hass && this.checkWake();
 	}
 	checkSaveConfirmed() {
 		if (this.pendingMask === null) return;
 		let e = this.current(), t = e?.entities.range ? this.hass.states[e.entities.range]?.state : void 0;
-		t !== void 0 && t !== "" && Number(t) === this.pendingMask && (this.pendingMask = null, this.aimOn && this.rearmTrack());
+		t !== void 0 && t !== "" && Number(t) === this.pendingMask && ($.set(ft(e.key), String(this.pendingMask)), this.pendingMask = null, this.aimOn && this.rearmTrack());
+	}
+	refreshLocale() {
+		let e = Te(this.hass.locale?.language ?? this.hass.language);
+		e !== this.langKey && (this.langKey = e, this.t = Ee(e)), this.units = je(this.hass.config?.unit_system?.length);
+	}
+	checkOutages() {
+		let e = this.current(), t = e?.entities.outages;
+		if (!e || !t) return;
+		let { store: n, dropped: r } = ut($.num(pt(e.key)), this.hass.states[t]?.state);
+		n !== null && $.set(pt(e.key), String(n)), r && $.set(mt(e.key), "1");
+	}
+	checkWake() {
+		let e = this.current();
+		if (!this.aimOn || !e?.entities.track || e.entities.distance && this.arrivedAt(e.entities.distance) >= this.aimStart) return;
+		let t = 0;
+		for (let [n, r] of Object.entries(e.entities)) n !== "track" && r && (t = Math.max(t, this.arrivedAt(r)));
+		t <= Math.max(this.aimStart, this.lastWake) || Date.now() - this.lastPress < gt || (this.lastWake = t, this.pressTrack());
+	}
+	trackArrivals() {
+		let e = this.current();
+		if (e) for (let t of Object.values(e.entities)) {
+			let e = t ? this.hass.states[t] : void 0;
+			if (!t || !e) continue;
+			let n = this.arrivals.get(t);
+			n ? n.stamp !== e.last_updated && this.arrivals.set(t, {
+				stamp: e.last_updated,
+				at: Date.now()
+			}) : this.arrivals.set(t, {
+				stamp: e.last_updated,
+				at: 0
+			});
+		}
+	}
+	arrivedAt(e) {
+		return this.arrivals.get(e)?.at ?? 0;
 	}
 	refreshSensors() {
 		let e = this.hass, t = Object.keys(e.states).length + "";
-		if ((this.registries?.[0] !== e.entities || this.registries?.[1] !== e.devices || t !== this.sensorsKey) && (this.registries = [e.entities, e.devices], this.sensorsKey = t, this.sensors = Ne(e, Ie), !this.sensors.some((e) => e.key === this.selected))) {
-			let e = Ze.get(qe);
+		if ((this.registries?.[0] !== e.entities || this.registries?.[1] !== e.devices || t !== this.sensorsKey) && (this.registries = [e.entities, e.devices], this.sensorsKey = t, this.sensors = Ke(e, Xe), !this.sensors.some((e) => e.key === this.selected))) {
+			let e = $.get(dt);
 			this.selected = this.sensors.find((t) => t.key === e)?.key ?? this.sensors[0]?.key ?? "";
 		}
 	}
@@ -1065,7 +1672,7 @@ var Ze = {
 			let t = e.profile.regions, n = e.entities.configured_regions;
 			if (e.profile.mode !== "regions" || !t || !n) continue;
 			let r = this.hass.states[n]?.state;
-			r !== void 0 && this.fp1Regions.set(e.key, We(r, t));
+			r !== void 0 && this.fp1Regions.set(e.key, nt(r, t));
 		}
 	}
 	refreshFp1Occupancy() {
@@ -1076,7 +1683,7 @@ var Ze = {
 				this.fp1Occupancy.delete(e.key);
 				continue;
 			}
-			let a = Ke(this.fp1Occupancy.get(e.key), i, e.profile.regions.max_regions);
+			let a = it(this.fp1Occupancy.get(e.key), i, e.profile.regions.max_regions);
 			this.fp1Occupancy.set(e.key, a);
 		}
 	}
@@ -1098,7 +1705,7 @@ var Ze = {
 	}
 	pressTrack() {
 		let e = this.current();
-		this.hass && e?.entities.track && this.call("button", "press", { entity_id: e.entities.track }).catch(() => {});
+		this.hass && e?.entities.track && (this.lastPress = Date.now(), this.call("button", "press", { entity_id: e.entities.track }).catch(() => {}));
 	}
 	rearmTrack() {
 		window.clearInterval(this.rearm), this.pressTrack();
@@ -1106,7 +1713,7 @@ var Ze = {
 		this.rearm = window.setInterval(() => this.pressTrack(), e * 60 * 1e3);
 	}
 	startAim() {
-		this.aimOn = !0, this.aimStart = Date.now(), this.now = this.aimStart, this.rearmTrack(), this.clock = window.setInterval(() => this.now = Date.now(), 250);
+		this.aimOn = !0, this.aimStart = Date.now(), this.now = this.aimStart, this.lastWake = 0, this.rearmTrack(), this.clock = window.setInterval(() => this.now = Date.now(), 250);
 	}
 	stopAim() {
 		this.aimOn = !1, window.clearInterval(this.rearm), window.clearInterval(this.clock);
@@ -1132,21 +1739,28 @@ var Ze = {
 		let e = this.current();
 		if (!this.hass || !e || !this.draft) return;
 		if (!this.draft.some(Boolean)) {
-			this.saveError = "Turn on at least one band.";
+			this.saveError = this.t("oneBand");
 			return;
 		}
-		let t = Y(this.draft);
+		let t = X(this.draft);
 		try {
 			await this.call("number", "set_value", {
 				entity_id: e.entities.range,
 				value: t
 			}), this.pendingMask = t, this.draft = null, this.saveError = "";
 		} catch {
-			this.saveError = "Couldn't save. Check your connection and try again.";
+			this.saveError = this.t("saveFailed");
 		}
 	}
+	sendAgain() {
+		this.rearmTrack();
+	}
+	dismissReset() {
+		let e = this.current();
+		e && ($.remove(ft(e.key)), $.remove(mt(e.key)), this.requestUpdate());
+	}
 	pick(e) {
-		this.stopAim(), this.regionTestOn = !1, this.cancelEdit(), this.pendingMask = null, this.selected = e.target.value, Ze.set(qe, this.selected);
+		this.stopAim(), this.regionTestOn = !1, this.cancelEdit(), this.pendingMask = null, this.selected = e.target.value, $.set(dt, this.selected);
 	}
 	toggleMenu() {
 		this.dispatchEvent(new Event("hass-toggle-menu", {
@@ -1155,29 +1769,46 @@ var Ze = {
 		}));
 	}
 	renderHeader() {
-		return P`<header>
-      ${this.narrow ? P`<button class="menu" aria-label="Open sidebar" @click=${this.toggleMenu}>
+		return I`<header>
+      ${this.narrow ? I`<button class="menu" aria-label=${this.t("openSidebar")} @click=${this.toggleMenu}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z" fill="currentColor" /></svg>
-          </button>` : L}
-      <h1 class="title">${De()}</h1>
+          </button>` : z}
+      <h1 class="title">${Re()}</h1>
     </header>`;
+	}
+	renderUnsupported() {
+		let e = qe(this.hass, Xe, this.sensors);
+		return e.length ? I`<ul class="unsupported">
+      ${e.map((e) => {
+			let t = e.integration ? vt[e.integration] ?? e.integration : void 0;
+			return I`<li>${t && e.integration !== "mqtt" ? this.t("foundOn", {
+				name: e.name,
+				model: e.profile.name,
+				integration: t
+			}) : this.t("foundNoEntities", {
+				name: e.name,
+				model: e.profile.name
+			})}</li>`;
+		})}
+    </ul>` : z;
 	}
 	renderFooter() {
 		let e = this.current(), t = e ? this.hass?.devices?.[e.key]?.model : void 0;
-		return P`<div class="footmark">${Te(44, "blip")}</div>
-      <p class="ver">v${"0.5.1"}</p>
-      <p class="report"><a href=${Xe("0.5.1", this.hass?.config?.version, e, t)} target="_blank" rel="noopener noreferrer">Report a problem</a></p>`;
+		return I`<div class="footmark">${Ie(44, "blip")}</div>
+      <p class="ver">v${"0.6.0"}</p>
+      <p class="report"><a href=${bt("0.6.0", this.hass?.config?.version, e, t)} target="_blank" rel="noopener noreferrer">${this.t("reportProblem")}</a></p>`;
 	}
 	render() {
-		if (!this.hass) return P`<main>${this.renderHeader()}<div class="card"><p class="muted">Connecting to Home Assistant…</p></div></main>`;
+		if (!this.hass) return I`<main>${this.renderHeader()}<div class="card"><p class="muted">${this.t("connecting")}</p></div></main>`;
 		let e = this.current();
-		return e ? e.profile.mode === "regions" ? this.renderRegions(e) : this.renderSensor(e) : P`<main>
+		return e ? e.profile.mode === "regions" ? this.renderRegions(e) : this.renderSensor(e) : I`<main>
         ${this.renderHeader()}
         <div class="card">
-          <h2>No supported sensor found</h2>
-          <p class="muted">Blip works with:</p>
+          <h2>${this.t("noSensor")}</h2>
+          ${this.renderUnsupported()}
+          <p class="muted">${this.t("worksWith")}</p>
           <ul class="supported">
-            ${Ie.map((e) => P`<li>${e.name} <span class="muted">(${Je[e.integration]})</span></li>`)}
+            ${Xe.map((e) => I`<li>${e.name} <span class="muted">(${_t[e.integration]})</span></li>`)}
           </ul>
         </div>
         ${this.renderFooter()}
@@ -1185,16 +1816,16 @@ var Ze = {
 	}
 	renderRegions(e) {
 		let t = e.profile.regions, n = e.entities.presence ? this.hass.states[e.entities.presence]?.state : void 0, r = n === "on", i = n !== "on" && n !== "off", a = i ? /* @__PURE__ */ new Set() : this.fp1Occupancy.get(e.key)?.occupied ?? /* @__PURE__ */ new Set();
-		return P`<main>
+		return I`<main>
       ${this.renderHeader()}
       <label class="sensor">
-        <span class="sensor-label">Sensor</span>
-        ${this.sensors.length > 1 ? P`<span class="select-wrap">
+        <span class="sensor-label">${this.t("sensor")}</span>
+        ${this.sensors.length > 1 ? I`<span class="select-wrap">
               <select class="picker" .value=${e.key} @change=${this.pick}>
-                ${this.sensors.map((t) => P`<option value=${t.key} ?selected=${t.key === e.key}>${t.name}</option>`)}
+                ${this.sensors.map((t) => I`<option value=${t.key} ?selected=${t.key === e.key}>${t.name}</option>`)}
               </select>
               <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-            </span>` : P`<span class="picker single">${e.name}</span>`}
+            </span>` : I`<span class="picker single">${e.name}</span>`}
       </label>
       <section class="card">
         <p class="muted">${e.profile.name} · Regions</p>
@@ -1202,47 +1833,59 @@ var Ze = {
       <section class="card aim">
         <div class="aim-row">
           <div>
-            <h2>Aim test</h2>
-            <p class="muted">See which regions respond as you walk the room.</p>
+            <h2>${this.t("aimTest")}</h2>
+            <p class="muted">${this.t("aimRegions")}</p>
           </div>
           <button
             class="switch ${this.regionTestOn ? "on" : ""}"
             role="switch"
             aria-checked=${this.regionTestOn ? "true" : "false"}
-            aria-label="Aim test"
+            aria-label=${this.t("aimTest")}
             ?disabled=${i}
             @click=${this.toggleRegionTest}
           ><i></i></button>
         </div>
-        ${this.regionTestOn ? P`<div class="aim-state live">
-              <strong>Coverage test active</strong>
-              <span>Active regions: ${[...a].sort((e, t) => e - t).join(", ") || "None"}</span>
-            </div>` : L}
+        ${e.profile.entities.action && !e.entities.action ? I`<p class="muted aim-note">${this.t("noEvents")}</p>` : z}
+        ${this.regionTestOn ? I`<div class="aim-state live">
+              <strong>${this.t("coverageActive")}</strong>
+              <span>${this.t("activeRegions", { list: [...a].sort((e, t) => e - t).join(", ") || this.t("none") })}</span>
+            </div>` : z}
       </section>
       <section class="card">
-        <h2>Detection grid</h2>
-        <p class="muted">Sensor position</p>
-        ${Ge({
+        <h2>${this.t("detectionGrid")}</h2>
+        <p class="muted">${this.t("sensorPosition")}</p>
+        ${rt({
 			spec: t,
 			regions: this.fp1Regions.get(e.key) ?? [],
 			occupied: a,
-			live: this.regionTestOn
+			live: this.regionTestOn,
+			t: this.t
 		})}
-        <p class="muted">${t.columns} × ${t.rows} cells · Up to ${t.max_regions} regions</p>
-        <p class="muted">Lit cells show live region occupancy while Aim test is active.</p>
+        <p class="muted">${this.t("gridInfo", {
+			cols: t.columns,
+			rows: t.rows,
+			max: t.max_regions
+		})}</p>
+        <p class="muted">${this.t("gridLit")}</p>
       </section>
       <section class="card status ${i ? "" : r ? "present" : ""}">
         <div class="icon" aria-hidden="true">${r ? "●" : "○"}</div>
         <div>
-          <h2>${i ? "Sensor offline" : r ? "Presence detected" : "No presence detected"}</h2>
-          <p class="muted">mmWave ${i ? "unavailable" : r ? "on" : "off"}</p>
+          <h2>${i ? this.t("offline") : r ? this.t("presenceDetected") : this.t("noPresence")}</h2>
+          <p class="muted">${this.t("mmwave", { state: i ? this.t("unavailable") : r ? this.t("on") : this.t("off") })}</p>
         </div>
       </section>
       ${this.renderFooter()}
     </main>`;
 	}
 	renderSensor(e) {
-		let { profile: t } = e, n = t.band, r = e.entities, i = (e) => e ? this.hass.states[e] : void 0, a = i(r.range)?.state, o = Number(a), s = a !== void 0 && a !== "" && !Number.isNaN(o), c = s ? J(o, n.count) : Array(n.count).fill(!0), l = this.draft !== null, u = l ? this.draft : this.pendingMask === null ? c : J(this.pendingMask, n.count), d = l ? this.draft.filter(Boolean).length : 0, f = l && Y(this.draft) !== Y(c), p = c.filter(Boolean).length, m = i(r.presence)?.state === "on", h = i(r.pir)?.state === "on", g = i(r.battery)?.state, _ = i(r.presence)?.state === "unavailable", ee = q((c.lastIndexOf(!0) + 1) * n.size_m), v = i(r.distance), y = Number(v?.state), b = Le({
+		let { profile: t } = e, n = t.band, r = e.entities, i = (e) => e ? this.hass.states[e] : void 0, a = i(r.range)?.state, o = Number(a), s = a !== void 0 && a !== "" && !Number.isNaN(o), c = s ? Y(o, n.count) : Array(n.count).fill(!0), l = this.draft !== null, u = l ? this.draft : this.pendingMask === null ? c : Y(this.pendingMask, n.count), d = l ? this.draft.filter(Boolean).length : 0, f = l && X(this.draft) !== X(c), p = c.filter(Boolean).length, m = i(r.presence)?.state === "on", h = i(r.pir)?.state === "on", g = i(r.battery)?.state, _ = i(r.presence)?.state === "unavailable", ee = (c.lastIndexOf(!0) + 1) * n.size_m, v = this.t, y = this.units, b = ot(t, r, this.hass.states).map((e) => {
+			let n = `setup.${t.id}.${e.role}`;
+			return De(n) ? {
+				...e,
+				message: v(n)
+			} : e;
+		}), x = X(Array(n.count).fill(!0)), S = $.num(ft(e.key)), C = lt(S, s ? o : void 0, x, this.pendingMask !== null), w = $.get(mt(e.key)) === "1", T = ct(t, r), te = t.entities.distance ? st(t.entities.distance) : "distance", E = i(r.distance), D = Number(E?.state), O = Ze({
 			band: n,
 			lostMs: (t.behavior.lost_after_s ?? 3) * 1e3,
 			aimOn: this.aimOn,
@@ -1250,11 +1893,11 @@ var Ze = {
 			now: this.now,
 			presence: m,
 			enabled: c,
-			distance: v && !Number.isNaN(y) ? {
-				meters: y,
-				seenAt: Be(v)
+			distance: E && !Number.isNaN(D) ? {
+				meters: D,
+				seenAt: this.arrivedAt(r.distance)
 			} : void 0
-		}), { live: x, active: S, lost: C, waitedS: w } = b, T = ze({
+		}), { live: ne, active: k, lost: A, waitedS: j } = O, M = Qe({
 			band: n,
 			editing: l,
 			draftOn: d,
@@ -1262,104 +1905,136 @@ var Ze = {
 			aimOn: this.aimOn,
 			known: s,
 			onCount: p,
-			maxFt: ee,
-			view: b
+			maxM: ee,
+			t: v,
+			units: y,
+			view: O
 		});
-		return P`<main>
+		return I`<main>
       ${this.renderHeader()}
 
       <label class="sensor">
-        <span class="sensor-label">Sensor</span>
-        ${this.sensors.length > 1 ? P`<span class="select-wrap">
+        <span class="sensor-label">${this.t("sensor")}</span>
+        ${this.sensors.length > 1 ? I`<span class="select-wrap">
               <select class="picker" .value=${e.key} @change=${this.pick}>
-                ${this.sensors.map((t) => P`<option value=${t.key} ?selected=${t.key === e.key}>${t.name}</option>`)}
+                ${this.sensors.map((t) => I`<option value=${t.key} ?selected=${t.key === e.key}>${t.name}</option>`)}
               </select>
               <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-            </span>` : P`<span class="picker single">${e.name}</span>`}
+            </span>` : I`<span class="picker single">${e.name}</span>`}
       </label>
 
       <section class="card status ${_ ? "" : m ? "present" : ""}">
         <div class="icon" aria-hidden="true">${m ? "●" : "○"}</div>
         <div>
-          <h2>${_ ? "Sensor offline" : m ? "Someone's here" : "No one detected"}</h2>
-          <p class="muted">mmWave ${m ? "on" : "off"} · PIR ${h ? "on" : "off"}</p>
-          ${g === void 0 ? L : P`<p class="muted batt">Battery ${g}%</p>`}
+          <h2>${v(_ ? "offline" : m ? "someoneHere" : "noOne")}</h2>
+          <p class="muted">${v("mmwavePir", {
+			mm: v(m ? "on" : "off"),
+			pir: v(h ? "on" : "off")
+		})}</p>
+          ${g === void 0 ? z : I`<p class="muted batt">${v("battery", { pct: g })}</p>`}
         </div>
       </section>
+
+      ${C || w ? I`<section class="card notice warn reset" role="alert">
+            <h2>${v("looksReset")}</h2>
+            ${C ? I`<p>${v("resetBands", {
+			count: n.count,
+			saved: Y(S, n.count).filter(Boolean).length
+		})}</p>` : z}
+            ${w ? I`<p>${v("resetOutages")}</p>` : z}
+            <button class="ghost dismiss" @click=${this.dismissReset}>${v("dismiss")}</button>
+          </section>` : z}
+
+      ${b.length ? I`<section class="card notice setup">
+            <h2>${v("sensorSetup")}</h2>
+            ${b.map((e) => I`<p class="${e.level}"><strong>${e.level === "warn" ? v("needsChange") : v("tip")}</strong> ${e.message}</p>`)}
+          </section>` : z}
 
       <section class="card aim">
         <div class="aim-row">
           <div>
-            <h2>Aim test</h2>
-            <p class="muted">See which band responds as you walk the room.</p>
+            <h2>${this.t("aimTest")}</h2>
+            <p class="muted">${v("aimBands")}</p>
           </div>
           <button
             class="switch ${this.aimOn ? "on" : ""}"
             role="switch"
             aria-checked=${this.aimOn ? "true" : "false"}
-            aria-label="Aim test"
+            aria-label=${this.t("aimTest")}
             ?disabled=${!r.track || !r.distance}
             @click=${this.toggleAim}
           ><i></i></button>
         </div>
-        ${!r.track || !r.distance ? P`<p class="muted aim-note">This sensor doesn't expose distance tracking.</p>` : this.aimOn ? x ? P`<div class="aim-state live"><strong>Coverage test active</strong><span>The band you're in lights up as you move.</span></div>` : t.behavior.sleepy ? P`<div class="aim-state wait"><strong>Tap your sensor's button once</strong><span>Quick tap, don't hold (holding can reset it). Waiting for sensor… ${w}s</span></div>` : P`<div class="aim-state wait"><strong>Waiting for sensor…</strong><span>${w}s</span></div>` : L}
+        ${!r.track || !r.distance ? I`<p class="muted aim-note">${T.length ? v(T.length > 1 ? "missingMany" : "missingOne", { names: T.join(` ${v("and")} `) }) : v("noTracking")}</p>` : this.aimOn ? ne ? I`<div class="aim-state live"><strong>${v("coverageActive")}</strong><span>${v("bandLights")}</span></div>` : I`<div class="aim-state wait">
+                  ${t.behavior.sleepy ? I`<strong>${v("tapButton")}</strong><span>${v("tapHint", { s: j })}</span>` : I`<strong>${v("waiting")}</strong><span>${v("seconds", { s: j })}</span>`}
+                  ${j >= ht ? I`<span class="still">${v("stillNothing", { entity: te })}</span>
+                        <button class="ghost send-again" @click=${this.sendAgain}>${v("sendAgain")}</button>` : z}
+                </div>` : z}
       </section>
 
       <div class="pill-row">
-        <div class="pill ${C ? "lost" : S === void 0 ? "" : "hot"}" role="status">${T}</div>
-        ${l ? L : P`<button class="ghost editbtn" @click=${() => this.startEdit(this.pendingMask === null ? c : J(this.pendingMask, n.count))}>
+        <div class="pill ${A ? "lost" : k === void 0 ? "" : "hot"}" role="status">${M}</div>
+        ${l ? z : I`<button class="ghost editbtn" @click=${() => this.startEdit(this.pendingMask === null ? c : Y(this.pendingMask, n.count))}>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="7" r="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="17" r="2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-              Edit bands
+              ${v("editBands")}
             </button>`}
       </div>
-      ${this.pendingMask !== null && !l ? P`<p class="muted pending">Saved. Tap your sensor's button once to apply it now, or it applies on the sensor's next check-in.</p>` : L}
+      ${this.pendingMask !== null && !l ? I`<p class="muted pending">${v("savedPending")}</p>` : z}
 
-      <div class="fan">${Se({
+      <div class="fan">${xe({
 			band: n,
 			angleDeg: t.field_of_view.angle_deg,
 			enabled: u,
 			presence: !1,
-			active: l ? void 0 : S,
-			lost: !l && !!C,
+			active: l ? void 0 : k,
+			lost: !l && !!A,
 			editing: l,
-			selected: this.sel
+			selected: this.sel,
+			metric: y.metric,
+			ariaLabel: v("fanAria", { count: n.count })
 		})}</div>
 
       <div class="legend">
-        <span><i class="sw here"></i> you're here</span><span><i class="sw lost"></i> lost you</span>
-        <span><i class="sw on"></i> band on</span>
-        <span><i class="sw off"></i> band off</span>
+        <span><i class="sw here"></i> ${v("legendHere")}</span><span><i class="sw lost"></i> ${v("legendLost")}</span>
+        <span><i class="sw on"></i> ${v("legendOn")}</span>
+        <span><i class="sw off"></i> ${v("legendOff")}</span>
       </div>
-      <p class="note">Outline is the rated ${t.field_of_view.angle_deg}°. Edges may be shorter.</p>
+      <p class="note">${v("outline", { deg: t.field_of_view.angle_deg })}</p>
 
-      ${l ? P`<section class="card edit">
-            <h2>Edit bands</h2>
-            <p class="muted">Tap a band to switch it on or off. Band 1 is closest to the sensor.</p>
+      ${l ? I`<section class="card edit">
+            <h2>${v("editBands")}</h2>
+            <p class="muted">${v("editHelp")}</p>
             <div class="chips">
-              ${this.draft.map((e, t) => P`<button
+              ${this.draft.map((e, t) => I`<button
                   class="chip ${e ? "on" : "off"} ${t === this.sel ? "sel" : ""}"
                   aria-pressed=${e ? "true" : "false"}
-                  aria-label=${`Band ${t + 1}, ${q(t * n.size_m).toFixed(1)} to ${q((t + 1) * n.size_m).toFixed(1)} feet, ${e ? "on" : "off"}`}
+                  aria-label=${v("bandAria", {
+			n: t + 1,
+			from: y.fmt(t * n.size_m),
+			to: y.fmt((t + 1) * n.size_m),
+			unitLong: v(y.metric ? "meters" : "feet"),
+			state: v(e ? "on" : "off")
+		})}
                   @click=${() => {
 			this.sel = t, this.toggleBand(t);
 		}}
                 >
                   <strong>${t + 1}</strong>
-                  <span>${q(t * n.size_m).toFixed(1)}–${q((t + 1) * n.size_m).toFixed(1)}</span>
+                  <span>${y.fmt(t * n.size_m)}–${y.fmt((t + 1) * n.size_m)}</span>
                 </button>`)}
             </div>
-            <p class="chip-unit">Distances in feet</p>
+            <p class="chip-unit">${v("distancesIn", { unitLong: v(y.metric ? "meters" : "feet") })}</p>
             <div class="edit-actions">
-              <button class="ghost" @click=${() => this.draft = Array(n.count).fill(!0)}>All on</button>
-              <button class="ghost" @click=${this.onCancel}>Cancel</button>
-              <button class="primary" ?disabled=${!f} @click=${this.saveBands}>Save</button>
+              <button class="ghost" @click=${() => this.draft = Array(n.count).fill(!0)}>${v("allOn")}</button>
+              <button class="ghost" @click=${this.onCancel}>${v("cancel")}</button>
+              <button class="primary" ?disabled=${!f} @click=${this.saveBands}>${v("save")}</button>
             </div>
-            ${this.saveError ? P`<p class="err">${this.saveError}</p>` : L}
-          </section>` : L}
+            ${this.saveError ? I`<p class="err">${this.saveError}</p>` : z}
+          </section>` : z}
 
       ${this.renderFooter()}
     </main>`;
 	}
 };
-customElements.get("blip-panel") || customElements.define("blip-panel", Qe);
-export { Qe as BlipPanel, Xe as reportUrl };
+customElements.get("blip-panel") || customElements.define("blip-panel", xt);
+export { xt as BlipPanel, bt as reportUrl };
