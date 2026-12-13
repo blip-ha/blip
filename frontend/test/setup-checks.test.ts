@@ -14,7 +14,7 @@ describe("setupNotices (FP300)", () => {
   it("warns when radar is off (PIR only)", () => {
     const n = setupNotices(fp300, ids, states("pir", "high"));
     expect(n).toHaveLength(1);
-    expect(n[0].level).toBe("warn");
+    expect(n[0]).toMatchObject({ role: "detection_mode", level: "warn" });
     expect(n[0].message).toMatch(/Radar is off/);
   });
 

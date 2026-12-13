@@ -1,4 +1,4 @@
-import { mToFt } from "./fan";
+import { EN, FEET, type T, type Units } from "./i18n";
 import type { BandSpec } from "./profile";
 
 export type LostReason = "out" | "off" | "quiet";
@@ -39,8 +39,6 @@ export function aimView({ band, lostMs, aimOn, aimStart, now, presence, enabled,
   return { live, active, lost, waitedS };
 }
 
-const fmt = (m: number) => mToFt(m).toFixed(1);
-
 export interface PillInput {
   band: BandSpec;
   editing: boolean;
@@ -49,19 +47,22 @@ export interface PillInput {
   aimOn: boolean;
   known: boolean;
   onCount: number;
-  maxFt: number;
+  /** Reach of the farthest band that's on, in meters. */
+  maxM: number;
   view: AimView;
+  t?: T;
+  units?: Units;
 }
 
-export function pillText({ band, editing, draftOn, pending, aimOn, known, onCount, maxFt, view }: PillInput): string {
-  if (editing) return `Editing · ${draftOn} of ${band.count} bands on`;
-  if (pending) return "Saved · waiting for sensor to confirm";
-  if (!aimOn) return known ? `${onCount}/${band.count} bands · ${maxFt.toFixed(1)} ft` : "Reading bands…";
-  if (!view.live) return "Waiting for sensor…";
-  if (view.lost === "out") return "Out of range · nobody detected";
-  if (view.lost === "off") return `Band ${view.active! + 1} is off · not detecting here`;
-  if (view.lost === "quiet") return "Lost you · keep moving to confirm";
-  if (view.active === undefined) return "No one in range";
+export function pillText({ band, editing, draftOn, pending, aimOn, known, onCount, maxM, view, t = EN, units = FEET }: PillInput): string {
+  if (editing) return t("pillEditing", { on: draftOn, count: band.count });
+  if (pending) return t("pillPending");
+  if (!aimOn) return known ? t("pillBands", { on: onCount, count: band.count, max: units.fmt(maxM), unit: units.unit }) : t("pillReading");
+  if (!view.live) return t("pillWaiting");
+  if (view.lost === "out") return t("pillOut");
+  if (view.lost === "off") return t("pillOff", { n: view.active! + 1 });
+  if (view.lost === "quiet") return t("pillQuiet");
+  if (view.active === undefined) return t("pillNoOne");
   const a = view.active;
-  return `Band ${a + 1} · ${fmt(a * band.size_m)}–${fmt((a + 1) * band.size_m)} ft`;
+  return t("pillBand", { n: a + 1, from: units.fmt(a * band.size_m), to: units.fmt((a + 1) * band.size_m), unit: units.unit });
 }

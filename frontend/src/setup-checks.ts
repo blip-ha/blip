@@ -5,6 +5,7 @@ import type { EntityMatch, Profile, Role } from "./profile";
 export type { SetupCheck } from "./profile";
 
 export interface SetupNotice {
+  role: Role;
   level: "warn" | "hint";
   message: string;
 }
@@ -24,7 +25,7 @@ export function setupNotices(
     const raw = id ? states[id]?.state : undefined;
     if (raw === undefined || UNKNOWN.has(raw.trim().toLowerCase())) continue;
     const ok = c.ok.some((v) => String(v).toLowerCase() === raw.trim().toLowerCase());
-    if (!ok) out.push({ level: c.level === "hint" ? "hint" : "warn", message: c.message });
+    if (!ok) out.push({ role: c.role, level: c.level === "hint" ? "hint" : "warn", message: c.message });
   }
   // Warnings before hints.
   return out.sort((a, b) => (a.level === b.level ? 0 : a.level === "warn" ? -1 : 1));

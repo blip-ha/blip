@@ -114,7 +114,8 @@ const show = (m: EntityMatch) => `${m.domain}.*${m.suffix}${m.max !== undefined 
 export function report(profile: Profile, snap: HassSnapshot): { found: number; text: string } {
   const out: string[] = [];
   const say = (s = "") => out.push(s);
-  const sensors = discover(snap, [profile]);
+  // Strict: a profile has to match the real entity ids, not Blip's fallback for renamed ones.
+  const sensors = discover(snap, [profile], { loose: false });
   const required = MODES[profile.mode]?.required ?? [];
   say(`Profile ${profile.id} (${profile.name}, ${profile.mode} mode)`);
   if (!MODES[profile.mode]) say(`  ! Blip can't draw "${profile.mode}" mode yet; this needs maintainer code first.`);

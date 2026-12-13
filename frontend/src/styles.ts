@@ -123,6 +123,7 @@ export const styles = [unsafeCSS(brandStyles), css`
     .notice p.warn strong { color: #fdba74; }
     .notice p.hint strong { color: var(--muted); }
     .notice .dismiss { margin-top: 6px; }
+    .unsupported { margin: 8px 0 12px; padding-left: 20px; font-size: 14px; line-height: 1.5; }
     .region-grid { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: 6px; margin: 12px 0 8px; }
     .region-grid .cell { min-height: 44px; padding: 6px 2px; border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; text-align: center; font-size: 12px; color: var(--muted); background: var(--bg); border: 1px dashed var(--line); transition: background 0.2s, border-color 0.2s; }
     .region-grid .cell small { font-size: 10px; opacity: 0.9; }

@@ -37,13 +37,18 @@ describe("aimView", () => {
 });
 
 describe("pillText", () => {
-  const p = { band, editing: false, draftOn: 0, pending: false, aimOn: false, known: true, onCount: 24, maxFt: 19.685, view: { live: false, waitedS: 0 } };
+  const p = { band, editing: false, draftOn: 0, pending: false, aimOn: false, known: true, onCount: 24, maxM: 6, view: { live: false, waitedS: 0 } };
   it("idle shows band count and reach", () => expect(pillText(p)).toBe("24/24 bands · 19.7 ft"));
   it("editing", () => expect(pillText({ ...p, editing: true, draftOn: 10 })).toBe("Editing · 10 of 24 bands on"));
   it("pending save", () => expect(pillText({ ...p, pending: true })).toBe("Saved · waiting for sensor to confirm"));
   it("waiting", () => expect(pillText({ ...p, aimOn: true })).toBe("Waiting for sensor…"));
   it("active band in feet", () =>
     expect(pillText({ ...p, aimOn: true, view: { live: true, active: 5, waitedS: 0 } })).toBe("Band 6 · 4.1–4.9 ft"));
+  it("active band in meters, translated", async () => {
+    const { translator, METERS } = await import("../src/i18n");
+    expect(pillText({ ...p, aimOn: true, view: { live: true, active: 5, waitedS: 0 }, units: METERS })).toBe("Band 6 · 1.25–1.50 m");
+    expect(pillText({ ...p, units: METERS, t: translator("nl") })).toBe("24/24 zones · 6.00 m");
+  });
   it("lost", () =>
     expect(pillText({ ...p, aimOn: true, view: { live: true, active: 5, lost: "quiet", waitedS: 0 } })).toBe(
       "Lost you · keep moving to confirm",

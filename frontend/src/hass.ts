@@ -22,11 +22,16 @@ export interface DeviceRegistryEntry {
   manufacturer?: string | null;
   model?: string | null;
   model_id?: string | null;
+  /** [integration domain, id] pairs, e.g. ["zha", "…"] or ["mqtt", "zigbee2mqtt_…"]. */
+  identifiers?: [string, string][];
 }
 
 export interface HomeAssistant {
   states: Record<string, HassEntity>;
-  config?: { version?: string };
+  config?: { version?: string; unit_system?: { length?: string } };
+  /** Home Assistant's UI language ("nl", "en-GB"). Newer versions also set locale.language. */
+  language?: string;
+  locale?: { language?: string };
   entities?: Record<string, EntityRegistryDisplayEntry>;
   devices?: Record<string, DeviceRegistryEntry>;
   callService(

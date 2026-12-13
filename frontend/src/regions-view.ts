@@ -1,16 +1,18 @@
 import { html, nothing, type TemplateResult } from "lit";
 import type { RegionsSpec } from "./profile";
 import { regionsForCell, type RegionDefinition } from "./regions";
+import { EN, type T } from "./i18n";
 
 export interface RegionGridOpts {
   spec: RegionsSpec;
   regions: RegionDefinition[]; // configured on the sensor
   occupied: Set<number>; // region ids the sensor reports as occupied
   live: boolean; // Aim test on: light occupied cells
+  t?: T;
 }
 
 /** Regions mode: the sensor's cell grid, labelled with configured regions, lit while aiming. */
-export function renderRegionGrid({ spec, regions, occupied, live }: RegionGridOpts): TemplateResult {
+export function renderRegionGrid({ spec, regions, occupied, live, t = EN }: RegionGridOpts): TemplateResult {
   const cells = Array.from({ length: spec.columns * spec.rows }, (_, i) => {
     const x = (i % spec.columns) + 1;
     const y = Math.floor(i / spec.columns) + 1;
@@ -25,7 +27,7 @@ export function renderRegionGrid({ spec, regions, occupied, live }: RegionGridOp
       data-occupied=${String(lit)}
     >
       <span>X${x} Y${y}</span>
-      ${ids.length ? html`<small>Region ${ids.join(", ")}</small>` : nothing}
+      ${ids.length ? html`<small>${t("region", { ids: ids.join(", ") })}</small>` : nothing}
     </div>`;
   });
 
@@ -33,6 +35,6 @@ export function renderRegionGrid({ spec, regions, occupied, live }: RegionGridOp
     class="region-grid"
     style="--cols: ${spec.columns}"
     role="group"
-    aria-label="Sensor detection grid, ${spec.columns} by ${spec.rows} cells"
+    aria-label=${t("gridAria", { cols: spec.columns, rows: spec.rows })}
   >${cells}</div>`;
 }

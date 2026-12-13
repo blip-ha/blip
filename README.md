@@ -84,8 +84,9 @@ Go to **Settings → Devices & services → Blip → ⋮ → Delete**. The sideb
 - **See the detection fan (FP300).** All 24 bands of the FP300's range, with switched-off bands shown dashed.
 - **See the region grid (FP1).** The FP1's 4 × 7 detection grid with the regions you set up in Zigbee2MQTT. Works with more than one FP1.
 - **Aim test.** Turn it on, then walk. On the FP300, the band you're standing in lights up, and it turns orange if the sensor loses you. On the FP1, each region's cells light up while you're in that region.
-- **Edit bands (FP300).** Switch individual bands on or off and save them to the sensor. Distances are shown in feet.
+- **Edit bands (FP300).** Switch individual bands on or off and save them to the sensor. Distances follow your Home Assistant unit system: meters when it's metric, feet otherwise.
 - **Status (FP300).** Presence (mmWave), PIR, and battery level.
+- **Your language.** Blip follows your Home Assistant language. It's translated into English, Dutch, German, French and Spanish; other languages show English.
 - **Setup checks (FP300).** Blip warns when a sensor setting keeps it from working, such as radar switched off (Presence detection options set to PIR only), and gives a tip when Motion sensitivity is Low. It also warns when the sensor looks reset: the bands you saved in Blip are all back on, or its power outage count started over after being paired again.
 
 ## Using the aim test
@@ -98,6 +99,26 @@ Go to **Settings → Devices & services → Blip → ⋮ → Delete**. The sideb
 While the test is on, Blip re-sends the tracking request every 10 minutes, right after the sensor confirms a band change you saved, when you cancel a band edit, and as soon as the sensor shows it's awake while Blip is still waiting. After 30 seconds with no reading, **Send again** sends it right away. If the sensor's **Target distance** never changes on its device page while you walk in front of it, the sensor isn't seeing you, so check where it's mounted and its settings. The FP300 reports distance only, not direction, and follows the nearest person.
 
 On the **FP1**, there's nothing to wake: turn on **Aim test** and walk. Each region's cells light up when the sensor reports you entering it and go dark when you leave. Regions are set up in Zigbee2MQTT; Blip shows them but doesn't change them.
+
+## Troubleshooting
+
+**Blip says "No supported sensor found".** Blip needs the sensor paired with Zigbee2MQTT. If Blip lists your sensor with ZHA, Matter or HomeKit next to it, that connection isn't supported yet. If it says Blip found the sensor but not the entities it needs, open the sensor's device page in Home Assistant and turn on any disabled entities.
+
+**The aim test keeps waiting for the sensor.**
+- Tap the sensor's button once, quickly. The FP300 sleeps to save battery and only takes commands while awake. Blip re-sends the request as soon as the sensor wakes, and **Send again** appears after 30 seconds.
+- Walk in front of the sensor. It only sends a distance while its radar sees someone.
+- Check **Sensor setup** in Blip. If radar is off (Presence detection options set to PIR only), switch it to Both or mmWave.
+- Open the sensor's device page and watch **Target distance** while you walk. If it never changes, the sensor isn't seeing you: check where it's mounted and which way it faces.
+
+**Blip says the sensor looks reset.** Holding the button for about 5 seconds re-pairs the FP300 and turns every band back on. Set your bands again with Edit bands, then tap Dismiss.
+
+**FP1: the aim test never lights a region.** Blip needs the FP1's event entity. In Zigbee2MQTT, open Settings → Home Assistant integration, turn on **Home Assistant experimental event entities**, then restart Zigbee2MQTT. Regions are set up in Zigbee2MQTT; with none set up, nothing lights.
+
+**Distances are in the wrong unit.** Blip uses Home Assistant's unit system: Settings → System → General → Unit system.
+
+**Your phone and Home Assistant show different times.** That's fine. Blip times each reading when it reaches your phone, tablet or computer, so a clock that's off doesn't matter.
+
+**Reporting a problem.** Use **Report a problem** at the bottom of the Blip page, and attach diagnostics: Settings → Devices & services → **Blip** → ⋮ → **Download diagnostics**. The file lists versions (Blip, Home Assistant, Zigbee2MQTT), your sensors' models and firmware, and the state of the entities Blip uses, with device names, areas and addresses left out.
 
 ## Development
 
