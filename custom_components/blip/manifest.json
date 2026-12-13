@@ -1,6 +1,7 @@
 {
   "domain": "blip",
   "name": "Blip",
+  "categories": ["presence_location"],
   "codeowners": ["@dbalaska32"],
   "config_flow": true,
   "dependencies": ["frontend", "http", "panel_custom"],
