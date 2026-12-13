@@ -26,12 +26,15 @@
 | Sensor | Mode | Status |
 |---|---|---|
 | Aqara FP300 (Zigbee2MQTT) | Band: 24 distance bands, each 0.25 m | ✅ Supported |
+| Aqara FP1 (Zigbee2MQTT) | Regions: up to 10 regions on a 4 × 7 grid | ✅ Supported |
 
 Blip is built for **Zigbee2MQTT**. [SENSORS.md](https://github.com/blip-ha/blip/blob/main/SENSORS.md) lists every sensor: supported, **help wanted** (with live status and one-tap sign-up), and not eligible.
 
 ## Install
 
 Requires **Home Assistant 2025.1 or newer**. Pick the path that matches your Home Assistant version (**Settings → About** shows it).
+
+On Home Assistant older than 2026.3, Blip's card under **Settings → Devices & services** shows a generic icon, because those versions can't load an integration's own icon. The sidebar icon and everything else work the same.
 
 | Your Home Assistant | How to install |
 |---|---|
@@ -41,25 +44,25 @@ Requires **Home Assistant 2025.1 or newer**. Pick the path that matches your Hom
 
 ### Marketplace (HA 2026.11 and newer)
 
-1. Go to **Settings → Marketplace**.
-2. Open the **⋮** menu (top right), then **Custom repositories**.
-3. **GitHub link:** `https://github.com/blip-ha/blip` · **Type:** Integration · select **Add**. The first time, you're asked to connect GitHub. It only reads public information, and you never enter your GitHub password in Home Assistant.
-4. Open **Blip** in the Marketplace and select **Install**.
-5. Select **Restart Home Assistant** when asked.
-6. Select **Set up** (or go to **Settings → Devices & services → Add integration** and search **Blip**), then **Submit**.
+1. Go to **Settings → Marketplace** and search for **Blip**.
+2. Open **Blip** and select **Install**.
+3. Select **Restart Home Assistant** when asked.
+4. Select **Set up** (or go to **Settings → Devices & services → Add integration** and search **Blip**), then **Submit**.
+
+If Blip doesn't show up in the search yet, add it first: open the **⋮** menu (top right), then **Custom repositories**. **GitHub link:** `https://github.com/blip-ha/blip` · **Type:** Integration · select **Add**. The first time, you're asked to connect GitHub. It only reads public information, and you never enter your GitHub password in Home Assistant.
 
 ### HACS (HA 2025.1 to 2026.10)
 
 [![Open your Home Assistant instance and open Blip in HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=blip-ha&repository=blip&category=integration)
 
-The button opens Blip in HACS on your own Home Assistant. Or add it by hand:
+The button opens Blip in HACS on your own Home Assistant. Or find it by hand:
 
-1. Open **HACS**.
-2. Open the **⋮** menu (top right), then **Custom repositories**.
-3. **Repository:** `https://github.com/blip-ha/blip` · **Type:** Integration · tap **Add**.
-4. Search HACS for **Blip**, open it, and tap **Download**.
-5. Restart Home Assistant.
-6. Go to **Settings → Devices & services → Add integration**, search **Blip**, and tap **Submit**.
+1. Open **HACS** and search for **Blip**.
+2. Open **Blip** and tap **Download**.
+3. Restart Home Assistant.
+4. Go to **Settings → Devices & services → Add integration**, search **Blip**, and tap **Submit**.
+
+If Blip doesn't show up in the search yet, add it first: open the **⋮** menu (top right), then **Custom repositories**. **Repository:** `https://github.com/blip-ha/blip` · **Type:** Integration · tap **Add**.
 
 ### Manual (any version)
 
@@ -78,10 +81,11 @@ Go to **Settings → Devices & services → Blip → ⋮ → Delete**. The sideb
 
 ## What you can do
 
-- **See the detection fan.** All 24 bands of the FP300's range, with switched-off bands shown dashed.
-- **Aim test.** Turn it on, tap the sensor's button once to wake it, then walk. The band you're standing in lights up. If the sensor loses you, it turns orange.
-- **Edit bands.** Switch individual bands on or off and save them to the sensor. Distances are shown in feet.
-- **Status.** Presence (mmWave), PIR, and battery level.
+- **See the detection fan (FP300).** All 24 bands of the FP300's range, with switched-off bands shown dashed.
+- **See the region grid (FP1).** The FP1's 4 × 7 detection grid with the regions you set up in Zigbee2MQTT. Works with more than one FP1.
+- **Aim test.** Turn it on, then walk. On the FP300, the band you're standing in lights up, and it turns orange if the sensor loses you. On the FP1, each region's cells light up while you're in that region.
+- **Edit bands (FP300).** Switch individual bands on or off and save them to the sensor. Distances are shown in feet.
+- **Status (FP300).** Presence (mmWave), PIR, and battery level.
 
 ## Using the aim test
 
@@ -91,6 +95,8 @@ Go to **Settings → Devices & services → Blip → ⋮ → Delete**. The sideb
 4. Walk the room. The band you're in glows. If it turns **orange** ("lost you"), the sensor can't see you there: either that band is off, presence dropped, or the readings stopped.
 
 While the test is on, Blip re-sends the tracking request every 10 minutes, right after the sensor confirms a band change you saved, and when you cancel a band edit. The FP300 reports distance only, not direction, and follows the nearest person.
+
+On the **FP1**, there's nothing to wake: turn on **Aim test** and walk. Each region's cells light up when the sensor reports you entering it and go dark when you leave. Regions are set up in Zigbee2MQTT; Blip shows them but doesn't change them.
 
 ## Development
 

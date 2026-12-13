@@ -2,6 +2,18 @@
 
 All notable changes to Blip. Versions follow the integration's `manifest.json`.
 
+## 0.5.1 (2026-12-13)
+
+Docs and listing housekeeping ahead of the HACS default store review; the Blip page itself is unchanged.
+
+### Docs
+- **README:** the Aqara FP1 and Regions mode are now in Supported sensors, What you can do and the aim test guide.
+- **Install:** the Marketplace and HACS steps start with a search for Blip, with Custom repositories as the fallback.
+- **Older Home Assistant:** a note that versions before 2026.3 show a generic icon on Blip's integration card. Blip still supports Home Assistant 2025.1 and newer.
+
+### Changed
+- **manifest.json:** `iot_class` is now `calculated`, since Blip never talks to a device itself.
+
 ## 0.5.0 (2026-12-12)
 
 ### Added
