@@ -506,11 +506,11 @@ var ve = (e, t, n) => {
 };
 K._$litElement$ = !0, K.finalized = !0, G.litElementHydrateSupport?.({ LitElement: K }), (0, G.litElementPolyfillSupport)?.({ LitElement: K }), (G.litElementVersions ??= []).push("4.2.2");
 // src/fan.ts
-var q = 200, J = 222, ye = 192, be = (e) => e * 3.28084, Y = (e, t) => Array.from({ length: t }, (t, n) => (e >>> n & 1) == 1), X = (e) => e.reduce((e, t, n) => t ? e | 1 << n : e, 0) >>> 0;
-function xe({ band: e, angleDeg: t, enabled: n, presence: r, active: i, lost: a, editing: o, selected: s, metric: c, ariaLabel: l }) {
-	let u = t / 2, d = ye / e.count, f = (e, t) => {
+var q = 200, ye = 222, be = 192, xe = (e) => e * 3.28084, J = (e, t) => Array.from({ length: t }, (t, n) => (e >>> n & 1) == 1), Y = (e) => e.reduce((e, t, n) => t ? e | 1 << n : e, 0) >>> 0;
+function Se({ band: e, angleDeg: t, enabled: n, presence: r, active: i, lost: a, editing: o, selected: s, metric: c, ariaLabel: l }) {
+	let u = t / 2, d = be / e.count, f = (e, t) => {
 		let n = t * Math.PI / 180;
-		return [q + e * Math.sin(n), J - e * Math.cos(n)];
+		return [q + e * Math.sin(n), ye - e * Math.cos(n)];
 	}, p = (e, t) => {
 		let [n, r] = f(t, -u), [i, a] = f(t, u), [o, s] = f(e, u), [c, l] = f(e, -u);
 		return `M${n} ${r}A${t} ${t} 0 0 1 ${i} ${a}L${o} ${s}A${e} ${e} 0 0 0 ${c} ${l}Z`;
@@ -518,24 +518,24 @@ function xe({ band: e, angleDeg: t, enabled: n, presence: r, active: i, lost: a,
 		let n = p(t * d + .7, (t + 1) * d - .7);
 		return o && t === s ? L`<path d=${n} class="sel-glow" /><path d=${n} class=${e ? "sel" : "sel sel-off"} />` : t === i && a ? L`<path d=${n} class="lost-glow" /><path d=${n} class=${e ? "lost" : "lost off-lost"} />` : e ? t === i ? L`<path d=${n} class="glow3" /><path d=${n} class="glow2" /><path d=${n} class="active" />` : L`<path d=${n} class=${r ? "on present" : "on"} />` : L`<path d=${n} class="off" />`;
 	}), h = e.count * e.size_m, g = h > 8 ? 2 : 1, _ = Array.from({ length: Math.floor(h / g) }, (e, t) => (t + 1) * g).map((t) => {
-		let n = Math.round(be(t)), r = (c ? t : n / 3.28084) / e.size_m * d, [i, a] = f(r, u + 4);
+		let n = Math.round(xe(t)), r = (c ? t : n / 3.28084) / e.size_m * d, [i, a] = f(r, u + 4);
 		return L`<text x=${i} y=${a + 4} class="lbl">${c ? `${t} m` : `${n} ft`}</text>`;
 	});
 	return L`<svg viewBox="0 0 400 244" role="img" aria-label=${l ?? `Sensor detection fan, ${e.count} bands`} class=${o ? "editing" : ""}>
     ${m}${_}
-    <circle cx=${q} cy=${J} r="9" class="halo" />
-    <circle cx=${q} cy=${J} r="5" class="dot" />
+    <circle cx=${q} cy=${ye} r="9" class="halo" />
+    <circle cx=${q} cy=${ye} r="5" class="dot" />
     <text x=${q} y="240" text-anchor="middle" class="lbl">sensor</text>
   </svg>`;
 }
 // src/i18n.ts
-var Se = [
+var Ce = [
 	"en",
 	"nl",
 	"de",
 	"fr",
 	"es"
-], Ce = {
+], we = {
 	connecting: "Connecting to Home Assistant…",
 	openSidebar: "Open sidebar",
 	reportProblem: "Report a problem",
@@ -616,8 +616,8 @@ var Se = [
 	meters: "meters",
 	"setup.aqara_fp300.detection_mode": "Radar is off. Set Presence detection options to Both or mmWave so the bands and the aim test work.",
 	"setup.aqara_fp300.sensitivity": "Motion sensitivity is Low, so the sensor may miss someone sitting still."
-}, we = {
-	en: Ce,
+}, Te = {
+	en: we,
 	nl: {
 		connecting: "Verbinden met Home Assistant…",
 		openSidebar: "Zijbalk openen",
@@ -945,34 +945,34 @@ var Se = [
 		"setup.aqara_fp300.sensitivity": "Motion sensitivity está en Low, así que el sensor puede no detectar a alguien sentado quieto."
 	}
 };
-function Te(e) {
-	let t = (e ?? "en").toLowerCase().split(/[-_]/)[0];
-	return Se.includes(t) ? t : "en";
-}
 function Ee(e) {
-	let t = we[e];
+	let t = (e ?? "en").toLowerCase().split(/[-_]/)[0];
+	return Ce.includes(t) ? t : "en";
+}
+function De(e) {
+	let t = Te[e];
 	return (e, n) => {
-		let r = t[e] ?? Ce[e] ?? e;
+		let r = t[e] ?? we[e] ?? e;
 		return n ? r.replace(/\{(\w+)\}/g, (e, t) => t in n ? String(n[t]) : e) : r;
 	};
 }
-var De = (e) => e in Ce, Oe = Ee("en"), ke = {
+var Oe = (e) => e in we, ke = De("en"), Ae = {
 	metric: !1,
 	unit: "ft",
 	fmt: (e) => (e * 3.28084).toFixed(1)
-}, Ae = {
+}, je = {
 	metric: !0,
 	unit: "m",
 	fmt: (e) => e.toFixed(2)
-}, je = (e) => e === "km" ? Ae : ke, Me = (e, t, n, r, i) => {
+}, Me = (e) => e === "km" ? je : Ae, Ne = (e, t, n, r, i) => {
 	let a = (e) => e * Math.PI / 180, o = e + n * Math.cos(a(r)), s = t + n * Math.sin(a(r)), c = e + n * Math.cos(a(i)), l = t + n * Math.sin(a(i)), u = +(((i - r) % 360 + 360) % 360 > 180);
 	return `M${o.toFixed(2)} ${s.toFixed(2)}A${n} ${n} 0 ${u} 1 ${c.toFixed(2)} ${l.toFixed(2)}`;
-}, Ne = 38, Z = 64, Pe = `M4 6L4 ${Z} ${Me(Ne, Z, 34, 180, 450)}`, Fe = [
+}, Pe = 38, X = 64, Fe = `M4 6L4 ${X} ${Ne(Pe, X, 34, 180, 450)}`, Ie = [
 	[12, 1],
 	[17, .75],
 	[22, .55],
 	[27, .4]
-], Ie = (e, t = "blip") => I`<svg
+], Le = (e, t = "blip") => I`<svg
   width=${Math.round(e * 80 / 106)}
   height=${e}
   viewBox="-2 0 80 106"
@@ -981,54 +981,54 @@ var De = (e) => e in Ce, Oe = Ee("en"), ke = {
   aria-hidden=${t ? z : "true"}
 >
   <g fill="none" stroke-linecap="round">
-    <path d=${Pe} stroke="#c2410c" stroke-width="8" />
-    ${Fe.map(([e, t]) => L`<path d=${Me(Ne, Z, e, 270, 360)} stroke="#c084fc" stroke-opacity=${t} stroke-width="3.2" />`)}
+    <path d=${Fe} stroke="#c2410c" stroke-width="8" />
+    ${Ie.map(([e, t]) => L`<path d=${Ne(Pe, X, e, 270, 360)} stroke="#c084fc" stroke-opacity=${t} stroke-width="3.2" />`)}
   </g>
-  <circle cx=${Ne} cy=${Z} r="6.5" fill="#f3e8ff" />
-</svg>`, Le = L`<svg viewBox="0 0 28 28" class="radar" aria-hidden="true">
+  <circle cx=${Pe} cy=${X} r="6.5" fill="#f3e8ff" />
+</svg>`, Re = L`<svg viewBox="0 0 28 28" class="radar" aria-hidden="true">
   <g fill="none" stroke-linecap="round">
     ${[
 	[8, 1],
 	[12.5, .7],
 	[17, .45]
-].map(([e, t]) => L`<path d=${Me(6, 22, e, -85, -5)} stroke="#c084fc" stroke-opacity=${t} stroke-width="2.4" />`)}
+].map(([e, t]) => L`<path d=${Ne(6, 22, e, -85, -5)} stroke="#c084fc" stroke-opacity=${t} stroke-width="2.4" />`)}
   </g>
   <circle cx="6" cy="22" r="4.6" fill="#a78bfa" />
-</svg>`, Re = () => I`<span class="wordmark" role="img" aria-label="blip"
-  ><span class="b">b</span><span>l</span><span class="i">ı<span class="dot">${Le}</span></span
+</svg>`, ze = () => I`<span class="wordmark" role="img" aria-label="blip"
+  ><span class="b">b</span><span>l</span><span class="i">ı<span class="dot">${Re}</span></span
   ><span>p</span></span
->`, ze = "\n  .wordmark { display: inline-flex; align-items: baseline; font-family: Inter, system-ui, sans-serif; font-weight: 700; line-height: 1; letter-spacing: -0.035em; color: #f4f0ff; }\n  .wordmark .b { color: #c2410c; }\n  .wordmark .i { position: relative; display: inline-block; margin-right: 0.03em; }\n  .wordmark .dot { position: absolute; left: 50%; margin-left: -0.075em; top: -0.075em; }\n  .wordmark .radar { height: 0.35em; width: auto; display: block; overflow: visible; }\n", Q = {
+>`, Be = "\n  .wordmark { display: inline-flex; align-items: baseline; font-family: Inter, system-ui, sans-serif; font-weight: 700; line-height: 1; letter-spacing: -0.035em; color: #f4f0ff; }\n  .wordmark .b { color: #c2410c; }\n  .wordmark .i { position: relative; display: inline-block; margin-right: 0.03em; }\n  .wordmark .dot { position: absolute; left: 50%; margin-left: -0.075em; top: -0.075em; }\n  .wordmark .radar { height: 0.35em; width: auto; display: block; overflow: visible; }\n", Z = {
 	band: { required: ["range", "presence"] },
 	regions: { required: ["presence"] }
-}, Be = (e, t) => !!e && !!t && e.trim().toLowerCase() === t.trim().toLowerCase();
-function Ve(e, t) {
-	return Object.keys(t).every((n) => Be(e[n], t[n]));
+}, Ve = (e, t) => !!e && !!t && e.trim().toLowerCase() === t.trim().toLowerCase();
+function He(e, t) {
+	return Object.keys(t).every((n) => Ve(e[n], t[n]));
 }
-function He(e, t, n) {
+function Ue(e, t, n) {
 	return !e.startsWith(n.domain + ".") || !e.endsWith(n.suffix) ? !1 : n.max === void 0 || Number(t?.attributes.max) === n.max;
 }
-var Ue = (e) => e.toLowerCase().replace(/[_\s]+/g, " ").trim();
-function We(e, t, n, r) {
+var We = (e) => e.toLowerCase().replace(/[_\s]+/g, " ").trim();
+function Ge(e, t, n, r) {
 	if (!e.startsWith(n.domain + ".") || n.max !== void 0 && Number(t?.attributes.max) !== n.max) return !1;
 	if (e.replace(/_\d+$/, "").endsWith(n.suffix)) return !0;
-	let i = Ue(n.suffix), a = Ue(String(r ?? t?.attributes.friendly_name ?? ""));
+	let i = We(n.suffix), a = We(String(r ?? t?.attributes.friendly_name ?? ""));
 	return !!a && (a === i || a.endsWith(" " + i));
 }
-function Ge(e, t, n, r, i) {
+function Ke(e, t, n, r, i) {
 	let a = {}, o = /* @__PURE__ */ new Set();
 	for (let [i, s] of Object.entries(e.entities)) {
-		let e = t.filter((e) => He(e, n[e], s));
+		let e = t.filter((e) => Ue(e, n[e], s));
 		a[i] = r && e.find((e) => e === `${s.domain}.${r}${s.suffix}`) || e[0], a[i] && o.add(a[i]);
 	}
 	if (i) for (let [r, s] of Object.entries(e.entities)) {
 		if (a[r]) continue;
-		let e = t.find((e) => !o.has(e) && We(e, n[e], s, i[e]?.name));
+		let e = t.find((e) => !o.has(e) && Ge(e, n[e], s, i[e]?.name));
 		e && (a[r] = e, o.add(e));
 	}
-	return (Q[e.mode]?.required ?? []).every((e) => a[e]) ? a : void 0;
+	return (Z[e.mode]?.required ?? []).every((e) => a[e]) ? a : void 0;
 }
-function Ke(e, t, { loose: n = !0 } = {}) {
-	let r = t.filter((e) => !!Q[e.mode]), { states: i } = e, a = e.entities ?? {}, o = e.devices ?? {}, s = /* @__PURE__ */ new Map();
+function qe(e, t, { loose: n = !0 } = {}) {
+	let r = t.filter((e) => !!Z[e.mode]), { states: i } = e, a = e.entities ?? {}, o = e.devices ?? {}, s = /* @__PURE__ */ new Map();
 	for (let e of Object.values(a)) {
 		if (!e.device_id) continue;
 		let t = s.get(e.device_id) ?? [];
@@ -1037,9 +1037,9 @@ function Ke(e, t, { loose: n = !0 } = {}) {
 	for (let [e, t] of s) s.set(e, t.filter((e) => i[e]));
 	let c = [], l = /* @__PURE__ */ new Set(), u = (e) => o[e]?.name_by_user || o[e]?.name || "";
 	for (let [e, t] of Object.entries(o)) {
-		let o = r.find((e) => e.match.devices.some((e) => Ve(t, e)));
+		let o = r.find((e) => e.match.devices.some((e) => He(t, e)));
 		if (!o) continue;
-		let d = Ge(o, s.get(e) ?? [], i, void 0, n ? a : void 0);
+		let d = Ke(o, s.get(e) ?? [], i, void 0, n ? a : void 0);
 		d && (c.push({
 			key: e,
 			name: u(e) || o.name,
@@ -1050,7 +1050,7 @@ function Ke(e, t, { loose: n = !0 } = {}) {
 	}
 	for (let e of r) {
 		if (!e.entities.range) continue;
-		let t = Q[e.mode].required[0], r = e.entities[t], o = Object.keys(i).filter((e) => He(e, i[e], r)).sort(), d = o.map((e) => e.slice(r.domain.length + 1, -r.suffix.length));
+		let t = Z[e.mode].required[0], r = e.entities[t], o = Object.keys(i).filter((e) => Ue(e, i[e], r)).sort(), d = o.map((e) => e.slice(r.domain.length + 1, -r.suffix.length));
 		o.forEach((t, r) => {
 			let o = a[t]?.device_id ?? null;
 			if (o && l.has(o)) return;
@@ -1063,7 +1063,7 @@ function Ke(e, t, { loose: n = !0 } = {}) {
 					return n.startsWith(f + "_") && !e.some((e) => n.startsWith(e + "_"));
 				});
 			}
-			let m = Ge(e, p, i, o ? void 0 : f, o && n ? a : void 0);
+			let m = Ke(e, p, i, o ? void 0 : f, o && n ? a : void 0);
 			if (!m) return;
 			let h = o ?? f;
 			if (c.some((e) => e.key === h)) return;
@@ -1077,14 +1077,33 @@ function Ke(e, t, { loose: n = !0 } = {}) {
 			}), o && l.add(o);
 		});
 	}
-	return c.sort((e, t) => e.name.localeCompare(t.name) || e.key.localeCompare(t.key));
+	return Ze(c, e), c.sort((e, t) => e.name.localeCompare(t.name) || (e.detail ?? "").localeCompare(t.detail ?? "") || e.key.localeCompare(t.key));
 }
-function qe(e, t, n) {
+function Je(e, t) {
+	let n = t.areas ?? {}, r = t.devices?.[e.key]?.area_id || Object.values(e.entities).map((e) => e ? t.entities?.[e]?.area_id : void 0).find(Boolean);
+	return r && n[r]?.name?.trim() || void 0;
+}
+function Ye(e, t) {
+	return t ? e.toLowerCase().startsWith(t.toLowerCase()) ? e : `${t} ${e}` : e;
+}
+function Xe(e, t) {
+	let n = t.devices?.[e.key];
+	if (n?.name && n.name_by_user && n.name !== n.name_by_user) return n.name;
+	let r = e.entities.range ?? e.entities.presence, i = r ? e.profile.entities[r === e.entities.range ? "range" : "presence"] : void 0, a = r?.split(".")[1];
+	return a && i && a.endsWith(i.suffix) ? a.slice(0, -i.suffix.length) : r ?? e.key;
+}
+function Ze(e, t) {
+	for (let n of e) n.name = Ye(n.name, Je(n, t));
+	let n = /* @__PURE__ */ new Map();
+	for (let t of e) n.set(t.name.toLowerCase(), (n.get(t.name.toLowerCase()) ?? 0) + 1);
+	for (let r of e) n.get(r.name.toLowerCase()) > 1 && (r.detail = Xe(r, t));
+}
+function Qe(e, t, n) {
 	let r = e.devices ?? {}, i = new Set(n.map((e) => e.key)), a = [];
 	for (let [e, n] of Object.entries(r)) {
 		if (i.has(e)) continue;
 		let r = t.find((e) => {
-			if (e.match.devices.some((e) => Ve(n, e))) return !0;
+			if (e.match.devices.some((e) => He(n, e))) return !0;
 			let t = e.name.split(/\s+/).filter((e) => /\d/.test(e)), r = [
 				n.model,
 				n.model_id,
@@ -1103,7 +1122,7 @@ function qe(e, t, n) {
 	return a.sort((e, t) => e.name.localeCompare(t.name));
 }
 // src/profile.ts
-var Je = /* #__PURE__ */ Object.assign({
+var $e = /* #__PURE__ */ Object.assign({
 	"../../profiles/aqara_fp1.json": {
 		$schema: "./schema.json",
 		id: "aqara_fp1",
@@ -1217,11 +1236,11 @@ var Je = /* #__PURE__ */ Object.assign({
 		}]
 	}
 });
-function Ye(e) {
+function et(e) {
 	try {
 		let t = e;
 		if (!t || typeof t.id != "string" || typeof t.name != "string") return !1;
-		let n = Q[t.mode];
+		let n = Z[t.mode];
 		if (!n || !t.entities || !t.match?.devices?.length || !t.match.devices.every((e) => e && (e.model || e.model_id)) || !n.required.every((e) => t.entities[e]?.domain && t.entities[e]?.suffix) || !(t.field_of_view?.angle_deg > 0 && t.field_of_view.angle_deg <= 180) || t.setup !== void 0 && !Array.isArray(t.setup)) return !1;
 		if (t.mode === "band") {
 			let e = t.band;
@@ -1240,12 +1259,12 @@ function Ye(e) {
 		return !1;
 	}
 }
-var Xe = Object.values(Je).filter((e) => {
-	let t = Ye(e);
+var tt = Object.values($e).filter((e) => {
+	let t = et(e);
 	return t || console.warn("Blip: skipping an invalid sensor profile", e?.id), t;
 }).sort((e, t) => e.name.localeCompare(t.name) || e.id.localeCompare(t.id));
 // src/aim.ts
-function Ze({ band: e, lostMs: t, aimOn: n, aimStart: r, now: i, presence: a, enabled: o, distance: s }) {
+function nt({ band: e, lostMs: t, aimOn: n, aimStart: r, now: i, presence: a, enabled: o, distance: s }) {
 	let c = Math.max(0, Math.round((i - r) / 1e3)), l = n && !!s && s.seenAt >= r;
 	if (!l) return {
 		live: !1,
@@ -1259,7 +1278,7 @@ function Ze({ band: e, lostMs: t, aimOn: n, aimStart: r, now: i, presence: a, en
 		waitedS: c
 	};
 }
-function Qe({ band: e, editing: t, draftOn: n, pending: r, aimOn: i, known: a, onCount: o, maxM: s, view: c, t: l = Oe, units: u = ke }) {
+function rt({ band: e, editing: t, draftOn: n, pending: r, aimOn: i, known: a, onCount: o, maxM: s, view: c, t: l = ke, units: u = Ae }) {
 	if (t) return l("pillEditing", {
 		on: n,
 		count: e.count
@@ -1285,7 +1304,7 @@ function Qe({ band: e, editing: t, draftOn: n, pending: r, aimOn: i, known: a, o
 	});
 }
 // src/styles.ts
-var $e = [a(ze), o`
+var it = [a(Be), o`
     :host {
       --bg: #160b29;
       --card: #22143d;
@@ -1348,6 +1367,7 @@ var $e = [a(ze), o`
     .picker { -webkit-appearance: none; appearance: none; box-sizing: border-box; width: 100%; min-height: 52px; background: var(--card); color: var(--text); border: 1.5px solid var(--line-2); border-radius: 14px; padding: 12px 48px 12px 16px; font: inherit; font-size: 17px; font-weight: 600; cursor: pointer; }
     .picker:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .picker.single { display: flex; align-items: center; cursor: default; }
+    .picker-detail { display: block; margin: 6px 0 0 4px; font-size: 13px; color: var(--muted); }
     .chev { position: absolute; right: 16px; top: 50%; width: 22px; height: 22px; margin-top: -11px; color: var(--soft); pointer-events: none; }
     .batt { margin-top: 2px; }
     .supported { margin: 8px 0 0; padding-left: 20px; font-size: 14px; line-height: 1.6; }
@@ -1417,7 +1437,7 @@ var $e = [a(ze), o`
 
   `];
 // src/regions.ts
-function et(e, t) {
+function at(e, t) {
 	if (!Number.isInteger(e.region_id) || e.region_id < 1 || e.region_id > t.max_regions || !Array.isArray(e.zones)) return !1;
 	let n = /* @__PURE__ */ new Set();
 	for (let r of e.zones) {
@@ -1428,10 +1448,10 @@ function et(e, t) {
 	}
 	return !0;
 }
-function tt(e, t, n) {
+function ot(e, t, n) {
 	return n.filter((n) => n.zones.some((n) => n.x === e && n.y === t)).map((e) => e.region_id).sort((e, t) => e - t);
 }
-function nt(e, t) {
+function st(e, t) {
 	if (!e.trim()) return [];
 	let n = [], r = /* @__PURE__ */ new Set();
 	for (let i of e.split(/;|\n|\|/)) {
@@ -1452,15 +1472,15 @@ function nt(e, t) {
 			region_id: a,
 			zones: o
 		};
-		if (r.has(a) || !et(s, t)) return [];
+		if (r.has(a) || !at(s, t)) return [];
 		r.add(a), n.push(s);
 	}
 	return n;
 }
 // src/regions-view.ts
-function rt({ spec: e, regions: t, occupied: n, live: r, t: i = Oe }) {
+function ct({ spec: e, regions: t, occupied: n, live: r, t: i = ke }) {
 	let a = Array.from({ length: e.columns * e.rows }, (a, o) => {
-		let s = o % e.columns + 1, c = Math.floor(o / e.columns) + 1, l = tt(s, c, t), u = r && l.some((e) => n.has(e));
+		let s = o % e.columns + 1, c = Math.floor(o / e.columns) + 1, l = ot(s, c, t), u = r && l.some((e) => n.has(e));
 		return I`<div
       class=${[
 			"cell",
@@ -1487,7 +1507,7 @@ function rt({ spec: e, regions: t, occupied: n, live: r, t: i = Oe }) {
   >${a}</div>`;
 }
 // src/region-occupancy.ts
-function it(e, t, n) {
+function lt(e, t, n) {
 	let r = e ?? {
 		lastEvent: "",
 		occupied: /* @__PURE__ */ new Set()
@@ -1509,17 +1529,17 @@ function it(e, t, n) {
 	};
 }
 // src/setup-checks.ts
-var at = /* @__PURE__ */ new Set([
+var ut = /* @__PURE__ */ new Set([
 	"",
 	"unknown",
 	"unavailable"
 ]);
-function ot(e, t, n) {
+function dt(e, t, n) {
 	let r = [];
 	for (let i of e.setup ?? []) {
 		if (!i || !Array.isArray(i.ok) || typeof i.message != "string") continue;
 		let e = t[i.role], a = e ? n[e]?.state : void 0;
-		a === void 0 || at.has(a.trim().toLowerCase()) || i.ok.some((e) => String(e).toLowerCase() === a.trim().toLowerCase()) || r.push({
+		a === void 0 || ut.has(a.trim().toLowerCase()) || i.ok.some((e) => String(e).toLowerCase() === a.trim().toLowerCase()) || r.push({
 			role: i.role,
 			level: i.level === "hint" ? "hint" : "warn",
 			message: i.message
@@ -1527,18 +1547,18 @@ function ot(e, t, n) {
 	}
 	return r.sort((e, t) => e.level === t.level ? 0 : e.level === "warn" ? -1 : 1);
 }
-function st(e) {
+function ft(e) {
 	let t = e.suffix.replace(/^_/, "").replace(/_/g, " ");
 	return t.charAt(0).toUpperCase() + t.slice(1);
 }
-function ct(e, t) {
-	return ["track", "distance"].filter((n) => e.entities[n] && !t[n]).map((t) => st(e.entities[t]));
+function pt(e, t) {
+	return ["track", "distance"].filter((n) => e.entities[n] && !t[n]).map((t) => ft(e.entities[t]));
 }
-function lt(e, t, n, r) {
+function mt(e, t, n, r) {
 	return r || e === null || t === void 0 ? !1 : e !== n && t === n;
 }
-function ut(e, t) {
-	let n = t === void 0 || at.has(t.trim().toLowerCase()) ? NaN : Number(t);
+function ht(e, t) {
+	let n = t === void 0 || ut.has(t.trim().toLowerCase()) ? NaN : Number(t);
 	return Number.isFinite(n) ? {
 		store: n,
 		dropped: e !== null && n < e
@@ -1548,27 +1568,27 @@ function ut(e, t) {
 	};
 }
 // src/panel.ts
-var dt = "blip.sensor", ft = (e) => `blip.saved_bands.${e}`, pt = (e) => `blip.outages.${e}`, mt = (e) => `blip.reset_seen.${e}`, ht = 30, gt = 15e3, _t = {
+var gt = "blip.sensor", _t = (e) => `blip.saved_bands.${e}`, vt = (e) => `blip.outages.${e}`, Q = (e) => `blip.reset_seen.${e}`, yt = 30, bt = 15e3, xt = {
 	zigbee2mqtt: "Zigbee2MQTT",
 	zha: "ZHA",
 	matter: "Matter"
-}, vt = {
+}, St = {
 	zha: "ZHA",
 	matter: "Matter",
 	homekit_controller: "HomeKit",
 	deconz: "deCONZ",
 	mqtt: "Zigbee2MQTT"
-}, yt = "https://github.com/blip-ha/blip/issues/new";
-function bt(e, t, n, r) {
+}, Ct = "https://github.com/blip-ha/blip/issues/new";
+function wt(e, t, n, r) {
 	let i = new URLSearchParams({
 		template: "bug_report.yml",
 		blip: `v${e}`
 	});
 	if (t && i.set("ha", t), n) {
 		let e = n.profile.name, t = r && !e.toLowerCase().includes(r.toLowerCase()) ? `${e} (${r})` : e;
-		i.set("sensor", `${t} via ${_t[n.profile.integration]}`);
+		i.set("sensor", `${t} via ${xt[n.profile.integration]}`);
 	}
-	return `${yt}?${i}`;
+	return `${Ct}?${i}`;
 }
 var $ = {
 	get: (e) => {
@@ -1592,7 +1612,7 @@ var $ = {
 		let t = $.get(e), n = t === null ? NaN : Number(t);
 		return Number.isFinite(n) ? n : null;
 	}
-}, xt = class extends K {
+}, Tt = class extends K {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -1609,10 +1629,10 @@ var $ = {
 		};
 	}
 	static {
-		this.styles = $e;
+		this.styles = it;
 	}
 	constructor() {
-		super(), this.sensors = [], this.fp1Regions = /* @__PURE__ */ new Map(), this.fp1Occupancy = /* @__PURE__ */ new Map(), this.sensorsKey = "", this.t = Oe, this.units = ke, this.langKey = "", this.arrivals = /* @__PURE__ */ new Map(), this.lastWake = 0, this.lastPress = 0, this.narrow = !1, this.selected = "", this.aimOn = !1, this.regionTestOn = !1, this.draft = null, this.sel = 0, this.pendingMask = null, this.saveError = "", this.aimStart = 0, this.now = Date.now();
+		super(), this.sensors = [], this.fp1Regions = /* @__PURE__ */ new Map(), this.fp1Occupancy = /* @__PURE__ */ new Map(), this.sensorsKey = "", this.t = ke, this.units = Ae, this.langKey = "", this.arrivals = /* @__PURE__ */ new Map(), this.lastWake = 0, this.lastPress = 0, this.narrow = !1, this.selected = "", this.aimOn = !1, this.regionTestOn = !1, this.draft = null, this.sel = 0, this.pendingMask = null, this.saveError = "", this.aimStart = 0, this.now = Date.now();
 	}
 	disconnectedCallback() {
 		super.disconnectedCallback(), this.stopAim();
@@ -1623,24 +1643,24 @@ var $ = {
 	checkSaveConfirmed() {
 		if (this.pendingMask === null) return;
 		let e = this.current(), t = e?.entities.range ? this.hass.states[e.entities.range]?.state : void 0;
-		t !== void 0 && t !== "" && Number(t) === this.pendingMask && ($.set(ft(e.key), String(this.pendingMask)), this.pendingMask = null, this.aimOn && this.rearmTrack());
+		t !== void 0 && t !== "" && Number(t) === this.pendingMask && ($.set(_t(e.key), String(this.pendingMask)), this.pendingMask = null, this.aimOn && this.rearmTrack());
 	}
 	refreshLocale() {
-		let e = Te(this.hass.locale?.language ?? this.hass.language);
-		e !== this.langKey && (this.langKey = e, this.t = Ee(e)), this.units = je(this.hass.config?.unit_system?.length);
+		let e = Ee(this.hass.locale?.language ?? this.hass.language);
+		e !== this.langKey && (this.langKey = e, this.t = De(e)), this.units = Me(this.hass.config?.unit_system?.length);
 	}
 	checkOutages() {
 		let e = this.current(), t = e?.entities.outages;
 		if (!e || !t) return;
-		let { store: n, dropped: r } = ut($.num(pt(e.key)), this.hass.states[t]?.state);
-		n !== null && $.set(pt(e.key), String(n)), r && $.set(mt(e.key), "1");
+		let { store: n, dropped: r } = ht($.num(vt(e.key)), this.hass.states[t]?.state);
+		n !== null && $.set(vt(e.key), String(n)), r && $.set(Q(e.key), "1");
 	}
 	checkWake() {
 		let e = this.current();
 		if (!this.aimOn || !e?.entities.track || e.entities.distance && this.arrivedAt(e.entities.distance) >= this.aimStart) return;
 		let t = 0;
 		for (let [n, r] of Object.entries(e.entities)) n !== "track" && r && (t = Math.max(t, this.arrivedAt(r)));
-		t <= Math.max(this.aimStart, this.lastWake) || Date.now() - this.lastPress < gt || (this.lastWake = t, this.pressTrack());
+		t <= Math.max(this.aimStart, this.lastWake) || Date.now() - this.lastPress < bt || (this.lastWake = t, this.pressTrack());
 	}
 	trackArrivals() {
 		let e = this.current();
@@ -1662,8 +1682,8 @@ var $ = {
 	}
 	refreshSensors() {
 		let e = this.hass, t = Object.keys(e.states).length + "";
-		if ((this.registries?.[0] !== e.entities || this.registries?.[1] !== e.devices || t !== this.sensorsKey) && (this.registries = [e.entities, e.devices], this.sensorsKey = t, this.sensors = Ke(e, Xe), !this.sensors.some((e) => e.key === this.selected))) {
-			let e = $.get(dt);
+		if ((this.registries?.[0] !== e.entities || this.registries?.[1] !== e.devices || t !== this.sensorsKey) && (this.registries = [e.entities, e.devices], this.sensorsKey = t, this.sensors = qe(e, tt), !this.sensors.some((e) => e.key === this.selected))) {
+			let e = $.get(gt);
 			this.selected = this.sensors.find((t) => t.key === e)?.key ?? this.sensors[0]?.key ?? "";
 		}
 	}
@@ -1672,7 +1692,7 @@ var $ = {
 			let t = e.profile.regions, n = e.entities.configured_regions;
 			if (e.profile.mode !== "regions" || !t || !n) continue;
 			let r = this.hass.states[n]?.state;
-			r !== void 0 && this.fp1Regions.set(e.key, nt(r, t));
+			r !== void 0 && this.fp1Regions.set(e.key, st(r, t));
 		}
 	}
 	refreshFp1Occupancy() {
@@ -1683,7 +1703,7 @@ var $ = {
 				this.fp1Occupancy.delete(e.key);
 				continue;
 			}
-			let a = it(this.fp1Occupancy.get(e.key), i, e.profile.regions.max_regions);
+			let a = lt(this.fp1Occupancy.get(e.key), i, e.profile.regions.max_regions);
 			this.fp1Occupancy.set(e.key, a);
 		}
 	}
@@ -1742,7 +1762,7 @@ var $ = {
 			this.saveError = this.t("oneBand");
 			return;
 		}
-		let t = X(this.draft);
+		let t = Y(this.draft);
 		try {
 			await this.call("number", "set_value", {
 				entity_id: e.entities.range,
@@ -1757,10 +1777,10 @@ var $ = {
 	}
 	dismissReset() {
 		let e = this.current();
-		e && ($.remove(ft(e.key)), $.remove(mt(e.key)), this.requestUpdate());
+		e && ($.remove(_t(e.key)), $.remove(Q(e.key)), this.requestUpdate());
 	}
 	pick(e) {
-		this.stopAim(), this.regionTestOn = !1, this.cancelEdit(), this.pendingMask = null, this.selected = e.target.value, $.set(dt, this.selected);
+		this.stopAim(), this.regionTestOn = !1, this.cancelEdit(), this.pendingMask = null, this.selected = e.target.value, $.set(gt, this.selected);
 	}
 	toggleMenu() {
 		this.dispatchEvent(new Event("hass-toggle-menu", {
@@ -1773,14 +1793,24 @@ var $ = {
       ${this.narrow ? I`<button class="menu" aria-label=${this.t("openSidebar")} @click=${this.toggleMenu}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z" fill="currentColor" /></svg>
           </button>` : z}
-      <h1 class="title">${Re()}</h1>
+      <h1 class="title">${ze()}</h1>
     </header>`;
 	}
+	renderPicker(e) {
+		let t = e.detail ? I`<span class="picker-detail">${e.detail}</span>` : z;
+		return this.sensors.length < 2 ? I`<span class="picker single">${e.name}</span>${t}` : I`<span class="select-wrap">
+        <select class="picker" .value=${e.key} @change=${this.pick}>
+          ${this.sensors.map((t) => I`<option value=${t.key} ?selected=${t.key === e.key}>${t.detail ? `${t.name} · ${t.detail}` : t.name}</option>`)}
+        </select>
+        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      </span>
+      ${t}`;
+	}
 	renderUnsupported() {
-		let e = qe(this.hass, Xe, this.sensors);
+		let e = Qe(this.hass, tt, this.sensors);
 		return e.length ? I`<ul class="unsupported">
       ${e.map((e) => {
-			let t = e.integration ? vt[e.integration] ?? e.integration : void 0;
+			let t = e.integration ? St[e.integration] ?? e.integration : void 0;
 			return I`<li>${t && e.integration !== "mqtt" ? this.t("foundOn", {
 				name: e.name,
 				model: e.profile.name,
@@ -1794,9 +1824,9 @@ var $ = {
 	}
 	renderFooter() {
 		let e = this.current(), t = e ? this.hass?.devices?.[e.key]?.model : void 0;
-		return I`<div class="footmark">${Ie(44, "blip")}</div>
+		return I`<div class="footmark">${Le(44, "blip")}</div>
       <p class="ver">v${"0.6.0"}</p>
-      <p class="report"><a href=${bt("0.6.0", this.hass?.config?.version, e, t)} target="_blank" rel="noopener noreferrer">${this.t("reportProblem")}</a></p>`;
+      <p class="report"><a href=${wt("0.6.0", this.hass?.config?.version, e, t)} target="_blank" rel="noopener noreferrer">${this.t("reportProblem")}</a></p>`;
 	}
 	render() {
 		if (!this.hass) return I`<main>${this.renderHeader()}<div class="card"><p class="muted">${this.t("connecting")}</p></div></main>`;
@@ -1808,7 +1838,7 @@ var $ = {
           ${this.renderUnsupported()}
           <p class="muted">${this.t("worksWith")}</p>
           <ul class="supported">
-            ${Xe.map((e) => I`<li>${e.name} <span class="muted">(${_t[e.integration]})</span></li>`)}
+            ${tt.map((e) => I`<li>${e.name} <span class="muted">(${xt[e.integration]})</span></li>`)}
           </ul>
         </div>
         ${this.renderFooter()}
@@ -1820,12 +1850,7 @@ var $ = {
       ${this.renderHeader()}
       <label class="sensor">
         <span class="sensor-label">${this.t("sensor")}</span>
-        ${this.sensors.length > 1 ? I`<span class="select-wrap">
-              <select class="picker" .value=${e.key} @change=${this.pick}>
-                ${this.sensors.map((t) => I`<option value=${t.key} ?selected=${t.key === e.key}>${t.name}</option>`)}
-              </select>
-              <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-            </span>` : I`<span class="picker single">${e.name}</span>`}
+        ${this.renderPicker(e)}
       </label>
       <section class="card">
         <p class="muted">${e.profile.name} · Regions</p>
@@ -1854,7 +1879,7 @@ var $ = {
       <section class="card">
         <h2>${this.t("detectionGrid")}</h2>
         <p class="muted">${this.t("sensorPosition")}</p>
-        ${rt({
+        ${ct({
 			spec: t,
 			regions: this.fp1Regions.get(e.key) ?? [],
 			occupied: a,
@@ -1879,13 +1904,13 @@ var $ = {
     </main>`;
 	}
 	renderSensor(e) {
-		let { profile: t } = e, n = t.band, r = e.entities, i = (e) => e ? this.hass.states[e] : void 0, a = i(r.range)?.state, o = Number(a), s = a !== void 0 && a !== "" && !Number.isNaN(o), c = s ? Y(o, n.count) : Array(n.count).fill(!0), l = this.draft !== null, u = l ? this.draft : this.pendingMask === null ? c : Y(this.pendingMask, n.count), d = l ? this.draft.filter(Boolean).length : 0, f = l && X(this.draft) !== X(c), p = c.filter(Boolean).length, m = i(r.presence)?.state === "on", h = i(r.pir)?.state === "on", g = i(r.battery)?.state, _ = i(r.presence)?.state === "unavailable", ee = (c.lastIndexOf(!0) + 1) * n.size_m, v = this.t, y = this.units, b = ot(t, r, this.hass.states).map((e) => {
+		let { profile: t } = e, n = t.band, r = e.entities, i = (e) => e ? this.hass.states[e] : void 0, a = i(r.range)?.state, o = Number(a), s = a !== void 0 && a !== "" && !Number.isNaN(o), c = s ? J(o, n.count) : Array(n.count).fill(!0), l = this.draft !== null, u = l ? this.draft : this.pendingMask === null ? c : J(this.pendingMask, n.count), d = l ? this.draft.filter(Boolean).length : 0, f = l && Y(this.draft) !== Y(c), p = c.filter(Boolean).length, m = i(r.presence)?.state === "on", h = i(r.pir)?.state === "on", g = i(r.battery)?.state, _ = i(r.presence)?.state === "unavailable", ee = (c.lastIndexOf(!0) + 1) * n.size_m, v = this.t, y = this.units, b = dt(t, r, this.hass.states).map((e) => {
 			let n = `setup.${t.id}.${e.role}`;
-			return De(n) ? {
+			return Oe(n) ? {
 				...e,
 				message: v(n)
 			} : e;
-		}), x = X(Array(n.count).fill(!0)), S = $.num(ft(e.key)), C = lt(S, s ? o : void 0, x, this.pendingMask !== null), w = $.get(mt(e.key)) === "1", T = ct(t, r), te = t.entities.distance ? st(t.entities.distance) : "distance", E = i(r.distance), D = Number(E?.state), O = Ze({
+		}), x = Y(Array(n.count).fill(!0)), S = $.num(_t(e.key)), C = mt(S, s ? o : void 0, x, this.pendingMask !== null), w = $.get(Q(e.key)) === "1", T = pt(t, r), te = t.entities.distance ? ft(t.entities.distance) : "distance", E = i(r.distance), D = Number(E?.state), O = nt({
 			band: n,
 			lostMs: (t.behavior.lost_after_s ?? 3) * 1e3,
 			aimOn: this.aimOn,
@@ -1897,7 +1922,7 @@ var $ = {
 				meters: D,
 				seenAt: this.arrivedAt(r.distance)
 			} : void 0
-		}), { live: ne, active: k, lost: A, waitedS: j } = O, M = Qe({
+		}), { live: ne, active: k, lost: A, waitedS: j } = O, M = rt({
 			band: n,
 			editing: l,
 			draftOn: d,
@@ -1915,12 +1940,7 @@ var $ = {
 
       <label class="sensor">
         <span class="sensor-label">${this.t("sensor")}</span>
-        ${this.sensors.length > 1 ? I`<span class="select-wrap">
-              <select class="picker" .value=${e.key} @change=${this.pick}>
-                ${this.sensors.map((t) => I`<option value=${t.key} ?selected=${t.key === e.key}>${t.name}</option>`)}
-              </select>
-              <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-            </span>` : I`<span class="picker single">${e.name}</span>`}
+        ${this.renderPicker(e)}
       </label>
 
       <section class="card status ${_ ? "" : m ? "present" : ""}">
@@ -1939,7 +1959,7 @@ var $ = {
             <h2>${v("looksReset")}</h2>
             ${C ? I`<p>${v("resetBands", {
 			count: n.count,
-			saved: Y(S, n.count).filter(Boolean).length
+			saved: J(S, n.count).filter(Boolean).length
 		})}</p>` : z}
             ${w ? I`<p>${v("resetOutages")}</p>` : z}
             <button class="ghost dismiss" @click=${this.dismissReset}>${v("dismiss")}</button>
@@ -1967,21 +1987,21 @@ var $ = {
         </div>
         ${!r.track || !r.distance ? I`<p class="muted aim-note">${T.length ? v(T.length > 1 ? "missingMany" : "missingOne", { names: T.join(` ${v("and")} `) }) : v("noTracking")}</p>` : this.aimOn ? ne ? I`<div class="aim-state live"><strong>${v("coverageActive")}</strong><span>${v("bandLights")}</span></div>` : I`<div class="aim-state wait">
                   ${t.behavior.sleepy ? I`<strong>${v("tapButton")}</strong><span>${v("tapHint", { s: j })}</span>` : I`<strong>${v("waiting")}</strong><span>${v("seconds", { s: j })}</span>`}
-                  ${j >= ht ? I`<span class="still">${v("stillNothing", { entity: te })}</span>
+                  ${j >= yt ? I`<span class="still">${v("stillNothing", { entity: te })}</span>
                         <button class="ghost send-again" @click=${this.sendAgain}>${v("sendAgain")}</button>` : z}
                 </div>` : z}
       </section>
 
       <div class="pill-row">
         <div class="pill ${A ? "lost" : k === void 0 ? "" : "hot"}" role="status">${M}</div>
-        ${l ? z : I`<button class="ghost editbtn" @click=${() => this.startEdit(this.pendingMask === null ? c : Y(this.pendingMask, n.count))}>
+        ${l ? z : I`<button class="ghost editbtn" @click=${() => this.startEdit(this.pendingMask === null ? c : J(this.pendingMask, n.count))}>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="7" r="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="17" r="2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
               ${v("editBands")}
             </button>`}
       </div>
       ${this.pendingMask !== null && !l ? I`<p class="muted pending">${v("savedPending")}</p>` : z}
 
-      <div class="fan">${xe({
+      <div class="fan">${Se({
 			band: n,
 			angleDeg: t.field_of_view.angle_deg,
 			enabled: u,
@@ -2036,5 +2056,5 @@ var $ = {
     </main>`;
 	}
 };
-customElements.get("blip-panel") || customElements.define("blip-panel", xt);
-export { xt as BlipPanel, bt as reportUrl };
+customElements.get("blip-panel") || customElements.define("blip-panel", Tt);
+export { Tt as BlipPanel, wt as reportUrl };
