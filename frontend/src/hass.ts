@@ -13,6 +13,13 @@ export interface EntityRegistryDisplayEntry {
   entity_id: string;
   device_id?: string | null;
   name?: string | null;
+  /** Set when the entity's area differs from its device's. */
+  area_id?: string | null;
+}
+
+export interface AreaRegistryEntry {
+  area_id: string;
+  name: string;
 }
 
 export interface DeviceRegistryEntry {
@@ -22,6 +29,7 @@ export interface DeviceRegistryEntry {
   manufacturer?: string | null;
   model?: string | null;
   model_id?: string | null;
+  area_id?: string | null;
   /** [integration domain, id] pairs, e.g. ["zha", "…"] or ["mqtt", "zigbee2mqtt_…"]. */
   identifiers?: [string, string][];
 }
@@ -34,6 +42,7 @@ export interface HomeAssistant {
   locale?: { language?: string };
   entities?: Record<string, EntityRegistryDisplayEntry>;
   devices?: Record<string, DeviceRegistryEntry>;
+  areas?: Record<string, AreaRegistryEntry>;
   callService(
     domain: string,
     service: string,

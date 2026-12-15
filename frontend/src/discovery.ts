@@ -6,13 +6,19 @@ import type { DeviceMatch, EntityMatch, Profile, Role } from "./profile.ts";
 /** A sensor Blip found, the profile it matched, and its entity for each role. */
 export interface Sensor {
   key: string; // stable id: device id, or entity-id prefix without a registry
+  /** What Blip shows: the room in front of the device name, e.g. "Pantry Presence". */
   name: string;
+  /**
+   * Only when two sensors would show the same name: the Zigbee2MQTT name (e.g. "pantry_fp300"),
+   * shown as a small second line so they can be told apart.
+   */
+  detail?: string;
   profile: Profile;
   entities: Partial<Record<Role, string>>;
   matchedBy: "model" | "entities";
 }
 
-type Hass = Pick<HomeAssistant, "states" | "entities" | "devices">;
+type Hass = Pick<HomeAssistant, "states" | "entities" | "devices"> & Partial<Pick<HomeAssistant, "areas">>;
 
 const same = (a?: string | null, b?: string) => !!a && !!b && a.trim().toLowerCase() === b.trim().toLowerCase();
 
@@ -145,7 +151,45 @@ export function discover(hass: Hass, allProfiles: Profile[], { loose = true }: {
     });
   }
 
-  return found.sort((a, b) => a.name.localeCompare(b.name) || a.key.localeCompare(b.key));
+  label(found, hass);
+  return found.sort((a, b) => a.name.localeCompare(b.name) || (a.detail ?? "").localeCompare(b.detail ?? "") || a.key.localeCompare(b.key));
+}
+
+/** The room a sensor is in: its device's area, or else the area set on one of its entities. */
+function areaName(s: Sensor, hass: Hass): string | undefined {
+  const areas = hass.areas ?? {};
+  const fromDevice = hass.devices?.[s.key]?.area_id;
+  const id =
+    fromDevice ||
+    Object.values(s.entities)
+      .map((e) => (e ? hass.entities?.[e]?.area_id : undefined))
+      .find(Boolean);
+  return id ? areas[id]?.name?.trim() || undefined : undefined;
+}
+
+/** "Presence" in the Pantry reads "Pantry Presence", the way Home Assistant's dashboards show it. */
+export function withArea(name: string, area?: string): string {
+  if (!area) return name;
+  return name.toLowerCase().startsWith(area.toLowerCase()) ? name : `${area} ${name}`;
+}
+
+/** Zigbee2MQTT's own name for the sensor: the device's original name, or its entity ids' shared start. */
+function z2mName(s: Sensor, hass: Hass): string {
+  const dev = hass.devices?.[s.key];
+  if (dev?.name && dev.name_by_user && dev.name !== dev.name_by_user) return dev.name;
+  const anchor = s.entities.range ?? s.entities.presence;
+  const m = anchor ? s.profile.entities[anchor === s.entities.range ? "range" : "presence"] : undefined;
+  const obj = anchor?.split(".")[1];
+  if (obj && m && obj.endsWith(m.suffix)) return obj.slice(0, -m.suffix.length);
+  return anchor ?? s.key;
+}
+
+/** Room names in front, and a second line for sensors that would still look the same. */
+function label(found: Sensor[], hass: Hass) {
+  for (const s of found) s.name = withArea(s.name, areaName(s, hass));
+  const counts = new Map<string, number>();
+  for (const s of found) counts.set(s.name.toLowerCase(), (counts.get(s.name.toLowerCase()) ?? 0) + 1);
+  for (const s of found) if (counts.get(s.name.toLowerCase())! > 1) s.detail = z2mName(s, hass);
 }
 
 /** A device that looks like a supported sensor but that Blip couldn't use. */

@@ -65,6 +65,7 @@ export const styles = [unsafeCSS(brandStyles), css`
     .picker { -webkit-appearance: none; appearance: none; box-sizing: border-box; width: 100%; min-height: 52px; background: var(--card); color: var(--text); border: 1.5px solid var(--line-2); border-radius: 14px; padding: 12px 48px 12px 16px; font: inherit; font-size: 17px; font-weight: 600; cursor: pointer; }
     .picker:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .picker.single { display: flex; align-items: center; cursor: default; }
+    .picker-detail { display: block; margin: 6px 0 0 4px; font-size: 13px; color: var(--muted); }
     .chev { position: absolute; right: 16px; top: 50%; width: 22px; height: 22px; margin-top: -11px; color: var(--soft); pointer-events: none; }
     .batt { margin-top: 2px; }
     .supported { margin: 8px 0 0; padding-left: 20px; font-size: 14px; line-height: 1.6; }

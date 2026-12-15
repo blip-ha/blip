@@ -438,6 +438,22 @@ export class BlipPanel extends LitElement {
     </header>`;
   }
 
+  /**
+   * The sensor picker. Two sensors with the same name get their Zigbee2MQTT name as a gray
+   * second line (and after the name in the list, since a list option has one line).
+   */
+  private renderPicker(s: Sensor) {
+    const detail = s.detail ? html`<span class="picker-detail">${s.detail}</span>` : nothing;
+    if (this.sensors.length < 2) return html`<span class="picker single">${s.name}</span>${detail}`;
+    return html`<span class="select-wrap">
+        <select class="picker" .value=${s.key} @change=${this.pick}>
+          ${this.sensors.map((x) => html`<option value=${x.key} ?selected=${x.key === s.key}>${x.detail ? `${x.name} · ${x.detail}` : x.name}</option>`)}
+        </select>
+        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      </span>
+      ${detail}`;
+  }
+
   /** Why Blip found nothing: sensors it recognizes but can't use, and where they're connected. */
   private renderUnsupported() {
     const list = findUnsupported(this.hass!, PROFILES, this.sensors);
@@ -494,14 +510,7 @@ export class BlipPanel extends LitElement {
       ${this.renderHeader()}
       <label class="sensor">
         <span class="sensor-label">${this.t("sensor")}</span>
-        ${this.sensors.length > 1
-          ? html`<span class="select-wrap">
-              <select class="picker" .value=${s.key} @change=${this.pick}>
-                ${this.sensors.map((x) => html`<option value=${x.key} ?selected=${x.key === s.key}>${x.name}</option>`)}
-              </select>
-              <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-            </span>`
-          : html`<span class="picker single">${s.name}</span>`}
+        ${this.renderPicker(s)}
       </label>
       <section class="card">
         <p class="muted">${s.profile.name} · Regions</p>
@@ -611,14 +620,7 @@ export class BlipPanel extends LitElement {
 
       <label class="sensor">
         <span class="sensor-label">${this.t("sensor")}</span>
-        ${this.sensors.length > 1
-          ? html`<span class="select-wrap">
-              <select class="picker" .value=${s.key} @change=${this.pick}>
-                ${this.sensors.map((x) => html`<option value=${x.key} ?selected=${x.key === s.key}>${x.name}</option>`)}
-              </select>
-              <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-            </span>`
-          : html`<span class="picker single">${s.name}</span>`}
+        ${this.renderPicker(s)}
       </label>
 
       <section class="card status ${offline ? "" : presence ? "present" : ""}">
