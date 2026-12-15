@@ -2,7 +2,7 @@
 
 All notable changes to Blip. Versions follow the integration's `manifest.json`.
 
-## Unreleased
+## 0.6.1 (2026-12-14)
 
 ### Changed
 - **Sensor names show the room:** a sensor named only "Presence" in the Pantry now reads "Pantry Presence", the way Home Assistant's dashboards show it since 2026.11. Names that already start with the room stay as they are. If two sensors would still look the same, each shows its Zigbee2MQTT name as a small gray second line. Thanks, jjeaton (#31).

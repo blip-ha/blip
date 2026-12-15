@@ -1825,8 +1825,8 @@ var $ = {
 	renderFooter() {
 		let e = this.current(), t = e ? this.hass?.devices?.[e.key]?.model : void 0;
 		return I`<div class="footmark">${Le(44, "blip")}</div>
-      <p class="ver">v${"0.6.0"}</p>
-      <p class="report"><a href=${wt("0.6.0", this.hass?.config?.version, e, t)} target="_blank" rel="noopener noreferrer">${this.t("reportProblem")}</a></p>`;
+      <p class="ver">v${"0.6.1"}</p>
+      <p class="report"><a href=${wt("0.6.1", this.hass?.config?.version, e, t)} target="_blank" rel="noopener noreferrer">${this.t("reportProblem")}</a></p>`;
 	}
 	render() {
 		if (!this.hass) return I`<main>${this.renderHeader()}<div class="card"><p class="muted">${this.t("connecting")}</p></div></main>`;
