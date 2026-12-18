@@ -2,6 +2,11 @@
 
 All notable changes to Blip. Versions follow the integration's `manifest.json`.
 
+## Unreleased
+
+### Docs
+- **Install:** Blip is in the HACS default store, so the Marketplace and HACS steps no longer need the Custom repositories fallback.
+
 ## 0.6.1 (2026-12-14)
 
 ### Changed

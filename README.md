@@ -32,7 +32,7 @@ Blip is built for **Zigbee2MQTT**. [SENSORS.md](https://github.com/blip-ha/blip/
 
 ## Install
 
-Requires **Home Assistant 2025.1 or newer**. Pick the path that matches your Home Assistant version (**Settings → About** shows it).
+Requires **Home Assistant 2025.1 or newer**. Blip is in the HACS default store, so it shows up in a plain search in both the Marketplace and HACS. Pick the path that matches your Home Assistant version (**Settings → About** shows it).
 
 On Home Assistant older than 2026.3, Blip's card under **Settings → Devices & services** shows a generic icon, because those versions can't load an integration's own icon. The sidebar icon and everything else work the same.
 
@@ -49,8 +49,6 @@ On Home Assistant older than 2026.3, Blip's card under **Settings → Devices & 
 3. Select **Restart Home Assistant** when asked.
 4. Select **Set up** (or go to **Settings → Devices & services → Add integration** and search **Blip**), then **Submit**.
 
-If Blip doesn't show up in the search yet, add it first: open the **⋮** menu (top right), then **Custom repositories**. **GitHub link:** `https://github.com/blip-ha/blip` · **Type:** Integration · select **Add**. The first time, you're asked to connect GitHub. It only reads public information, and you never enter your GitHub password in Home Assistant.
-
 ### HACS (HA 2025.1 to 2026.10)
 
 [![Open your Home Assistant instance and open Blip in HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=blip-ha&repository=blip&category=integration)
@@ -61,8 +59,6 @@ The button opens Blip in HACS on your own Home Assistant. Or find it by hand:
 2. Open **Blip** and tap **Download**.
 3. Restart Home Assistant.
 4. Go to **Settings → Devices & services → Add integration**, search **Blip**, and tap **Submit**.
-
-If Blip doesn't show up in the search yet, add it first: open the **⋮** menu (top right), then **Custom repositories**. **Repository:** `https://github.com/blip-ha/blip` · **Type:** Integration · tap **Add**.
 
 ### Manual (any version)
 
